@@ -30,18 +30,18 @@
     ariaBackTown: { zh: '返回果核镇主页', ko: '과핵진 홈으로 돌아가기' },
     roomTitle: { zh: '佛小柑的房间', ko: '불소감의 방' },
     strongholdName: { zh: '风车茶坡', ko: '풍차 차 언덕' },
-    topMailboxBtn: { zh: '✉️ 留一件小事', ko: '✉️ 작은 일 남기기' },
+    topMailboxBtn: { zh: '留一件小事', ko: '작은 일 남기기' },
     installPwa: { zh: '安装主屏', ko: '홈 추가' },
-    heroBadge: { zh: '🍃 风车茶坡 · 佛系', ko: '🍃 풍차 차 언덕 · 평정심' },
+    heroBadge: { zh: '风车茶坡 · 佛系', ko: '풍차 차 언덕 · 평정심' },
     heroTitle: { zh: '把佛小柑放进你的一天', ko: '불소감을 내 하루 속으로' },
-    heroPatBtn: { zh: '✦ 戳一戳拍拍', ko: '✦ 톡톡 쓰다듬기' },
-    heroMailboxBtn: { zh: '✉️ 在风车茶坡留一件小事', ko: '✉️ 풍차 언덕에 작은 일 남기기' },
+    heroPatBtn: { zh: '戳一戳拍拍', ko: '톡톡 쓰다듬기' },
+    heroMailboxBtn: { zh: '在风车茶坡留一件小事', ko: '풍차 언덕에 작은 일 남기기' },
     tapPat: { zh: '点我互动', ko: '톡톡 놀기' },
-    tabApps: { zh: '📱 应用', ko: '📱 앱' },
-    tabStickers: { zh: '😊 表情', ko: '😊 표정' },
-    tabShorts: { zh: '🎬 视频', ko: '🎬 숏폼' },
-    tabComics: { zh: '📖 漫画', ko: '📖 만화' },
-    tabProfile: { zh: '🍋 角色', ko: '🍋 캐릭터' },
+    tabApps: { zh: '应用', ko: '앱' },
+    tabStickers: { zh: '表情', ko: '표정' },
+    tabShorts: { zh: '视频', ko: '숏폼' },
+    tabComics: { zh: '漫画', ko: '만화' },
+    tabProfile: { zh: '角色', ko: '캐릭터' },
     stickerPackBadge: { zh: '表情包 · 24 款', ko: '이모티콘 · 24종' },
     stickerPackTitle: { zh: '佛小柑日常表情包', ko: '불소감 일상 이모티콘' },
     stickerPackDesc: {
@@ -54,8 +54,8 @@
     filterPose: { zh: '可爱动作', ko: '동작·포즈' },
     stickerSheetBadge: { zh: '完整总览图', ko: '전체 모음집' },
     stickerSheetTitle: { zh: '佛小柑全套 24 格表情合集', ko: '불소감 24종 이모티콘 전체 시트' },
-    downloadSheet: { zh: '⬇ 保存完整合集大图', ko: '⬇ 전체 시트 저장' },
-    downloadSingleSticker: { zh: '⬇ 保存透明表情', ko: '⬇ 투명 PNG 저장' },
+    downloadSheet: { zh: '保存完整合集大图', ko: '전체 시트 저장' },
+    downloadSingleSticker: { zh: '保存透明表情', ko: '투명 PNG 저장' },
     ariaStickerFilter: { zh: '表情分类筛选', ko: '이모티콘 분류 필터' },
     ariaPrevSticker: { zh: '上一个表情', ko: '이전 이모티콘' },
     ariaNextSticker: { zh: '下一个表情', ko: '다음 이모티콘' },
@@ -64,7 +64,7 @@
     ddQuirk: { zh: '在他身边会让人感到宁静', ko: '곁에 있으면 마음이 고요해진다' },
     neighborsKicker: { zh: 'VISIT NEIGHBORS · 果核镇串门地图', ko: 'VISIT NEIGHBORS · 이웃 방 구경하기' },
     neighborsTitle: { zh: '顺路去其他果核邻居的房间坐坐', ko: '다른 과일 이웃의 방에도 들러 보세요' },
-    neighborsMailBtn: { zh: '✉️ 给佛小柑留一件小事', ko: '✉️ 불소감에게 편지 남기기' },
+    neighborsMailBtn: { zh: '给佛小柑留一件小事', ko: '불소감에게 편지 남기기' },
     nb_pineapple: { zh: '菠大炮', ko: '보대포' },
     nb_strawberry: { zh: '草莓菜', ko: '딸기채' },
     nb_pomelo: { zh: '呆呆柚', ko: '멍멍유' },
@@ -101,8 +101,8 @@
       zh: '透明罐晒太阳又挨着热蒸汽？佛小柑的锁香干货：避光密封放阴凉处，远离水汽才留香！',
       ko: '창가 햇볕과 주전자 수증기 옆에 두면 눅눅해져요! 빛·습기 피해 불투명 밀폐통에 서늘하게 보관해요~',
     },
-    comicZoomHint: { zh: '🔍 点击查看大图', ko: '🔍 크게 보기' },
-    downloadComic: { zh: '⬇ 保存漫画图片', ko: '⬇ 만화 이미지 저장' },
+    comicZoomHint: { zh: '点击查看大图', ko: '크게 보기' },
+    downloadComic: { zh: '保存漫画图片', ko: '만화 이미지 저장' },
     short1Badge: { zh: '漫画短片 · 15秒', ko: '만화 쇼츠 · 15초' },
     short1Title: { zh: '养生第1天，绝不碰冰的！', ko: '건강 관리 1일 차, 아아 금지!' },
     short1Desc: {
@@ -129,7 +129,7 @@
     },
     soundMuted: { zh: '静音', ko: '음소거' },
     soundOn: { zh: '开声', ko: '소리 켜짐' },
-    downloadHd: { zh: '⬇ 下载高清视频', ko: '⬇ 고화질 영상 다운로드' },
+    downloadHd: { zh: '下载高清视频', ko: '고화질 영상 다운로드' },
     badgeA: { zh: '记录型', ko: '기록형' },
     badgeB: { zh: '游戏型', ko: '놀이형' },
     appAName: { zh: '佛手喝茶记', ko: '불수 차일기' },
@@ -151,16 +151,16 @@
     openAppA: { zh: '打开《佛手喝茶记》 →', ko: '〈불수 차일기〉 열기 →' },
     openAppB: { zh: '打开《佛手接茶香》 →', ko: '〈불수 차받기〉 열기 →' },
     pwaTitle: {
-      zh: '📲 添加到手机主屏（像原生 App 一样使用）',
-      ko: '📲 홈 화면에 앱으로 추가하기',
+      zh: '添加到手机主屏（像原生 App 一样使用）',
+      ko: '홈 화면에 앱으로 추가하기',
     },
     pwaBody: {
       zh: '在手机 Safari 点击「分享 → 添加到主屏幕」，或在 Chrome 点击「安装应用」，佛小柑就会乖乖住在你的手机桌面上啦！',
       ko: 'Safari에서 ‘공유 → 홈 화면에 추가’ 또는 Chrome의 ‘앱 설치’를 누르면 불소감이 홈 화면에 쏙 들어와요!',
     },
     exprGalleryTitle: {
-      zh: '5 种反应表情状态（点击试听台词）',
-      ko: '5가지 반응 표정 상태 (눌러서 대사 보기)',
+      zh: '5 种反应表情状态',
+      ko: '5가지 반응 표정 상태',
     },
     previewDefault: {
       zh: '点一点下面的表情，看看佛小柑会怎么回应你～',
@@ -183,8 +183,8 @@
       ko: '차가운 얼음과 탄 찻잎을 싫어함, 물을 안 마시면 건조해짐',
     },
     footerTip: {
-      zh: '✨ 点一下或拖起底部散步的佛小柑试试吧～',
-      ko: '✨ 바닥을 산책 중인 불소감을 누르거나 드래그해 보세요~',
+      zh: '✦ 移动鼠标或轻点屏幕，佛小柑就会慢慢走过来陪你散步～',
+      ko: '✦ 마우스를 움직이거나 화면을 터치하면 불소감이 천천히 따라와요~',
     },
     ariaPatChar: { zh: '拍一拍佛小柑', ko: '불소감 쓰다듬기' },
     ariaLightbox: { zh: '漫画大图预览', ko: '만화 크게 보기' },
@@ -248,15 +248,15 @@
       zh: '不知道发什么回复给朋友？选一个此刻状态，或者让佛小柑随机替你挑一枚透明贴纸。',
       ko: '친구에게 뭐라고 답장할지 고민될 때, 지금 기분에 맞는 투명 이모티콘을 골라 보세요.',
     },
-    sceneGreet: { zh: '☀️ 早安打招呼', ko: '☀️ 아침 인사' },
-    sceneTea: { zh: '🍵 约喝一杯茶', ko: '🍵 차 한 잔 할래?' },
-    sceneMeeting: { zh: '😤 拒绝临时加会', ko: '😤 긴급 회의 사절' },
-    sceneRelax: { zh: '🌿 下班慢慢躺', ko: '🌿 퇴근 후 힐링' },
-    sceneCheer: { zh: '💛 给朋友打气', ko: '💛 힘내라고 응원' },
-    pickerDrawBtn: { zh: '✦ 随机抽一枚贴纸', ko: '✦ 랜덤으로 한 장 뽑기' },
+    sceneGreet: { zh: '早安打招呼', ko: '아침 인사' },
+    sceneTea: { zh: '约喝一杯茶', ko: '차 한 잔 할래?' },
+    sceneMeeting: { zh: '拒绝临时加会', ko: '긴급 회의 사절' },
+    sceneRelax: { zh: '下班慢慢躺', ko: '퇴근 후 힐링' },
+    sceneCheer: { zh: '给朋友打气', ko: '힘내라고 응원' },
+    pickerDrawBtn: { zh: '随机抽一枚贴纸', ko: '랜덤으로 한 장 뽑기' },
     pickerCopyBtn: { zh: '复制这句台词', ko: '대사 복사하기' },
     pickerZoomBtn: { zh: '查看大图', ko: '크게 보기' },
-    pickerSaveBtn: { zh: '⬇ 保存 PNG', ko: '⬇ PNG 저장' },
+    pickerSaveBtn: { zh: '保存 PNG', ko: 'PNG 저장' },
     timerBadge: { zh: '房内小工具', ko: '방 안 미니 도구' },
     timerTitle: { zh: '60°C 泡茶呼吸计时器', ko: '60°C 차 우리기 호흡 타이머' },
     timerDesc: {
@@ -271,9 +271,9 @@
       zh: '调好 60°C 温水，按下开始一起慢呼吸吧～',
       ko: '60°C 따뜻한 물을 붓고 시작을 눌러 천천히 호흡해 봐요~',
     },
-    timerStartBtn: { zh: '✦ 开始泡茶计时', ko: '✦ 타이머 시작' },
+    timerStartBtn: { zh: '开始泡茶计时', ko: '타이머 시작' },
     timerPauseBtn: { zh: '暂停一会儿', ko: '잠시 멈춤' },
-    timerResumeBtn: { zh: '✦ 继续计时', ko: '✦ 다시 이어서' },
+    timerResumeBtn: { zh: '继续计时', ko: '다시 이어서' },
     timerResetBtn: { zh: '重置', ko: '초기화' },
     timerInhale: { zh: '慢慢吸气', ko: '천천히 들숨' },
     timerExhale: { zh: '缓缓呼气', ko: '부드럽게 날숨' },
@@ -291,8 +291,8 @@
       ko: '다 우러났어요! 쓰지 않고 딱 좋은 60°C, 한 모금 마셔 봐요~',
     },
     timerDoneToast: {
-      zh: '🍵 60°C 温茶泡好啦，记得先润润喉哦～',
-      ko: '🍵 60°C 따뜻한 차가 완성되었어요, 천천히 마셔요~',
+      zh: '✦ 60°C 温茶泡好啦，记得先润润喉哦～',
+      ko: '✦ 60°C 따뜻한 차가 완성되었어요, 천천히 마셔요~',
     },
     recipesBadge: { zh: '茶坡配方笺', ko: '차 언덕 레시피' },
     recipesTitle: { zh: '佛小柑的 3 道暖心茶方', ko: '불소감의 따뜻한 차 3선' },
@@ -502,6 +502,7 @@
   const lbPrevBtn = document.getElementById('lbPrevBtn');
   const lbNextBtn = document.getElementById('lbNextBtn');
   const lbDownloadBtn = document.getElementById('lbDownloadBtn');
+  const lbDownloadLabel = document.getElementById('lbDownloadLabel');
   const lightboxClose = document.getElementById('lightboxClose');
   const shortVideo1 = document.getElementById('shortVideo1');
   const shortVideo2 = document.getElementById('shortVideo2');
@@ -529,12 +530,14 @@
   const copyPickedQuoteBtn = document.getElementById('copyPickedQuoteBtn');
   const scenePickBtns = document.querySelectorAll('[data-pick-sticker]');
   const timerPresetBtns = document.querySelectorAll('[data-timer-sec]');
+  const teaTimerCard = document.querySelector('.tea-timer-card');
   const teaTimerRing = document.getElementById('teaTimerRing');
   const teaTimerDisplay = document.getElementById('teaTimerDisplay');
   const teaTimerPhase = document.getElementById('teaTimerPhase');
   const teaTimerImg = document.getElementById('teaTimerImg');
   const teaTimerCue = document.getElementById('teaTimerCue');
   const teaTimerStartBtn = document.getElementById('teaTimerStartBtn');
+  const teaTimerStartLabel = document.getElementById('teaTimerStartLabel');
   const teaTimerResetBtn = document.getElementById('teaTimerResetBtn');
 
   let activeTab = 'profile';
@@ -609,27 +612,29 @@
     const ratio = timerTotalSec > 0 ? (timerTotalSec - timerRemainSec) / timerTotalSec : 0;
     teaTimerRing.style.strokeDashoffset = String((RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2));
 
+    if (teaTimerCard) teaTimerCard.classList.toggle('is-running', timerState === 'running');
+    const timerBtnTarget = teaTimerStartLabel || teaTimerStartBtn;
     if (timerState === 'running') {
       const elapsed = timerTotalSec - timerRemainSec;
       const inhale = Math.floor(elapsed / 4) % 2 === 0;
       if (teaTimerPhase) teaTimerPhase.textContent = inhale ? TEXT.timerInhale[lang] : TEXT.timerExhale[lang];
       if (teaTimerCue) teaTimerCue.textContent = inhale ? TEXT.timerCueInhale[lang] : TEXT.timerCueExhale[lang];
       if (teaTimerImg) teaTimerImg.src = './assets/expressions/happy.png';
-      if (teaTimerStartBtn) teaTimerStartBtn.textContent = TEXT.timerPauseBtn[lang];
+      if (timerBtnTarget) timerBtnTarget.textContent = TEXT.timerPauseBtn[lang];
     } else if (timerState === 'paused') {
       if (teaTimerPhase) teaTimerPhase.textContent = TEXT.timerPauseBtn[lang];
       if (teaTimerImg) teaTimerImg.src = './assets/expressions/base.png';
-      if (teaTimerStartBtn) teaTimerStartBtn.textContent = TEXT.timerResumeBtn[lang];
+      if (timerBtnTarget) timerBtnTarget.textContent = TEXT.timerResumeBtn[lang];
     } else if (timerState === 'done') {
       if (teaTimerPhase) teaTimerPhase.textContent = TEXT.timerDonePhase[lang];
       if (teaTimerCue) teaTimerCue.textContent = TEXT.timerDoneCue[lang];
       if (teaTimerImg) teaTimerImg.src = './assets/expressions/proud.png';
-      if (teaTimerStartBtn) teaTimerStartBtn.textContent = TEXT.timerStartBtn[lang];
+      if (timerBtnTarget) timerBtnTarget.textContent = TEXT.timerStartBtn[lang];
     } else {
       if (teaTimerPhase) teaTimerPhase.textContent = TEXT.timerReady[lang];
       if (teaTimerCue) teaTimerCue.textContent = TEXT.timerCueIdle[lang];
       if (teaTimerImg) teaTimerImg.src = './assets/expressions/base.png';
-      if (teaTimerStartBtn) teaTimerStartBtn.textContent = TEXT.timerStartBtn[lang];
+      if (timerBtnTarget) timerBtnTarget.textContent = TEXT.timerStartBtn[lang];
     }
   }
 
@@ -641,6 +646,7 @@
   }
 
   function startOrToggleTeaTimer() {
+    if (teaTimerCard) teaTimerCard.classList.toggle('is-running', timerState === 'running');
     if (timerState === 'running') {
       stopTeaTimerInterval();
       timerState = 'paused';
@@ -683,13 +689,13 @@
     const h = new Date().getHours();
     let g;
     if (h >= 5 && h < 11) {
-      g = { zh: '☀️ 早安 · 晨间温茶', ko: '☀️ 좋은 아침 · 첫 잔' };
+      g = { zh: '早安 · 晨间温茶', ko: '좋은 아침 · 첫 잔' };
     } else if (h >= 11 && h < 17) {
-      g = { zh: '🍵 午后 · 润润喉吧', ko: '🍵 오후 티타임' };
+      g = { zh: '午后 · 润润喉吧', ko: '오후 티타임' };
     } else if (h >= 17 && h < 22) {
-      g = { zh: '🌇 傍晚 · 舒缓小憩', ko: '🌇 포근한 저녁 · 휴식' };
+      g = { zh: '傍晚 · 舒缓小憩', ko: '포근한 저녁 · 휴식' };
     } else {
-      g = { zh: '🌙 晚安 · 静心暖茶', ko: '🌙 고요한 밤 · 쉼표' };
+      g = { zh: '晚安 · 静心暖茶', ko: '고요한 밤 · 쉼표' };
     }
     timeGreeting.textContent = g[lang];
   }
@@ -720,7 +726,7 @@
     } catch {
       // ignore
     }
-    liveStatB.textContent = lang === 'ko' ? `🏆 최고 ${highScore} 점` : `🏆 最高 ${highScore} 分`;
+    liveStatB.textContent = lang === 'ko' ? `최고 ${highScore} 점` : `最高 ${highScore} 分`;
     if (quickStatB) {
       quickStatB.textContent = lang === 'ko' ? `최고 ${highScore} 점` : `最高 ${highScore} 分`;
     }
@@ -746,12 +752,17 @@
     });
   }
 
+  const ICON_PLAY = '<svg class="fg-ico fg-ico--sm" width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.4 4.4l9.2 5.6-9.2 5.6V4.4Z" fill="currentColor"/></svg>';
+  const ICON_PAUSE = '<svg class="fg-ico fg-ico--sm" width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="5.2" y="4.2" width="3.4" height="11.6" rx="1" fill="currentColor"/><rect x="11.4" y="4.2" width="3.4" height="11.6" rx="1" fill="currentColor"/></svg>';
+  const ICON_MUTED = '<svg class="fg-ico fg-ico--sm" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 8h3l4-3.4v10.8l-4-3.4h-3V8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.2 8l3.6 4M16.8 8l-3.6 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  const ICON_SOUND = '<svg class="fg-ico fg-ico--sm" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 8h3l4-3.4v10.8l-4-3.4h-3V8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.6 5.2a6.8 6.8 0 0 1 0 9.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
   function updatePlayVisual(vid) {
     if (!vid) return;
     const stage = vid.closest('.short-stage');
     if (stage) stage.classList.toggle('is-paused', vid.paused);
     const playBtn = document.querySelector(`[data-toggle-play="${vid.id}"]`);
-    if (playBtn) playBtn.textContent = vid.paused ? '▶' : '⏸';
+    if (playBtn) playBtn.innerHTML = vid.paused ? ICON_PLAY : ICON_PAUSE;
   }
 
   function syncShortsLanguage() {
@@ -801,7 +812,7 @@
       const vid = document.getElementById(btn.getAttribute('data-toggle-mute'));
       if (!vid) return;
       const muted = vid.muted;
-      btn.innerHTML = `${muted ? '🔇' : '🔊'} <span>${muted ? TEXT.soundMuted[lang] : TEXT.soundOn[lang]}</span>`;
+      btn.innerHTML = `${muted ? ICON_MUTED : ICON_SOUND}<span>${muted ? TEXT.soundMuted[lang] : TEXT.soundOn[lang]}</span>`;
     });
   }
 
@@ -1015,7 +1026,7 @@
     updatePlayVisual(vid);
   });
 
-  // HiDPI 3-second Flat Vector tea-garden backdrop inside Hero Card (pauses when tab hidden)
+  // HiDPI Windmill Tea-Hill animated backdrop inside Hero Card (pauses when tab hidden)
   function initHeroLoopBackdrop() {
     if (!heroLoopCanvas) return;
     const ctx = heroLoopCanvas.getContext('2d');
@@ -1031,6 +1042,8 @@
       hill1: tok('--fg-canvas-hill-1'),
       hill2: tok('--fg-canvas-hill-2'),
       hill3: tok('--fg-canvas-hill-3'),
+      mill: tok('--fg-canvas-mill'),
+      leaf: tok('--fg-canvas-leaf'),
     };
     const W = 960;
     const H = 320;
@@ -1048,6 +1061,52 @@
       ctx.arc(x + 11 * s, y - 2 * s, 12 * s, 0, Math.PI * 2);
       ctx.arc(x + 22 * s, y + 3 * s, 8 * s, 0, Math.PI * 2);
       ctx.fill();
+    }
+
+    function drawWindmill(cx, baseY, angle) {
+      ctx.save();
+      ctx.fillStyle = palette.mill;
+      ctx.strokeStyle = palette.mill;
+      // Gentle tapered tower silhouette on the distant hill
+      ctx.beginPath();
+      ctx.moveTo(cx - 10, baseY);
+      ctx.lineTo(cx - 5, baseY - 56);
+      ctx.lineTo(cx + 5, baseY - 56);
+      ctx.lineTo(cx + 10, baseY);
+      ctx.closePath();
+      ctx.fill();
+      // Rotating 4 gentle wooden sails
+      ctx.translate(cx, baseY - 52);
+      ctx.rotate(angle);
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 4; i++) {
+        ctx.rotate(Math.PI * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -34);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.roundRect(2, -32, 8, 22, 3);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawDriftingLeaf(x, y, rot, s) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = palette.leaf;
+      ctx.beginPath();
+      ctx.moveTo(-7 * s, 0);
+      ctx.quadraticCurveTo(0, -5 * s, 7 * s, 0);
+      ctx.quadraticCurveTo(0, 5 * s, -7 * s, 0);
+      ctx.fill();
+      ctx.restore();
     }
 
     function drawHill(baseY, amp, phase, col) {
@@ -1070,17 +1129,20 @@
       ctx.clearRect(0, 0, W, H);
       const pulse = Math.sin(p * tau) * 4;
       ctx.fillStyle = palette.sunOuter;
-      ctx.beginPath(); ctx.arc(820, 74, 72 + pulse, 0, tau); ctx.fill();
+      ctx.beginPath(); ctx.arc(825, 72, 74 + pulse, 0, tau); ctx.fill();
       ctx.fillStyle = palette.sunMid;
-      ctx.beginPath(); ctx.arc(820, 74, 50 + pulse * 0.5, 0, tau); ctx.fill();
+      ctx.beginPath(); ctx.arc(825, 72, 52 + pulse * 0.5, 0, tau); ctx.fill();
       ctx.fillStyle = palette.sunCore;
-      ctx.beginPath(); ctx.arc(820, 74, 32, 0, tau); ctx.fill();
+      ctx.beginPath(); ctx.arc(825, 72, 33, 0, tau); ctx.fill();
       const span = W + 160;
-      drawCloud(((210 - p * span) % span + span) % span - 80, 56, 1.3, palette.cloud1);
-      drawCloud(((620 - p * span) % span + span) % span - 80, 96, 1.05, palette.cloud2);
+      drawCloud(((210 - p * span) % span + span) % span - 80, 54, 1.35, palette.cloud1);
+      drawCloud(((640 - p * span) % span + span) % span - 80, 96, 1.05, palette.cloud2);
+      drawWindmill(616, 260, p * tau);
       drawHill(256, 12, p * tau, palette.hill1);
       drawHill(278, 9, p * tau + 2.0, palette.hill2);
       drawHill(296, 7, p * tau + 3.4, palette.hill3);
+      drawDriftingLeaf(((460 - p * 420) % W + W) % W, 175 + Math.sin(p * tau) * 14, p * tau * 0.6, 1.05);
+      drawDriftingLeaf(((740 - p * 340) % W + W) % W, 130 + Math.cos(p * tau) * 12, -p * tau * 0.45, 0.85);
     }
 
     if (reduced) {
@@ -1091,7 +1153,7 @@
     function frame(ts) {
       if (!document.hidden) {
         if (start === null) start = ts;
-        const p = ((ts - start) % 3000) / 3000;
+        const p = ((ts - start) % 9000) / 9000;
         renderHero(p);
       }
       requestAnimationFrame(frame);
@@ -1145,8 +1207,8 @@
     if (lbDownloadBtn) {
       lbDownloadBtn.href = src;
       lbDownloadBtn.setAttribute('download', `foxiaogan-comic0${safeNum}-${suffix}.jpg`);
-      lbDownloadBtn.textContent = TEXT.downloadComic[lang];
     }
+    if (lbDownloadLabel) lbDownloadLabel.textContent = TEXT.downloadComic[lang];
     if (lightboxStickerControls) lightboxStickerControls.classList.remove('hidden');
     showLightboxModal();
   }
@@ -1184,8 +1246,8 @@
     if (lbDownloadBtn) {
       lbDownloadBtn.href = src;
       lbDownloadBtn.setAttribute('download', `foxiaogan-${st.file}.png`);
-      lbDownloadBtn.textContent = TEXT.downloadSingleSticker[lang];
     }
+    if (lbDownloadLabel) lbDownloadLabel.textContent = TEXT.downloadSingleSticker[lang];
     if (lightboxStickerControls) lightboxStickerControls.classList.remove('hidden');
     showLightboxModal();
   }
@@ -1299,11 +1361,18 @@
     }
   });
 
+  function syncSceneChipActive() {
+    scenePickBtns.forEach((b) => {
+      b.classList.toggle('is-active', Number(b.getAttribute('data-pick-sticker')) === pickedStickerIndex);
+    });
+  }
+
   if (randomStickerBtn) {
     randomStickerBtn.addEventListener('click', () => {
       let nextIdx = Math.floor(Math.random() * STICKERS.length);
       if (nextIdx === pickedStickerIndex) nextIdx = (nextIdx + 1) % STICKERS.length;
       pickedStickerIndex = nextIdx;
+      syncSceneChipActive();
       renderPickedSticker(true);
     });
   }
@@ -1313,6 +1382,7 @@
       const idx = Number(btn.getAttribute('data-pick-sticker'));
       if (!Number.isNaN(idx) && STICKERS[idx]) {
         pickedStickerIndex = idx;
+        syncSceneChipActive();
         renderPickedSticker(true);
       }
     });

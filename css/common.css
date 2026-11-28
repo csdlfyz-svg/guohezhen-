@@ -273,6 +273,19 @@
   --fg-grad-expr-halo: radial-gradient(circle at 50% 52%, rgba(255, 242, 198, 0.92) 0%, rgba(255, 242, 198, 0) 68%);
   --fg-grad-timeline: linear-gradient(180deg, rgba(225, 198, 136, 0.25) 0%, rgba(201, 122, 8, 0.45) 50%, rgba(225, 198, 136, 0.25) 100%);
   --fg-focus-ring: 0 0 0 3px rgba(245, 190, 63, 0.42), 0 0 0 5px rgba(201, 122, 8, 0.16);
+  --fg-border-soft-gold: rgba(201, 122, 8, 0.16);
+  --fg-grad-hero-refined: linear-gradient(128deg, #FFFDF9 0%, #FFF7E0 46%, #FDE8AD 100%);
+  --fg-grad-card-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 252, 243, 0.94) 100%);
+  --fg-grad-niche-arch: radial-gradient(circle at 50% 42%, rgba(255, 246, 214, 0.96) 0%, rgba(255, 251, 238, 0.72) 56%, rgba(255, 253, 247, 0.4) 100%);
+  --fg-grad-card-a-glow: radial-gradient(circle at 92% 8%, rgba(245, 190, 63, 0.16) 0%, transparent 56%);
+  --fg-grad-card-b-glow: radial-gradient(circle at 92% 8%, rgba(79, 154, 99, 0.14) 0%, transparent 56%);
+  --fg-grad-wood-glow: radial-gradient(ellipse at 22% 0%, rgba(245, 158, 11, 0.20) 0%, transparent 62%);
+  --fg-grad-pedestal-rim: linear-gradient(90deg, rgba(255, 232, 179, 0.15) 0%, rgba(255, 244, 214, 0.85) 50%, rgba(255, 232, 179, 0.15) 100%);
+  --fg-shadow-hero-refined: 0 4px 12px rgba(96, 61, 24, 0.05), 0 22px 52px -18px rgba(124, 78, 22, 0.19), 0 36px 72px -30px rgba(96, 61, 24, 0.12);
+  --fg-shadow-stage-cinema: 0 18px 42px -14px rgba(58, 34, 14, 0.26), 0 4px 12px rgba(58, 34, 14, 0.08);
+  --fg-canvas-mill: rgba(154, 108, 62, 0.34);
+  --fg-canvas-leaf: rgba(79, 154, 99, 0.42);
+  --fg-steam-wisp: rgba(255, 255, 255, 0.78);
 }
 
 /* 角色单一主色局部作用域映射 */
