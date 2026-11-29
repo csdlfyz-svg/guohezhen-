@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#78AC38" />
+  <meta name="description" content="果核镇元气零食分享官「呆呆柚」专属角色网站：溪畔木桥角色档案、20 枚表情包、日常短片、四格漫画、睡前晚安电台与治愈小游戏。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="呆呆柚的房间 · 果核镇溪畔木桥" />
+  <meta property="og:description" content="慢半拍也没关系，来果核镇溪畔木桥吃片柚子干——呆呆柚专属角色互动站。" />
+  <meta property="og:image" content="./assets/icons/icon-512.png" />
+  <title>呆呆柚的房间 · 果核镇溪畔木桥</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/style.css?v=16" />
+</head>
+<body class="room-page yuzu-atelier">
+  <!-- 1. 清透轻玻璃眉栏（原创手账屋风，区别于悬浮胶囊条） -->
+  <header class="atelier-header">
+    <div class="atelier-header-inner">
+      <div class="topbar-left">
+        <a id="townBackBtn" class="atelier-back-chip" href="../../index.html" target="_top" aria-label="返回果核镇主页">
+          <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5L7.5 10L12.5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="townBack">果核镇</span>
+        </a>
+        <div class="room-owner">
+          <img class="room-owner-avatar" src="./assets/expressions/happy.png" alt="呆呆柚" />
+          <span class="room-owner-name" data-i18n="siteTitle">呆呆柚的房间</span>
+          <span class="atelier-leaf-badge">🌿 <span data-i18n="roomZoneBadge">溪畔木桥</span></span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="atelier-ghost-btn" href="../../index.html?mailbox=pomelo#mailbox-portal" target="_top">
+          <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6L10 10.8L16.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="leaveNoteBtn">留一件小事</span>
+        </a>
+        <button id="pwaInstallBtn" class="atelier-ghost-btn" type="button" data-i18n="installBtn">
+          安装主屏
+        </button>
+        <div class="atelier-lang-switch" role="group" aria-label="语言切换">
+          <button class="atelier-lang-btn active" type="button" data-lang-pick="zh">中</button>
+          <button class="atelier-lang-btn" type="button" data-lang-pick="ko">한</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="atelier-wrap">
+    <main>
+      <!-- 2. 原创非对称 Bento Hero：左侧阳光拱窗小窝 × 右侧手账欢迎卡 -->
+      <section class="bento-hero">
+        <!-- 左卡：拱形阳光窗台小窝（呆呆柚专属安静角落） -->
+        <div class="nook-window-card">
+          <div class="nook-sunbeam" aria-hidden="true"></div>
+          <div class="hero-status-float nook-status-pill" id="heroStatusFloat"></div>
+          <div class="nook-arch-window">
+            <div class="nook-window-pane" aria-hidden="true"></div>
+
+            <div class="nook-char-stage" id="heroCharWrap" role="button" tabindex="0" aria-label="点我与呆呆柚互动">
+              <img
+                id="heroCharImg"
+                class="character-img"
+                src="./assets/expressions/idle.png"
+                alt="呆呆柚"
+              />
+              <div class="star-burst" id="heroStarBurst" aria-hidden="true"></div>
+            </div>
+            <div class="nook-cushion" aria-hidden="true"></div>
+          </div>
+
+          <!-- 窗台下 4 个呆呆柚招牌快捷小动作 -->
+          <div class="nook-action-dock" role="group" aria-label="角色快捷互动">
+            <button class="nook-dock-btn active" type="button" data-nook-act="think">💭 <span data-i18n="nookThink">摸下巴</span></button>
+            <button class="nook-dock-btn" type="button" data-nook-act="yuzu">🌿 <span data-i18n="nookYuzu">闻柚香</span></button>
+            <button class="nook-dock-btn" type="button" data-nook-act="snack">🍬 <span data-i18n="nookSnack">递零食</span></button>
+            <button class="nook-dock-btn" type="button" data-nook-act="goodnight">🌙 <span data-i18n="nookNight">说晚安</span></button>
+          </div>
+        </div>
+
+        <!-- 右列：手账欢迎主卡 + 双实时状态小卡 -->
+        <div class="bento-right-col">
+          <div class="welcome-memo-card">
+            <div class="welcome-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span data-i18n="heroTag1">果核镇 · 元气零食分享官</span>
+            </div>
+
+            <h1 class="atelier-title" data-i18n="heroHeadline">慢半拍也没关系，
+来桥边吃片柚子干。</h1>
+
+            <!-- 手账便签式角色对白条 -->
+            <div class="memo-quote-box" aria-live="polite">
+              <span class="memo-pin" aria-hidden="true">🍋</span>
+              <p id="heroSpeech" data-i18n="heroDefaultBubble">今天也在好好照顾自己，呆呆柚给你留了柚子干！</p>
+            </div>
+
+            <div class="atelier-cta-row">
+              <button id="pokeBtn" class="btn atelier-btn-leaf" type="button">
+                <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5L12 8L17.5 10L12 12L10 17.5L8 12L2.5 10L8 8Z" fill="currentColor"/></svg>
+                <span data-i18n="btnPoke">戳一戳呆呆柚</span>
+              </button>
+              <a class="btn atelier-btn-honey" href="../../index.html?mailbox=pomelo#mailbox-portal" target="_top">
+                <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6L10 10.8L16.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="btnLeaveNoteHero">留一件小事</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 书签文件夹式 5 标签栏（角色居首并默认展开） -->
+      <nav class="folder-tabs-bar" role="tablist" aria-label="房间内容分类">
+        <button class="folder-tab-btn active" role="tab" aria-selected="true" type="button" data-room-tab="role">
+          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5C7 4.5 5 8 5 11.2C5 14.5 7.2 16.5 10 16.5C12.8 16.5 15 14.5 15 11.2C15 8 13 4.5 10 4.5Z" fill="#F2BE33"/><path d="M10 4.5C10.5 2.5 12.8 2 14.5 2.8C13.8 4.4 11.8 5 10 4.5Z" fill="#78AC38"/></svg>
+          <span data-i18n="tabRole">角色</span>
+        </button>
+        <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="apps">
+          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="14.5" r="0.9" fill="currentColor"/></svg>
+          <span data-i18n="tabApps">应用</span>
+        </button>
+        <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="expr">
+          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#F8CE4E"/><circle cx="7.6" cy="9" r="1.1" fill="#3B2B1E"/><circle cx="12.4" cy="9" r="1.1" fill="#3B2B1E"/><path d="M7.5 12.2Q10 14.2 12.5 12.2" fill="none" stroke="#3B2B1E" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <span data-i18n="tabExpr">表情</span>
+        </button>
+        <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="video">
+          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.8" y="4.5" width="14.4" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><polygon points="8.5,7.5 13.5,10 8.5,12.5" fill="currentColor"/></svg>
+          <span data-i18n="tabVideo">视频</span>
+        </button>
+        <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="comic">
+          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.8H9.2C9.8 4.8 10 5.3 10 6V15.5C9.4 14.8 8.4 14.6 7.5 14.6H3.5V4.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 4.8H10.8C10.2 4.8 10 5.3 10 6V15.5C10.6 14.8 11.6 14.6 12.5 14.6H16.5V4.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span data-i18n="tabComic">漫画</span>
+        </button>
+      </nav>
+
+      <!-- 4. 标签页内容：「应用」双主题色横幅卡片（暖蜜黄 × 柚叶青） -->
+      <section class="tab-panel" id="panel-apps" role="tabpanel" hidden>
+        <div class="atelier-apps-grid">
+          <!-- 左卡：暖蜜黄 · 柚子晚安电台 -->
+          <article class="atelier-app-card theme-honey">
+            <div class="atelier-card-top">
+              <div class="atelier-card-copy">
+                <div class="atelier-card-meta-row">
+                  <span class="ref-type-badge record" data-i18n="cardRecordTag">记录型</span>
+                  <span class="ref-stat-meta" id="homeAppAStat">本月 0 / 10 天</span>
+                </div>
+                <h3 data-i18n="appACardTitle">柚子晚安电台</h3>
+                <p data-i18n="appACardDesc">
+                  每晚睡前 10 秒写下一件小疲惫，呆呆柚帮你拿小扫帚扫走烦恼并道晚安，盖章收集风味柚子干。
+                </p>
+              </div>
+              <div class="atelier-card-figure">
+                <img src="./assets/expressions/sleep.png" alt="柚子晚安电台" />
+              </div>
+            </div>
+
+            <div class="atelier-card-bottom">
+              <div class="ref-progress-track" aria-hidden="true">
+                <div class="ref-progress-fill" id="homeAppAProgress"></div>
+              </div>
+              <div class="atelier-card-foot-row">
+                <div class="ref-feature-pills">
+                  <span class="ref-mini-pill" data-i18n="appAPill1">10 秒打卡</span>
+                  <span class="ref-mini-pill" data-i18n="appAPill2">零负罪感</span>
+                  <span class="ref-mini-pill" data-i18n="appAPill3">风味收藏</span>
+                </div>
+                <a class="atelier-launch-btn honey-btn" href="./app-a/index.html" data-i18n="appACardBtn">
+                  打开《柚子晚安电台》 →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 右卡：柚叶青 · 给疲惫朋友递柚子干 -->
+          <article class="atelier-app-card theme-leaf">
+            <div class="atelier-card-top">
+              <div class="atelier-card-copy">
+                <div class="atelier-card-meta-row">
+                  <span class="ref-type-badge game" data-i18n="cardGameTag">游戏型</span>
+                  <span class="ref-stat-meta" id="homeAppBStat">🏆 最高 0 分</span>
+                </div>
+                <h3 data-i18n="appBCardTitle">给疲惫朋友递柚子干</h3>
+                <p data-i18n="appBCardDesc">
+                  30 秒内给窗口里赶工疲惫的朋友递上柚子干，躲开催促喇叭，5 连击触发「一发呆时间变慢」！
+                </p>
+              </div>
+              <div class="atelier-card-figure">
+                <img src="./assets/expressions/sad.png" alt="给疲惫朋友递柚子干" />
+              </div>
+            </div>
+
+            <div class="atelier-card-bottom">
+              <div class="ref-progress-track" aria-hidden="true">
+                <div class="ref-progress-fill game-fill" id="homeAppBProgress"></div>
+              </div>
+              <div class="atelier-card-foot-row">
+                <div class="ref-feature-pills">
+                  <span class="ref-mini-pill" data-i18n="appBPill1">连击加分</span>
+                  <span class="ref-mini-pill" data-i18n="appBPill2">发呆减速</span>
+                  <span class="ref-mini-pill" data-i18n="appBPill3">战绩存图</span>
+                </div>
+                <a class="atelier-launch-btn leaf-btn" href="./app-b/index.html" data-i18n="appBCardBtn">
+                  打开《给疲惫朋友递柚子干》 →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 标签页：「角色」档案卡（默认展开） -->
+      <section class="tab-panel" id="panel-role" role="tabpanel">
+        <div class="panel-surface-card">
+          <div class="panel-head">
+            <h2 data-i18n="profileSectionTitle">呆呆柚 · 角色档案</h2>
+            <p data-i18n="profileSectionSub">住在果核镇溪畔木桥的元气零食分享官</p>
+          </div>
+          <div class="profile-grid">
+            <div class="trait-card">
+              <div class="trait-label">🍋 <span data-i18n="traitPosLabel">角色定位</span></div>
+              <div class="trait-val" data-i18n="traitPosVal">元气零食分享官</div>
+            </div>
+            <div class="trait-card">
+              <div class="trait-label">💛 <span data-i18n="traitPersLabel">性格设定</span></div>
+              <div class="trait-val" data-i18n="traitPersVal">温柔、乐观、慢半拍但非常热心</div>
+            </div>
+            <div class="trait-card">
+              <div class="trait-label">🌿 <span data-i18n="traitHabitLabel">习惯与反应</span></div>
+              <div class="trait-val" data-i18n="traitHabitVal">思考时摸下巴；闻到柚子香或见朋友开心时，头顶绿叶精神立起</div>
+            </div>
+            <div class="trait-card">
+              <div class="trait-label">🫧 <span data-i18n="traitPowerLabel">专属能力</span></div>
+              <div class="trait-val" data-i18n="traitPowerVal">一发呆，周围的时间就会慢下来</div>
+            </div>
+            <div class="trait-card">
+              <div class="trait-label">🪴 <span data-i18n="traitLikeLabel">喜好与雷点</span></div>
+              <div class="trait-val" data-i18n="traitLikeVal">喜欢安静的角落 · 极度讨厌被催促</div>
+            </div>
+            <div class="trait-card">
+              <div class="trait-label">🧹 <span data-i18n="traitDutyLabel">镇上日常分工</span></div>
+              <div class="trait-val" data-i18n="traitDutyVal">打扫卫生、给疲惫朋友递柚子干、每天对大家说晚安</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 标签页：「表情」20 枚官方表情包 + 合集 + 6 套 3D 立绘 -->
+      <section class="tab-panel" id="panel-expr" role="tabpanel" hidden>
+        <div class="panel-surface-card">
+          <div class="panel-head panel-head-flex">
+            <div>
+              <h2 data-i18n="galleryTitle">呆呆柚表情包 &amp; 互动立绘</h2>
+              <p data-i18n="gallerySub">点击任意表情可高清预览或保存使用，立绘可联动上方展台</p>
+            </div>
+            <div class="sub-pills-bar" role="tablist" aria-label="表情展示视图">
+              <button class="sub-pill-btn active" type="button" data-expr-view="stickers" data-i18n="exprSubStickers">20 枚表情包</button>
+              <button class="sub-pill-btn" type="button" data-expr-view="sheet" data-i18n="exprSubSheet">20 宫格合集</button>
+              <button class="sub-pill-btn" type="button" data-expr-view="3d" data-i18n="exprSub3d">6 套 3D 立绘</button>
+            </div>
+          </div>
+
+          <div id="exprViewStickers">
+            <div id="stickerGrid" class="sticker-grid"></div>
+          </div>
+
+          <div id="exprViewSheet" hidden>
+            <div class="sheet-preview-card">
+              <img
+                id="sheetFullImg"
+                class="sheet-preview-img"
+                src="./assets/stickers/sheet-20.jpg"
+                alt="呆呆柚 20 枚官方表情包合集"
+              />
+              <div class="sheet-preview-foot">
+                <span data-i18n="sheetCaption">呆呆柚 20 款日常表情合集原图（点击可全屏放大或保存）</span>
+                <div class="sheet-preview-actions">
+                  <button id="sheetZoomBtn" class="btn btn-outline btn-sm" type="button" data-i18n="zoomReadBtn">放大查看</button>
+                  <a class="btn btn-primary btn-sm" href="./assets/stickers/sheet-20.jpg" download="daidaiyou-stickers-20.jpg" data-i18n="downloadAssetBtn">保存原图</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="exprView3d" hidden>
+            <div class="gallery-grid">
+              <div class="exp-card" data-preview="think">
+                <img src="./assets/expressions/idle.png" alt="摸下巴思考" />
+                <h4 data-i18n="expIdleTitle">摸下巴思考</h4>
+                <p data-i18n="expIdleDesc">平时状态 · 慢半拍酝酿好点子</p>
+              </div>
+              <div class="exp-card" data-preview="yuzu">
+                <img src="./assets/expressions/happy.png" alt="绿叶精神立起" />
+                <h4 data-i18n="expHappyTitle">绿叶精神立起</h4>
+                <p data-i18n="expHappyDesc">闻到柚子香或朋友开心时</p>
+              </div>
+              <div class="exp-card" data-preview="proud">
+                <img src="./assets/expressions/proud.png" alt="元气满格庆祝" />
+                <h4 data-i18n="expProudTitle">元气满格庆祝</h4>
+                <p data-i18n="expProudDesc">连续打卡或游戏高分欢呼</p>
+              </div>
+              <div class="exp-card" data-preview="snack">
+                <img src="./assets/expressions/sad.png" alt="递柚子干安慰" />
+                <h4 data-i18n="expSadTitle">递柚子干安慰</h4>
+                <p data-i18n="expSadDesc">安慰低落或赶工疲惫的朋友</p>
+              </div>
+              <div class="exp-card" data-preview="surprised">
+                <img src="./assets/expressions/surprised.png" alt="好久不见打招呼" />
+                <h4 data-i18n="expSurprisedTitle">好久不见打招呼</h4>
+                <p data-i18n="expSurprisedDesc">初见、久别重逢或被戳一下</p>
+              </div>
+              <div class="exp-card" data-preview="goodnight">
+                <img src="./assets/expressions/sleep.png" alt="打扫与道晚安" />
+                <h4 data-i18n="expSleepTitle">打扫与道晚安</h4>
+                <p data-i18n="expSleepDesc">小镇打扫完工，温柔说晚安</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 标签页：「视频」干净双竖屏播放卡 -->
+      <section class="tab-panel" id="panel-video" role="tabpanel" hidden>
+        <div class="panel-surface-card">
+          <div class="panel-head">
+            <h2 data-i18n="videoTitle">呆呆柚的日常短片</h2>
+            <p data-i18n="videoSub">果核镇溪畔木桥的小故事，点开看看呆呆柚的慢节奏日常</p>
+          </div>
+
+          <div class="shorts-grid">
+            <article class="short-card">
+              <div class="phone-video-frame">
+                <video
+                  id="shortVideo1"
+                  class="short-video-el"
+                  controls
+                  playsinline
+                  loop
+                  preload="none"
+                  data-current-src="./assets/media/short01-zh-web.mp4"
+                  poster="./assets/media/short01-cover.png?v=9"
+                >
+                  <source src="./assets/media/short01-zh-web.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="comic-ep-actions">
+                <a id="short1HdLink" class="btn btn-primary btn-sm" style="flex: 1;" href="./shorts-export/daidaiyou-short01-zh.mp4" download="daidaiyou-short01-zh.mp4">
+                  ⬇ <span data-i18n="downloadHDVideo">保存高清视频</span>
+                </a>
+                <a class="btn btn-outline btn-sm" href="./assets/media/short01-cover.png" download="short01-cover.png" data-i18n="downloadCoverBtn">
+                  保存封面
+                </a>
+              </div>
+            </article>
+
+            <article class="short-card">
+              <div class="phone-video-frame">
+                <video
+                  id="shortVideo2"
+                  class="short-video-el"
+                  controls
+                  playsinline
+                  loop
+                  preload="none"
+                  data-current-src="./assets/media/short02-zh-web.mp4"
+                  poster="./assets/media/short02-cover.png?v=9"
+                >
+                  <source src="./assets/media/short02-zh-web.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="comic-ep-actions">
+                <a id="short2HdLink" class="btn btn-primary btn-sm" style="flex: 1;" href="./shorts-export/daidaiyou-short02-zh.mp4" download="daidaiyou-short02-zh.mp4">
+                  ⬇ <span data-i18n="downloadHDVideo">保存高清视频</span>
+                </a>
+                <a class="btn btn-outline btn-sm" href="./assets/media/short02-cover.png" download="short02-cover.png" data-i18n="downloadCoverBtn">
+                  保存封面
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 标签页：「漫画」两部高清四格漫画 -->
+      <section class="tab-panel" id="panel-comic" role="tabpanel" hidden>
+        <div class="panel-surface-card">
+          <div class="panel-head">
+            <h2 data-i18n="comicTitle">呆呆柚的四格漫画合集</h2>
+            <p data-i18n="comicSub">点击漫画可进入全屏高清阅读模式，支持翻页与保存原图</p>
+          </div>
+          <div class="comic-showcase-grid">
+            <article class="comic-episode-card">
+              <div class="comic-ep-head">
+                <span class="comic-badge" data-i18n="comicEp1Badge">第 1 话 · 四格漫画</span>
+                <h3 data-i18n="comicEp1Title">《用 AI 记录每一天》</h3>
+                <p data-i18n="comicEp1Desc">背着小书包元气出发，把想法说清楚，画出越来越像自己的呆呆柚！</p>
+              </div>
+              <button class="comic-frame-btn" type="button" data-open-comic="0" aria-label="放大阅读第 1 话">
+                <img src="./assets/comics/comic-01.jpg" alt="四格漫画第 1 话：用 AI 记录每一天" />
+              </button>
+              <div class="comic-ep-actions">
+                <button class="btn btn-primary btn-sm" style="flex: 1;" type="button" data-open-comic="0">
+                  🔍 <span data-i18n="zoomReadBtn">放大查看</span>
+                </button>
+                <a class="btn btn-outline btn-sm" href="./assets/comics/comic-01.jpg" download="daidaiyou-comic-01.jpg" data-i18n="downloadAssetBtn">
+                  保存原图
+                </a>
+              </div>
+            </article>
+
+            <article class="comic-episode-card">
+              <div class="comic-ep-head">
+                <span class="comic-badge" data-i18n="comicEp2Badge">第 2 话 · 四格漫画</span>
+                <h3 data-i18n="comicEp2Title">《呆呆柚的 Prompt 小课堂》</h3>
+                <p data-i18n="comicEp2Desc">收到需求别慌张，先拆成「主体·风格·细节·画面感」关键词，再递一包柚子干！</p>
+              </div>
+              <button class="comic-frame-btn" type="button" data-open-comic="1" aria-label="放大阅读第 2 话">
+                <img src="./assets/comics/comic-02.jpg" alt="四格漫画第 2 话：呆呆柚的 Prompt 小课堂" />
+              </button>
+              <div class="comic-ep-actions">
+                <button class="btn btn-primary btn-sm" style="flex: 1;" type="button" data-open-comic="1">
+                  🔍 <span data-i18n="zoomReadBtn">放大查看</span>
+                </button>
+                <a class="btn btn-outline btn-sm" href="./assets/comics/comic-02.jpg" download="daidaiyou-comic-02.jpg" data-i18n="downloadAssetBtn">
+                  保存原图
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 果核镇 8 邻居串门地图（与主站、佛小柑页双向互通） -->
+    <section class="ddy-neighbors-card" aria-label="果核镇邻里串门">
+      <div class="ddy-neighbors-head">
+        <div>
+          <span class="ddy-neighbors-kicker">
+            <span class="ddy-neighbors-dot" aria-hidden="true"></span>
+            <span data-i18n="neighborsKicker">VISIT NEIGHBORS · 果核镇串门地图</span>
+          </span>
+          <h2 class="ddy-neighbors-title" data-i18n="neighborsTitle">顺路去其他果核邻居的房间坐坐</h2>
+        </div>
+        <a class="ddy-neighbors-mail-btn" href="../../index.html?mailbox=pomelo#mailbox-portal" target="_top">
+          <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6L10 10.8L16.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-i18n="neighborsMailBtn">给呆呆柚留一件小事</span>
+        </a>
+      </div>
+
+      <div class="ddy-neighbors-grid">
+        <a class="ddy-neighbor-link" href="../../room.html?role=pineapple" target="_top">
+          <img src="../../assets/char-pineapple.png" alt="菠大炮" loading="lazy" />
+          <span data-i18n="nb_pineapple">菠大炮</span>
+        </a>
+        <a class="ddy-neighbor-link" href="../../room.html?role=strawberry" target="_top">
+          <img src="../../assets/char-strawberry.png" alt="草莓菜" loading="lazy" />
+          <span data-i18n="nb_strawberry">草莓菜</span>
+        </a>
+        <a class="ddy-neighbor-link is-current" href="./index.html" aria-current="page">
+          <img src="../../assets/char-pomelo.png" alt="呆呆柚" loading="lazy" />
+          <span data-i18n="nb_pomelo">呆呆柚</span>
+        </a>
+        <a class="ddy-neighbor-link" href="../foxiaogan/index.html" target="_top">
+          <img src="../../assets/char-bergamot.png" alt="佛小柑" loading="lazy" />
+          <span data-i18n="nb_bergamot">佛小柑</span>
+        </a>
+        <a class="ddy-neighbor-link" href="../../room.html?role=peach" target="_top">
+          <img src="../../assets/char-peach.png" alt="举重桃" loading="lazy" />
+          <span data-i18n="nb_peach">举重桃</span>
+        </a>
+        <a class="ddy-neighbor-link" href="../../room.html?role=grape" target="_top">
+          <img src="../../assets/char-grape.png" alt="葡小萄" loading="lazy" />
+          <span data-i18n="nb_grape">葡小萄</span>
+        </a>
+        <a class="ddy-neighbor-link" href="../../room.html?role=apple" target="_top">
+          <img src="../../assets/char-apple.png" alt="青苹果" loading="lazy" />
+          <span data-i18n="nb_apple">青苹果</span>
+        </a>
+        <a class="ddy-neighbor-link" href="../shixiaojia/index.html" target="_top">
+          <img src="../../assets/char-sugarapple.png" alt="释小迦" loading="lazy" />
+          <span data-i18n="nb_sugarapple">释小迦</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- 弹窗 1：在安静角落留一件小事 -->
+  <div class="modal-overlay" id="guestbookModal" role="dialog" aria-modal="true" aria-labelledby="guestbookTitle">
+    <div class="modal-box">
+      <h3 id="guestbookTitle" data-i18n="guestbookTitle">在安静角落留一件小事</h3>
+      <p data-i18n="guestbookSub"></p>
+      <textarea
+        id="guestbookInput"
+        class="guestbook-input"
+        rows="3"
+        maxlength="100"
+        data-i18n-placeholder="guestbookPlaceholder"
+      ></textarea>
+      <div style="display: flex; gap: 10px;">
+        <button id="guestbookSubmitBtn" class="btn btn-primary" style="flex: 1;" type="button" data-i18n="guestbookSend">
+          塞进呆呆柚的零食盒
+        </button>
+        <button id="guestbookCloseBtn" class="btn btn-outline" type="button" data-i18n="closeBtn">知道了</button>
+      </div>
+      <div id="guestbookList" class="guestbook-list"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：果核镇世界观介绍 -->
+  <div class="modal-overlay" id="townModal" role="dialog" aria-modal="true" aria-labelledby="townModalTitle">
+    <div class="modal-box">
+      <h3 id="townModalTitle" data-i18n="townModalTitle">果核镇 · 呆呆柚的安静角落</h3>
+      <p data-i18n="townModalBody"></p>
+      <button id="townModalClose" class="btn btn-primary" style="width: 100%;" type="button" data-i18n="closeBtn">知道了</button>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：PWA 安装指引 -->
+  <div class="modal-overlay" id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+    <div class="modal-box">
+      <h3 id="pwaModalTitle" data-i18n="pwaModalTitle">把呆呆柚装进手机主屏</h3>
+      <p data-i18n="pwaModalBody"></p>
+      <button class="btn btn-primary" style="width: 100%;" id="pwaModalClose" type="button" data-i18n="closeBtn">知道了</button>
+    </div>
+  </div>
+
+  <!-- 弹窗 4：表情包 & 四格漫画全屏高清灯箱 -->
+  <div class="modal-overlay" id="mediaLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-box lightbox-box">
+      <div class="lightbox-head">
+        <strong id="lightboxTitle"></strong>
+        <button id="lightboxCloseBtn" class="btn btn-outline btn-sm" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="lightbox-stage">
+        <button id="lightboxPrevBtn" class="lightbox-nav prev" type="button" aria-label="上一张">‹</button>
+        <img id="lightboxImg" class="lightbox-img" alt="" />
+        <button id="lightboxNextBtn" class="lightbox-nav next" type="button" aria-label="下一张">›</button>
+      </div>
+      <div class="lightbox-foot">
+        <span id="lightboxCounter" class="lightbox-counter"></span>
+        <a id="lightboxDownloadBtn" class="btn btn-primary btn-sm" href="#" download data-i18n="downloadAssetBtn">保存原图</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/i18n.js?v=16"></script>
+  <script src="./js/home.js?v=16"></script>
+  <script src="./follow/follow.js?v=16" defer></script>
+</body>
+</html>

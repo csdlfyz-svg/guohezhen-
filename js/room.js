@@ -13,7 +13,7 @@ import {
   hideToast,
   iconSvg,
   escapeHtml
-} from './store.js';
+} from './store.js?v=4';
 
 const navMount = document.getElementById('room-nav');
 const mainMount = document.getElementById('room-main');

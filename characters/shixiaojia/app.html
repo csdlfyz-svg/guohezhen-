@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>释小迦的果果大冒险</title>
+  <link rel="stylesheet" href="../../css/common.css?v=4" />
+  <style>
+    body.sxj-game {
+      margin: 0;
+      background: var(--sxj-bg);
+      color: var(--sxj-deep);
+      font-family: var(--font-body);
+      line-height: 1.5;
+    }
+    body.sxj-game main {
+      padding-top: 0;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 18px 24px;
+    }
+    .g-head, .g-stats, .g-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .g-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--sxj-green-soft);
+      border: 1px solid var(--sxj-line-strong);
+      color: var(--sxj-deep);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .g-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--sxj-muted);
+    }
+    .g-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 14px 0 12px;
+    }
+    .g-reaction {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1.5px solid var(--sxj-line-strong);
+      background: var(--sxj-paper);
+      flex-shrink: 0;
+    }
+    .g-title-row h1 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      color: var(--sxj-deep);
+    }
+    .g-speech {
+      color: var(--sxj-ink-soft);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .g-stats {
+      background: var(--sxj-paper);
+      border: 1.5px solid var(--sxj-line);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin: 12px 0 14px;
+      box-shadow: var(--sxj-shadow-sm);
+    }
+    .g-stat-item {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--sxj-deep);
+    }
+    .g-stat-item span {
+      margin-left: 4px;
+      color: var(--sxj-green);
+    }
+    .g-stage {
+      position: relative;
+      border: 2px solid var(--sxj-line-strong);
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--sxj-canvas-sky);
+      box-shadow: var(--sxj-shadow-md);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: none;
+    }
+    .g-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: var(--sxj-glass);
+      padding: 20px;
+    }
+    .g-overlay[hidden] {
+      display: none;
+    }
+    .g-overlay-card {
+      max-width: 400px;
+    }
+    .g-overlay img {
+      height: 124px;
+      width: auto;
+      margin: 0 auto 10px;
+      object-fit: contain;
+      filter: var(--sxj-shadow-figure);
+    }
+    .g-overlay h2 {
+      margin: 0 0 8px;
+      color: var(--sxj-deep);
+      font-size: 1.35rem;
+    }
+    .g-overlay p {
+      margin: 0 0 16px;
+      color: var(--sxj-ink-soft);
+      font-size: 0.9rem;
+    }
+    .g-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--sxj-grad-btn-green);
+      color: var(--sxj-ink-on-deep);
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: var(--sxj-shadow-btn-green);
+      cursor: pointer;
+    }
+    .g-btn--gold {
+      background: var(--sxj-grad-btn-gold);
+      color: var(--sxj-gold-ink);
+      box-shadow: var(--sxj-shadow-btn-gold);
+    }
+    .g-btn--soft {
+      background: var(--sxj-paper);
+      color: var(--sxj-deep);
+      border: 1.5px solid var(--sxj-line-strong);
+      box-shadow: none;
+    }
+    .g-controls {
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .g-note {
+      text-align: center;
+      color: var(--sxj-muted);
+      font-size: 0.8rem;
+      margin: 12px 0 0;
+    }
+  </style>
+</head>
+<body class="sxj-game">
+  <main>
+    <header class="g-head">
+      <button type="button" class="g-back" id="backBtn">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="gameBackBtn">返回小屋</span>
+      </button>
+      <span class="g-kicker">SHI XIAO JIA · MINI GAME</span>
+    </header>
+
+    <div class="g-title-row">
+      <img id="reactionImg" class="g-reaction" src="./assets/stickers/21.jpg" alt="释小迦" width="64" height="64" />
+      <div>
+        <h1 data-i18n="gameTitle">释小迦的果果大冒险</h1>
+        <div id="speech" class="g-speech" aria-live="polite" data-i18n="gameSpeechInit">今天也要勇敢一点！接住水果、躲开小虫子～</div>
+      </div>
+    </div>
+
+    <div class="g-stats">
+      <div class="g-stat-item"><b data-i18n="gameStatScore">得分</b><span id="score">0</span></div>
+      <div class="g-stat-item"><b data-i18n="gameStatLife">生命</b><span id="life">♥♥♥</span></div>
+      <div class="g-stat-item"><b data-i18n="gameStatBest">最高分</b><span id="best">0</span></div>
+      <div class="g-stat-item"><b data-i18n="gameStatTime">时间</b><span><em id="time" style="font-style:normal">30</em>s</span></div>
+    </div>
+
+    <div class="g-stage">
+      <canvas id="field" width="720" height="420" aria-label="果果收集游戏"></canvas>
+      <div class="g-overlay" id="overlay">
+        <div class="g-overlay-card">
+          <img id="mascot" src="./assets/char-cutout.png" alt="释小迦" width="108" height="124" />
+          <h2 id="heading" data-i18n="gameReadyHead">准备好冒险了吗？</h2>
+          <p id="message" data-i18n="gameReadyMsg">接住掉落的水果（+10 分），躲开害怕的小虫子！每局 30 秒。</p>
+          <button type="button" class="g-btn g-btn--gold" id="startBtn" data-i18n="gameStartBtn">开始游戏</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="g-controls">
+      <button type="button" class="g-btn g-btn--soft" id="leftBtn">◀ <span data-i18n="gameBtnLeft">左移</span></button>
+      <button type="button" class="g-btn" id="pauseBtn" data-i18n="gameBtnPause">暂停</button>
+      <button type="button" class="g-btn g-btn--soft" id="rightBtn"><span data-i18n="gameBtnRight">右移</span> ▶</button>
+      <button type="button" class="g-btn g-btn--soft" id="muteBtn" data-i18n="gameSoundOn">声音：开</button>
+    </div>
+    <p class="g-note" data-i18n="gameControlNote">电脑：← → 或 A / D，空格暂停；手机：拖动画面或按住方向按钮。</p>
+  </main>
+
+  <script src="./i18n.js?v=1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const canvas = $('field');
+      const ctx = canvas.getContext('2d');
+      const mascot = $('mascot');
+      const reactionImg = $('reactionImg');
+
+      const FACES = {
+        idle: './assets/stickers/21.jpg',
+        catch: './assets/stickers/01.jpg',
+        bug: './assets/stickers/10.jpg',
+        ended: './assets/stickers/06.jpg',
+      };
+
+      const style = getComputedStyle(document.documentElement);
+      const SKY_COLOR = style.getPropertyValue('--sxj-canvas-sky').trim();
+      const GROUND_COLOR = style.getPropertyValue('--sxj-canvas-ground').trim();
+
+      let mode = 'ready';
+      let x = 360;
+      let score = 0;
+      let life = 3;
+      let elapsed = 0;
+      let spawn = 0;
+      let items = [];
+      let lastTs = 0;
+      let keys = {};
+      let muted = false;
+      let audioCtx = null;
+      let best = 0;
+      let speechKey = 'gameSpeechInit';
+      let lastHud = { score: -1, life: -1, time: -1, best: -1 };
+      let rafId = null;
+
+      try {
+        best = Number(localStorage.getItem('sxjBest')) || 0;
+      } catch (_) {}
+
+      function t(key) {
+        return window.SHIXIAOJIA_I18N ? window.SHIXIAOJIA_I18N.t(key) : key;
+      }
+
+      function setReaction(type, msgKey) {
+        speechKey = msgKey;
+        $('speech').textContent = t(msgKey);
+        const nextSrc = FACES[type] || FACES.idle;
+        if (reactionImg.getAttribute('src') !== nextSrc) {
+          reactionImg.setAttribute('src', nextSrc);
+        }
+      }
+
+      function playTone(freq) {
+        if (muted) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.045, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.16);
+        } catch (_) {}
+      }
+
+      function syncHud(force) {
+        const remain = Math.max(0, Math.ceil(30 - elapsed));
+        if (force || lastHud.score !== score) {
+          $('score').textContent = String(score);
+          lastHud.score = score;
+        }
+        if (force || lastHud.life !== life) {
+          $('life').textContent = '♥'.repeat(Math.max(0, life)) + '♡'.repeat(Math.max(0, 3 - life));
+          lastHud.life = life;
+        }
+        if (force || lastHud.time !== remain) {
+          $('time').textContent = String(remain);
+          lastHud.time = remain;
+        }
+        if (force || lastHud.best !== best) {
+          $('best').textContent = String(best);
+          lastHud.best = best;
+        }
+      }
+
+      function syncOverlayTexts() {
+        $('speech').textContent = t(speechKey);
+        $('muteBtn').textContent = t(muted ? 'gameSoundOff' : 'gameSoundOn');
+        $('pauseBtn').textContent = t(mode === 'paused' ? 'gameBtnContinue' : 'gameBtnPause');
+        if (mode === 'ready') {
+          $('heading').textContent = t('gameReadyHead');
+          $('message').textContent = t('gameReadyMsg');
+          $('startBtn').textContent = t('gameStartBtn');
+        } else if (mode === 'paused') {
+          $('heading').textContent = t('gamePausedHead');
+          $('message').textContent = t('gamePausedMsg');
+          $('startBtn').textContent = t('gameResumeBtn');
+        } else if (mode === 'ended') {
+          $('heading').textContent = `${t('gameOverPrefix')} · ${score} ${t('statScoreUnit')}`;
+          $('message').textContent = t(score >= 150 ? 'gameOverHigh' : 'gameOverNorm');
+          $('startBtn').textContent = t('gameAgainBtn');
+        }
+      }
+
+      function drawScene() {
+        ctx.fillStyle = SKY_COLOR;
+        ctx.fillRect(0, 0, 720, 420);
+        ctx.fillStyle = GROUND_COLOR;
+        ctx.beginPath();
+        ctx.ellipse(360, 435, 480, 85, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '32px sans-serif';
+        ctx.textAlign = 'center';
+        for (const item of items) {
+          ctx.fillText(item.icon, item.x, item.y);
+        }
+        if (mascot.complete && mascot.naturalWidth) {
+          ctx.drawImage(mascot, x - 44, 304, 88, 106);
+        }
+      }
+
+      function begin() {
+        if (mode === 'paused') {
+          mode = 'playing';
+        } else {
+          x = 360;
+          score = 0;
+          life = 3;
+          elapsed = 0;
+          spawn = 0;
+          items = [];
+          mode = 'playing';
+          setReaction('idle', 'gameSpeechGo');
+        }
+        keys = {};
+        $('overlay').hidden = true;
+        $('pauseBtn').textContent = t('gameBtnPause');
+        playTone(520);
+        syncHud(true);
+        lastTs = performance.now();
+        ensureLoop();
+      }
+
+      function pause() {
+        if (mode !== 'playing') return;
+        mode = 'paused';
+        keys = {};
+        $('overlay').hidden = false;
+        syncOverlayTexts();
+        stopLoop();
+        drawScene();
+      }
+
+      function end() {
+        mode = 'ended';
+        best = Math.max(best, score);
+        try {
+          localStorage.setItem('sxjBest', String(best));
+        } catch (_) {}
+        if (window.parent && window.parent !== window) {
+          try { window.parent.postMessage('sxj-stats-updated', '*'); } catch (_) {}
+        }
+        setReaction('ended', score >= 150 ? 'gameOverHigh' : 'gameOverNorm');
+        syncHud(true);
+        $('overlay').hidden = false;
+        syncOverlayTexts();
+        stopLoop();
+        drawScene();
+      }
+
+      function stopLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function tick(ts) {
+        rafId = null;
+        if (mode !== 'playing') return;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0);
+        lastTs = ts;
+
+        elapsed += dt;
+        const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+        x = Math.max(46, Math.min(674, x + dir * 360 * dt));
+
+        spawn += dt;
+        if (spawn > 0.65) {
+          spawn = 0;
+          const bug = Math.random() < 0.25;
+          const fruits = ['🍎', '🍐', '🍇', '🍊'];
+          items.push({
+            x: 34 + Math.random() * 652,
+            y: -24,
+            bug,
+            speed: 125 + elapsed * 4 + Math.random() * 55,
+            icon: bug ? '🐛' : fruits[Math.floor(Math.random() * fruits.length)],
+          });
+        }
+
+        for (let i = items.length - 1; i >= 0; i--) {
+          const item = items[i];
+          item.y += item.speed * dt;
+          if (item.y > 318 && item.y < 405 && Math.abs(item.x - x) < 48) {
+            items.splice(i, 1);
+            if (item.bug) {
+              life -= 1;
+              playTone(180);
+              setReaction('bug', 'gameSpeechBug');
+              if (life <= 0) {
+                end();
+                return;
+              }
+            } else {
+              score += 10;
+              playTone(740);
+              setReaction('catch', 'gameSpeechCatch');
+            }
+          } else if (item.y > 450) {
+            items.splice(i, 1);
+          }
+        }
+
+        if (elapsed >= 30) {
+          end();
+          return;
+        }
+
+        syncHud(false);
+        drawScene();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function ensureLoop() {
+        if (!rafId && mode === 'playing') {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      $('backBtn').addEventListener('click', () => {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage('return-home', '*');
+        } else {
+          window.location.href = './index.html';
+        }
+      });
+
+      $('startBtn').addEventListener('click', begin);
+      $('pauseBtn').addEventListener('click', () => (mode === 'paused' ? begin() : pause()));
+      $('muteBtn').addEventListener('click', () => {
+        muted = !muted;
+        $('muteBtn').textContent = t(muted ? 'gameSoundOff' : 'gameSoundOn');
+      });
+
+      function handleKey(e, isDown) {
+        if (e.key === ' ' && isDown && (mode === 'playing' || mode === 'paused')) {
+          e.preventDefault();
+          if (mode === 'playing') pause();
+          else begin();
+          return;
+        }
+        const map = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right' };
+        const dir = map[e.key];
+        if (dir) {
+          e.preventDefault();
+          keys[dir] = isDown;
+        }
+      }
+      window.addEventListener('keydown', (e) => handleKey(e, true));
+      window.addEventListener('keyup', (e) => handleKey(e, false));
+
+      [['leftBtn', 'left'], ['rightBtn', 'right']].forEach(([btnId, dir]) => {
+        const btn = $(btnId);
+        btn.addEventListener('pointerdown', (e) => {
+          btn.setPointerCapture(e.pointerId);
+          keys[dir] = true;
+        });
+        const stop = () => { keys[dir] = false; };
+        btn.addEventListener('pointerup', stop);
+        btn.addEventListener('pointercancel', stop);
+      });
+
+      function moveToPointer(e) {
+        if (mode !== 'playing') return;
+        const rect = canvas.getBoundingClientRect();
+        x = Math.max(46, Math.min(674, ((e.clientX - rect.left) * 720) / rect.width));
+      }
+      canvas.addEventListener('pointerdown', (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        moveToPointer(e);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (e.buttons) moveToPointer(e);
+      });
+
+      document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+      window.addEventListener('blur', () => { keys = {}; });
+      window.addEventListener('message', (e) => {
+        if (e.data === 'pause-game') pause();
+        if (e.data && e.data.type === 'sxj-lang' && window.SHIXIAOJIA_I18N) {
+          window.SHIXIAOJIA_I18N.setLang(e.data.lang);
+        }
+      });
+
+      window.addEventListener('sxj:langchange', () => {
+        document.title = t('gamePageTitle');
+        syncOverlayTexts();
+      });
+
+      mascot.addEventListener('load', drawScene);
+      document.addEventListener('DOMContentLoaded', () => {
+        document.title = t('gamePageTitle');
+        syncHud(true);
+        syncOverlayTexts();
+        drawScene();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F6CA44" />
+  <meta name="description" content="呆呆柚治愈小游戏：30 秒内给赶工疲惫的果核镇朋友递柚子干，连击触发发呆慢时间。" />
+  <title>给疲惫朋友递柚子干 · 呆呆柚</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- 统一果核镇悬浮胶囊顶栏 -->
+    <header class="app-topbar">
+      <a class="town-back-pill" href="../index.html">
+        <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5L7.5 10L12.5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="backHome">呆呆柚的房间</span>
+      </a>
+      <div class="app-topbar-right">
+        <button id="muteBtn" class="topbar-pill-btn" type="button">🔊 <span data-i18n="gameSoundOn">音效开</span></button>
+        <div class="lang-seg" role="group" aria-label="语言切换">
+          <button class="lang-seg-btn active" type="button" data-lang-pick="zh">中</button>
+          <button class="lang-seg-btn" type="button" data-lang-pick="ko">한</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="game-head">
+        <h1 data-i18n="appBTitle">给疲惫朋友递柚子干</h1>
+        <p data-i18n="appBHeaderSub">30 秒治愈投喂 · 连击 5 次发动发呆慢时间</p>
+      </div>
+
+      <!-- 1. 开始画面 -->
+      <section id="startScreen" class="game-panel start-panel">
+        <div class="start-aura" aria-hidden="true"></div>
+        <img class="start-hero-img" src="../assets/expressions/sad.png" alt="递柚子干的呆呆柚" />
+        <div class="mini-wood-shelf" aria-hidden="true"></div>
+        <h2 data-i18n="gameStartTitle">果核镇的朋友赶工累坏啦！</h2>
+        <div class="best-pill">🏆 <span data-i18n="gameBestLabel">历史最高安抚</span>：<strong id="startBestVal">0</strong> <span data-i18n="statFriendsUnit">位朋友</span></div>
+
+        <ul class="rule-list">
+          <li><span class="rule-icon">🍬</span><span data-i18n="gameRule1">点击探出头的「疲惫朋友」递柚子干 +1（金色大朋友 +3）</span></li>
+          <li><span class="rule-icon">📢</span><span data-i18n="gameRule2">避开讨厌的「催促大喇叭」，误点 -1 且断连击</span></li>
+          <li><span class="rule-icon">🫧</span><span data-i18n="gameRule3">连击 5 次触发专属能力「一发呆时间变慢」，全场减速 2 倍！</span></li>
+        </ul>
+
+        <button id="startGameBtn" class="btn btn-primary btn-lg" type="button" data-i18n="gameStartBtn">
+          开始 30 秒投喂
+        </button>
+      </section>
+
+      <!-- 2. 游玩画面 -->
+      <section id="playScreen" class="game-panel play-panel" hidden>
+        <!-- 顶部 HUD -->
+        <div class="hud-row">
+          <div class="hud-box">
+            <span class="hud-label" data-i18n="gameScoreLabel">已治愈</span>
+            <strong id="hudScore" class="hud-val">0</strong>
+          </div>
+          <div class="hud-box hud-time">
+            <span class="hud-label" data-i18n="gameTimeLabel">剩余时间</span>
+            <strong id="hudTime" class="hud-val">30.0s</strong>
+          </div>
+          <div class="hud-box">
+            <span class="hud-label" data-i18n="gameComboLabel">元气连击</span>
+            <strong id="hudCombo" class="hud-val">0</strong>
+          </div>
+          <button id="pauseBtn" class="btn btn-outline btn-sm hud-pause" type="button" data-i18n="gamePauseBtn">暂停</button>
+        </div>
+
+        <!-- 呆呆柚实时裁判反馈条 -->
+        <div class="coach-strip">
+          <div class="coach-avatar-wrap">
+            <img id="coachImg" src="../assets/expressions/happy.png" alt="呆呆柚" />
+          </div>
+          <div id="coachSpeech" class="coach-bubble" aria-live="polite"></div>
+        </div>
+
+        <!-- 5 格发呆蓄力槽 -->
+        <div id="slowPowerBar" class="slow-power-bar" role="status" aria-live="polite">
+          <span id="slowPowerFill" class="slow-power-fill"></span>
+          <div class="slow-power-content">
+            <span id="slowPowerText" class="slow-power-label">发呆蓄力</span>
+            <div class="slow-pips" id="slowPips" aria-hidden="true">
+              <span class="pip"></span>
+              <span class="pip"></span>
+              <span class="pip"></span>
+              <span class="pip"></span>
+              <span class="pip"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3×3 小镇窗户 -->
+        <div id="townBoard" class="town-board" role="grid" aria-label="果核镇窗户"></div>
+
+        <!-- 暂停遮罩（切出页面自动暂停） -->
+        <div id="pauseOverlay" class="pause-overlay" hidden>
+          <img src="../assets/expressions/idle.png" alt="摸下巴休息的呆呆柚" />
+          <h3 data-i18n="gamePausedTitle">时间轻轻暂停啦</h3>
+          <p data-i18n="gamePausedDesc">摸下巴喘口气，不急，准备好了再继续~</p>
+          <button id="resumeBtn" class="btn btn-primary" type="button" data-i18n="gameResumeBtn">继续</button>
+        </div>
+      </section>
+
+      <!-- 3. 结算画面 -->
+      <section id="overScreen" class="game-panel over-panel" hidden>
+        <div id="newRecordBadge" class="record-badge" hidden data-i18n="gameNewRecord">🎉 刷新最高纪录！</div>
+        <div class="over-char-wrap">
+          <img id="overCharImg" class="character-img" src="../assets/expressions/proud.png" alt="呆呆柚" />
+          <div id="overStarBurst" class="star-burst" aria-hidden="true"></div>
+        </div>
+        <div class="mini-wood-shelf" aria-hidden="true"></div>
+        <h2 data-i18n="gameOverTitle">本局投喂完成！</h2>
+        <div class="over-score-big" id="overScoreNum">0</div>
+
+        <div class="over-stats-grid">
+          <div class="over-stat">
+            <strong id="overStatFriends">0</strong>
+            <span data-i18n="gameStatFriends">治愈朋友</span>
+          </div>
+          <div class="over-stat">
+            <strong id="overStatCombo">0</strong>
+            <span data-i18n="gameStatCombo">最高连击</span>
+          </div>
+          <div class="over-stat">
+            <strong id="overStatSlows">0</strong>
+            <span data-i18n="gameStatSlows">慢时间次数</span>
+          </div>
+        </div>
+
+        <div id="overQuote" class="speech-bubble" style="margin-bottom: 14px;"></div>
+
+        <div class="over-actions">
+          <button id="saveScoreCardBtn" class="btn btn-green btn-lg" type="button">
+            🖼️ <span data-i18n="gameSaveCard">保存战绩卡</span>
+          </button>
+          <button id="playAgainBtn" class="btn btn-primary btn-lg" type="button" data-i18n="gamePlayAgain">
+            再来一局
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/i18n.js?v=16"></script>
+  <script src="../js/card-export.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

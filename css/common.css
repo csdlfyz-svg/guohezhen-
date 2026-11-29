@@ -286,6 +286,52 @@
   --fg-canvas-mill: rgba(154, 108, 62, 0.34);
   --fg-canvas-leaf: rgba(79, 154, 99, 0.42);
   --fg-steam-wisp: rgba(255, 255, 255, 0.78);
+
+  /* 8. 释小迦专属果果小屋令牌（characters/shixiaojia 专用，统一收口至 :root） */
+  --sxj-bg: #F5F2DF;
+  --sxj-paper: #FFFDF6;
+  --sxj-paper-soft: #F7F6EA;
+  --sxj-paper-warm: #FAF6E6;
+  --sxj-glass: rgba(255, 253, 244, 0.92);
+  --sxj-green: #748C48;
+  --sxj-green-soft: #E7EECF;
+  --sxj-green-mid: #D7E2B8;
+  --sxj-hill: #C9D9A3;
+  --sxj-deep: #43542C;
+  --sxj-deep-hover: #354421;
+  --sxj-line: #DCE2C4;
+  --sxj-line-strong: #C5D19F;
+  --sxj-ink: #313A26;
+  --sxj-ink-soft: #5E684B;
+  --sxj-muted: #7B8265;
+  --sxj-ink-on-deep: #FFFDF6;
+  --sxj-gold: #E9B84F;
+  --sxj-gold-bright: #F4CE74;
+  --sxj-gold-deep: #C5912C;
+  --sxj-gold-soft: #FDF3D6;
+  --sxj-gold-ink: #473619;
+  --sxj-blush: #F2C1B7;
+  --sxj-danger: #C95B48;
+  --sxj-danger-soft: #FBE9E5;
+  --sxj-stage-dark: #1E2418;
+  --sxj-scrim: rgba(26, 33, 21, 0.86);
+  --sxj-canvas-sky: #E8EFCF;
+  --sxj-canvas-ground: #D0DFA6;
+  --sxj-grad-bg: radial-gradient(circle at 10% 8%, rgba(201, 217, 163, 0.34) 0%, transparent 44%), radial-gradient(circle at 90% 14%, rgba(233, 184, 79, 0.16) 0%, transparent 42%), radial-gradient(rgba(116, 140, 72, 0.12) 1px, transparent 1px);
+  --sxj-grad-hero: linear-gradient(124deg, #FFFDF7 0%, #F8F4DF 54%, #E6EECD 100%);
+  --sxj-grad-halo: radial-gradient(circle, rgba(255, 253, 245, 0.96) 0%, rgba(233, 224, 174, 0.62) 56%, transparent 72%);
+  --sxj-grad-portrait: linear-gradient(160deg, #F6F3E0 0%, #E7EECF 100%);
+  --sxj-grad-btn-gold: linear-gradient(180deg, #F4CE74 0%, #E6B244 100%);
+  --sxj-grad-btn-green: linear-gradient(180deg, #748C48 0%, #576E33 100%);
+  --sxj-grad-quote: linear-gradient(135deg, #EEF3DC 0%, #E4ECD0 100%);
+  --sxj-grad-pedestal: linear-gradient(180deg, #D5E2B3 0%, #B8CA8D 100%);
+  --sxj-shadow-sm: 0 4px 14px rgba(67, 84, 44, 0.08);
+  --sxj-shadow-md: 0 14px 32px -10px rgba(67, 84, 44, 0.14), 0 2px 8px rgba(67, 84, 44, 0.05);
+  --sxj-shadow-lg: 0 22px 48px -16px rgba(67, 84, 44, 0.18), 0 4px 12px rgba(67, 84, 44, 0.06);
+  --sxj-shadow-btn-gold: 0 4px 0 #C5912C, inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --sxj-shadow-btn-green: 0 4px 0 #3E5024, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --sxj-shadow-figure: drop-shadow(0 14px 18px rgba(67, 84, 44, 0.20));
+  --sxj-focus-ring: 0 0 0 3px rgba(116, 140, 72, 0.36);
 }
 
 /* 角色单一主色局部作用域映射 */
@@ -2734,6 +2780,12 @@ main {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-spring), border-color var(--dur-fast) var(--ease-gentle);
+}
+
+.echo-card__reply-link:hover {
+  transform: translateY(-2px) scale(1.05);
+  border-color: var(--card-accent);
 }
 
 .echo-card__avatar {
@@ -2749,6 +2801,30 @@ main {
   font-size: 11px;
   font-weight: 800;
   color: var(--card-accent);
+}
+
+.echo-card__reply-name-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity var(--dur-fast) var(--ease-gentle), transform var(--dur-fast) var(--ease-gentle);
+}
+
+.echo-card__reply-name-link .icon-svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.78;
+  transition: transform var(--dur-fast) var(--ease-gentle);
+}
+
+.echo-card__reply-name-link:hover {
+  opacity: 0.92;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.echo-card__reply-name-link:hover .icon-svg {
+  transform: translateX(2px);
 }
 
 .echo-card__reply-text {

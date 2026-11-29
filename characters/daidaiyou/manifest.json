@@ -1,0 +1,25 @@
+{
+  "name": "呆呆柚的溪畔木桥 · 멍유자의 시냇가 나무다리",
+  "short_name": "呆呆柚",
+  "description": "元气零食分享官「呆呆柚」的专属角色网站：睡前清扫晚安电台 + 给疲惫朋友递柚子干小游戏。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F8EC",
+  "theme_color": "#78AC38",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

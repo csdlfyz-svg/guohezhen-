@@ -18,12 +18,23 @@ document.documentElement.lang = currentLang === 'ko' ? 'ko' : 'zh-CN';
 
 export function loadTeamData() {
   if (!dataPromise) {
-    dataPromise = fetch('./data/team.json').then((res) => {
-      if (!res.ok) {
-        throw new Error(`无法加载 data/team.json (HTTP ${res.status})`);
-      }
-      return res.json();
-    });
+    dataPromise = fetch('./data/team.json?v=4')
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`无法加载 data/team.json (HTTP ${res.status})`);
+        }
+        return res.json();
+      })
+      .then((data) => {
+        if (data && Array.isArray(data.characters)) {
+          data.characters.forEach((c) => {
+            if (c && c.id && c.roomUrl) {
+              CUSTOM_ROOM_URLS[c.id] = c.roomUrl;
+            }
+          });
+        }
+        return data;
+      });
   }
   return dataPromise;
 }
@@ -105,7 +116,9 @@ export function getCssToken(tokenName) {
 }
 
 const CUSTOM_ROOM_URLS = {
-  bergamot: './characters/foxiaogan/index.html'
+  pomelo: './characters/daidaiyou/index.html',
+  bergamot: './characters/foxiaogan/index.html',
+  sugarapple: './characters/shixiaojia/index.html'
 };
 
 export function getCustomRoomUrl(roleId) {

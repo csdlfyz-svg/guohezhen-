@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F6CA44" />
+  <meta name="description" content="呆呆柚的柚子晚安电台：睡前 10 秒写下小疲惫，扫帚扫走烦恼并道晚安，收集风味柚子干。" />
+  <title>柚子晚安电台 · 呆呆柚</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 统一果核镇悬浮胶囊顶栏 -->
+    <header class="app-topbar">
+      <a class="town-back-pill" href="../index.html">
+        <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5L7.5 10L12.5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="backHome">呆呆柚的房间</span>
+      </a>
+      <div class="app-topbar-right">
+        <button id="replayIntroBtn" class="topbar-pill-btn" type="button" data-i18n="introReplay">介绍</button>
+        <div class="lang-seg" role="group" aria-label="语言切换">
+          <button class="lang-seg-btn active" type="button" data-lang-pick="zh">中</button>
+          <button class="lang-seg-btn" type="button" data-lang-pick="ko">한</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 标题与元气统计 -->
+      <section class="app-title-bar">
+        <h1 data-i18n="appATitle">柚子晚安电台</h1>
+        <p data-i18n="appAHeaderSub">睡前 10 秒 · 扫掉疲惫再道晚安</p>
+        <div class="mini-stats">
+          <div class="mini-stat-pill">🍬 <span data-i18n="snackJarLabel">元气柚子干</span> <strong id="statSnacks">0</strong> <span data-i18n="snackJarUnit">包</span></div>
+          <div class="mini-stat-pill">🌙 <span data-i18n="streakLabel">连续晚安</span> <strong id="statStreak">0</strong> <span data-i18n="statDaysUnit">天</span></div>
+        </div>
+      </section>
+
+      <!-- 呆呆柚晚安电台展台（所有反应由 react() 集中控制） -->
+      <section class="char-stage-card" aria-live="polite">
+        <div class="stage-stars-bg" aria-hidden="true">
+          <span class="twinkle t1">✦</span>
+          <span class="twinkle t2">✦</span>
+          <span class="twinkle t3">✦</span>
+        </div>
+        <div class="char-stage-figure">
+          <img id="appCharImg" class="character-img" src="../assets/expressions/idle.png" alt="呆呆柚" />
+          <div id="appStarBurst" class="star-burst" aria-hidden="true"></div>
+        </div>
+        <div class="mini-wood-shelf" aria-hidden="true"></div>
+        <div id="appSpeech" class="speech-bubble"></div>
+      </section>
+
+      <!-- 空白画面（无任何数据时显示：课件 P28/P33） -->
+      <section id="emptyView" class="card-panel empty-panel" hidden>
+        <button id="emptyStartBtn" class="btn btn-primary btn-lg" type="button" data-i18n="emptyActionBtn">
+          开始今晚的睡前清扫
+        </button>
+      </section>
+
+      <!-- 主工作区：今晚清扫 / 晚安月历 / 风味零食柜 -->
+      <section id="mainWorkspace" hidden>
+        <div class="segmented-tabs" role="tablist">
+          <button id="tabTodayBtn" class="seg-tab active" role="tab" aria-selected="true" type="button">
+            🧹 <span data-i18n="tabToday">今晚清扫</span>
+          </button>
+          <button id="tabCalBtn" class="seg-tab" role="tab" aria-selected="false" type="button">
+            📅 <span data-i18n="tabCalendar">晚安月历</span>
+          </button>
+          <button id="tabPantryBtn" class="seg-tab" role="tab" aria-selected="false" type="button">
+            🍬 <span data-i18n="tabPantry">零食柜</span>
+          </button>
+        </div>
+
+        <!-- 视图 1：今晚清扫 -->
+        <div id="todayPanel" class="card-panel">
+          <div class="today-date-row">
+            <span id="todayDateLabel" class="date-chip"></span>
+            <span id="todayDoneChip" class="done-chip" hidden data-i18n="todayDoneBadge">今晚已完成清扫 · 晚安</span>
+          </div>
+
+          <!-- 真实扫帚清扫烦恼动效层 -->
+          <div id="sweepOverlay" class="sweep-overlay" hidden aria-hidden="true">
+            <div class="sweep-stage">
+              <div id="sweepWorryGhost" class="sweep-worry-ghost"></div>
+              <div class="sweep-broom">🧹</div>
+              <div class="sweep-sparkles">✨ 🍋 ✨</div>
+            </div>
+            <p data-i18n="sweepingText">沙沙沙……正在把小疲惫扫成星光……</p>
+          </div>
+
+          <!-- 1. 心情印章 -->
+          <div class="field-block">
+            <label class="field-label" data-i18n="moodPrompt">1. 今天是什么心情？（选一枚印章）</label>
+            <div class="mood-grid" id="moodGrid" role="radiogroup"></div>
+            <p id="moodWarn" class="warn-text" hidden data-i18n="emptyMoodWarn"></p>
+          </div>
+
+          <!-- 2. 一句话与一键灵感短句 -->
+          <div class="field-block">
+            <div class="label-row">
+              <label class="field-label" for="noteInput" data-i18n="notePrompt">2. 一句话交给呆呆柚打扫（选填，最多 80 字）</label>
+              <span id="noteCount" class="char-count">0 / 80</span>
+            </div>
+            <textarea
+              id="noteInput"
+              class="note-textarea"
+              rows="3"
+              maxlength="80"
+              data-i18n-placeholder="notePlaceholder"
+            ></textarea>
+            <div class="quick-chips" id="quickChips">
+              <button class="quick-chip" type="button" data-quick-key="quickChip1" data-i18n="quickChip1">赶工好累，把焦虑扫走</button>
+              <button class="quick-chip" type="button" data-quick-key="quickChip2" data-i18n="quickChip2">今天有件小开心！</button>
+              <button class="quick-chip" type="button" data-quick-key="quickChip3" data-i18n="quickChip3">安静发呆充了会儿电</button>
+              <button class="quick-chip" type="button" data-quick-key="quickChip4" data-i18n="quickChip4">什么也不想，早点睡觉</button>
+            </div>
+          </div>
+
+          <button id="sweepSubmitBtn" class="btn btn-primary btn-lg" type="button">
+            🧹 <span id="sweepSubmitText" data-i18n="sweepBtn">交给呆呆柚打扫并道晚安</span>
+          </button>
+
+          <!-- 纸质锯齿晚安柚子签 -->
+          <div id="ticketResult" class="ticket-paper" hidden>
+            <div class="ticket-head">
+              <span class="ticket-title-tag">🌙 <span data-i18n="goodnightTicketTitle">晚安柚子签</span></span>
+              <span id="ticketMoodBadge" class="ticket-mood"></span>
+            </div>
+            <p id="ticketNoteText" class="ticket-note"></p>
+            <div class="ticket-divider" aria-hidden="true"></div>
+            <p id="ticketQuoteText" class="ticket-quote"></p>
+            <button id="saveTodayCardBtn" class="btn btn-green" style="width: 100%;" type="button">
+              🖼️ <span data-i18n="saveCardBtn">保存晚安签图片</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 视图 2：晚安月历（课件 P6） -->
+        <div id="calendarPanel" class="card-panel" hidden>
+          <div id="monthClapBanner" class="clap-banner" hidden>
+            <img src="../assets/expressions/proud.png" alt="鼓掌的呆呆柚" />
+            <p data-i18n="monthClapMsg">哇！这个月已经写满 10 天啦，呆呆柚为你鼓掌，绿叶立得高高的！</p>
+          </div>
+
+          <div class="cal-header">
+            <button id="calPrevBtn" class="btn btn-outline btn-sm" type="button" aria-label="上个月">‹</button>
+            <div class="cal-title-wrap">
+              <strong id="calMonthTitle"></strong>
+              <span id="calMonthCount" class="cal-count-badge"></span>
+            </div>
+            <div class="cal-right-btns">
+              <button id="calTodayBtn" class="btn btn-outline btn-sm" type="button" data-i18n="calendarTodayBtn">回本月</button>
+              <button id="calNextBtn" class="btn btn-outline btn-sm" type="button" aria-label="下个月">›</button>
+            </div>
+          </div>
+
+          <div class="cal-progress-track" aria-hidden="true">
+            <div id="calProgressFill" class="cal-progress-fill"></div>
+          </div>
+
+          <div class="cal-weekdays" id="calWeekdays"></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <p class="cal-hint" data-i18n="calendarHint">点击盖了章的日期，回看那一晚的一句话和晚安签</p>
+
+          <!-- 选中日期详情 -->
+          <div id="calDetailBox" class="ticket-paper" hidden>
+            <div class="ticket-head">
+              <strong id="calDetailDate"></strong>
+              <span id="calDetailMood" class="ticket-mood"></span>
+            </div>
+            <p id="calDetailNote" class="ticket-note"></p>
+            <div class="ticket-divider" aria-hidden="true"></div>
+            <p id="calDetailQuote" class="ticket-quote"></p>
+            <button id="savePastCardBtn" class="btn btn-green btn-sm" style="width: 100%;" type="button">
+              🖼️ <span data-i18n="saveCardBtn">保存晚安签图片</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 视图 3：风味柚子干零食柜（无负罪感轻收集） -->
+        <div id="pantryPanel" class="card-panel" hidden>
+          <div class="pantry-head">
+            <h2 data-i18n="pantryTitle">呆呆柚的风味零食柜</h2>
+            <p data-i18n="pantrySub">每完成一次睡前清扫，就会攒下一包不同风味的元气柚子干！</p>
+          </div>
+          <div id="pantryGrid" class="pantry-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 首次打开 3 张自我介绍卡（课件 P28） -->
+  <div id="introOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="呆呆柚自我介绍">
+    <div class="modal-box intro-modal">
+      <div class="intro-dots" id="introDots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <img id="introImg" class="intro-img" src="../assets/expressions/idle.png" alt="呆呆柚" />
+      <h3 id="introTitle"></h3>
+      <p id="introText"></p>
+      <div class="intro-actions">
+        <button id="introSkipBtn" class="btn btn-outline btn-sm" type="button" data-i18n="introSkip">跳过</button>
+        <button id="introNextBtn" class="btn btn-primary" type="button" data-i18n="introNext">下一页</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/i18n.js?v=16"></script>
+  <script src="../js/card-export.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

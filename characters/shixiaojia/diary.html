@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>释小迦的心情日记</title>
+  <link rel="stylesheet" href="../../css/common.css?v=4" />
+  <style>
+    body.sxj-diary {
+      margin: 0;
+      background: var(--sxj-bg);
+      color: var(--sxj-ink);
+      font-family: var(--font-body);
+      line-height: 1.6;
+    }
+    body.sxj-diary main {
+      padding-top: 0;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 18px 28px;
+    }
+    .d-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .d-kicker {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--sxj-green);
+    }
+    .d-head h1 {
+      margin: 4px 0 4px;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: var(--sxj-deep);
+    }
+    .d-head p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--sxj-muted);
+    }
+    .d-today {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--sxj-green-soft);
+      border: 1px solid var(--sxj-line-strong);
+      color: var(--sxj-deep);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .d-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .d-card {
+      background: var(--sxj-paper);
+      border: 1.5px solid var(--sxj-line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--sxj-shadow-md);
+      margin-bottom: 16px;
+    }
+    .d-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--sxj-deep);
+    }
+    .d-card h3 {
+      margin: 14px 0 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--sxj-deep);
+    }
+    .d-preview-img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: var(--sxj-paper-soft);
+      border: 1px solid var(--sxj-line);
+      margin-bottom: 14px;
+    }
+    .d-feedback {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--sxj-green-soft);
+      border: 1px solid var(--sxj-line-strong);
+      color: var(--sxj-deep);
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 58px;
+    }
+    .d-moods {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .d-mood-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 4px;
+      border-radius: 14px;
+      background: var(--sxj-paper-soft);
+      border: 1.5px solid var(--sxj-line);
+      color: var(--sxj-deep);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .d-mood-btn img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .d-mood-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--sxj-green);
+    }
+    .d-mood-btn.is-active {
+      background: var(--sxj-deep);
+      border-color: var(--sxj-deep);
+      color: var(--sxj-ink-on-deep);
+    }
+    .d-textarea {
+      width: 100%;
+      min-height: 112px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--sxj-line-strong);
+      background: var(--sxj-paper-soft);
+      color: var(--sxj-ink);
+      font: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+    .d-save-btn {
+      width: 100%;
+      margin-top: 12px;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      background: var(--sxj-grad-btn-green);
+      color: var(--sxj-ink-on-deep);
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: var(--sxj-shadow-btn-green);
+      cursor: pointer;
+    }
+    .d-status {
+      margin: 10px 0 0;
+      min-height: 22px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--sxj-green);
+    }
+    .d-entry {
+      border-top: 1px solid var(--sxj-line);
+      padding: 12px 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .d-entry:first-child {
+      border-top: 0;
+      padding-top: 4px;
+    }
+    .d-entry__meta {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--sxj-green);
+      margin-bottom: 4px;
+    }
+    .d-entry__note {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--sxj-ink);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .d-del-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--sxj-paper-soft);
+      border: 1px solid var(--sxj-line-strong);
+      color: var(--sxj-ink-soft);
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .d-del-btn.is-confirm {
+      background: var(--sxj-danger-soft);
+      border-color: var(--sxj-danger);
+      color: var(--sxj-danger);
+    }
+    .d-empty {
+      margin: 4px 0 0;
+      color: var(--sxj-muted);
+      font-size: 0.86rem;
+    }
+    @media (max-width: 700px) {
+      .d-layout { grid-template-columns: 1fr; }
+      .d-moods { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="sxj-diary">
+  <main>
+    <header class="d-head">
+      <div>
+        <span class="d-kicker">SHI XIAO JIA · DAILY DIARY</span>
+        <h1 data-i18n="diaryTitle">释小迦的心情日记</h1>
+        <p data-i18n="diarySub">记录每一天的小小故事，给心情留一处安心回声</p>
+      </div>
+      <span id="todayBadge" class="d-today"></span>
+    </header>
+
+    <div class="d-layout">
+      <section class="d-card">
+        <img id="previewImg" class="d-preview-img" src="./assets/character-poster.jpg" alt="释小迦" />
+        <h2 data-i18n="diaryAskTitle">今天过得怎么样？</h2>
+        <p id="feedback" class="d-feedback" aria-live="polite" data-i18n="diaryAskInit">选一个心情表情，开启今天的记录吧。</p>
+      </section>
+
+      <div>
+        <section class="d-card">
+          <h2 data-i18n="diaryMoodHeading">今日心情</h2>
+          <div id="moodsGrid" class="d-moods" role="radiogroup"></div>
+          <h3 data-i18n="diaryNoteHeading">今天的小故事</h3>
+          <textarea id="noteInput" class="d-textarea" maxlength="1000" data-i18n-placeholder="diaryNotePlaceholder" placeholder="今天发生了什么小事？写下来让小迦陪你收藏…"></textarea>
+          <button type="button" id="saveBtn" class="d-save-btn" data-i18n="diarySaveBtn">保存今天的日记</button>
+          <p id="statusMsg" class="d-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="d-card">
+          <h2><span data-i18n="diaryHistoryHeading">我的日记</span> <span id="entryCount">(0)</span></h2>
+          <div id="historyList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="./i18n.js?v=1"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'shixiaojia-diary-v1';
+      const MOODS = [
+        { id: 'happy', img: './assets/stickers/01.jpg', labelKey: 'diaryMood_happy', fbKey: 'diaryFeedback_happy' },
+        { id: 'calm', img: './assets/stickers/18.jpg', labelKey: 'diaryMood_calm', fbKey: 'diaryFeedback_calm' },
+        { id: 'tired', img: './assets/stickers/09.jpg', labelKey: 'diaryMood_tired', fbKey: 'diaryFeedback_tired' },
+        { id: 'sad', img: './assets/stickers/03.jpg', labelKey: 'diaryMood_sad', fbKey: 'diaryFeedback_sad' },
+        { id: 'angry', img: './assets/stickers/02.jpg', labelKey: 'diaryMood_angry', fbKey: 'diaryFeedback_angry' },
+      ];
+
+      let selected = -1;
+      let entries = [];
+      let pendingDeleteIdx = -1;
+
+      function t(key) {
+        return window.SHIXIAOJIA_I18N ? window.SHIXIAOJIA_I18N.t(key) : key;
+      }
+
+      function lang() {
+        return window.SHIXIAOJIA_I18N ? window.SHIXIAOJIA_I18N.getLang() : 'zh';
+      }
+
+      function loadEntries() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          entries = Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          entries = [];
+        }
+      }
+
+      function saveEntries(next) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+          entries = next;
+          if (window.parent && window.parent !== window) {
+            try { window.parent.postMessage('sxj-stats-updated', '*'); } catch (_) {}
+          }
+          return true;
+        } catch (_) {
+          document.getElementById('statusMsg').textContent = t('diaryStorageErr');
+          return false;
+        }
+      }
+
+      function formatMoodDisplay(entry) {
+        if (entry.moodId) {
+          const found = MOODS.find((m) => m.id === entry.moodId);
+          if (found) return t(found.labelKey);
+        }
+        return entry.mood || '';
+      }
+
+      function selectMood(idx) {
+        if (idx < 0 || idx >= MOODS.length) return;
+        selected = idx;
+        const m = MOODS[idx];
+        document.querySelectorAll('.d-mood-btn').forEach((btn, i) => {
+          const match = i === idx;
+          btn.classList.toggle('is-active', match);
+          btn.setAttribute('aria-checked', String(match));
+        });
+        const img = document.getElementById('previewImg');
+        if (img) {
+          img.src = m.img;
+          img.alt = t(m.labelKey);
+        }
+        document.getElementById('feedback').textContent = t(m.fbKey);
+      }
+
+      function renderMoods() {
+        const grid = document.getElementById('moodsGrid');
+        grid.innerHTML = '';
+        MOODS.forEach((m, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `d-mood-btn${selected === idx ? ' is-active' : ''}`;
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(selected === idx));
+          const label = t(m.labelKey);
+          btn.innerHTML = `<img src="${m.img}" alt="${label}" width="48" height="48" /><span>${label}</span>`;
+          btn.addEventListener('click', () => selectMood(idx));
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderHistory() {
+        const list = document.getElementById('historyList');
+        const countEl = document.getElementById('entryCount');
+        countEl.textContent = `(${entries.length})`;
+        list.innerHTML = '';
+
+        if (!entries.length) {
+          const p = document.createElement('p');
+          p.className = 'd-empty';
+          p.textContent = t('diaryEmpty');
+          list.appendChild(p);
+          return;
+        }
+
+        entries.forEach((entry, idx) => {
+          const row = document.createElement('article');
+          row.className = 'd-entry';
+
+          const body = document.createElement('div');
+          const meta = document.createElement('div');
+          meta.className = 'd-entry__meta';
+          meta.textContent = `${entry.date} · ${formatMoodDisplay(entry)}`;
+          const note = document.createElement('p');
+          note.className = 'd-entry__note';
+          note.textContent = entry.note || '—';
+          body.append(meta, note);
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          const isConfirm = pendingDeleteIdx === idx;
+          del.className = `d-del-btn${isConfirm ? ' is-confirm' : ''}`;
+          del.textContent = t(isConfirm ? 'diaryDeleteConfirm' : 'diaryDeleteBtn');
+          del.addEventListener('click', () => {
+            if (pendingDeleteIdx === idx) {
+              pendingDeleteIdx = -1;
+              if (saveEntries(entries.filter((_, j) => j !== idx))) {
+                renderHistory();
+              }
+            } else {
+              pendingDeleteIdx = idx;
+              renderHistory();
+            }
+          });
+
+          row.append(body, del);
+          list.appendChild(row);
+        });
+      }
+
+      function syncDate() {
+        const locale = lang() === 'ko' ? 'ko-KR' : 'zh-CN';
+        document.getElementById('todayBadge').textContent = new Date().toLocaleDateString(locale);
+      }
+
+      document.getElementById('saveBtn').addEventListener('click', () => {
+        if (selected < 0) {
+          document.getElementById('statusMsg').textContent = t('diaryNeedMood');
+          return;
+        }
+        const m = MOODS[selected];
+        const noteEl = document.getElementById('noteInput');
+        const locale = lang() === 'ko' ? 'ko-KR' : 'zh-CN';
+        const next = [
+          {
+            date: new Date().toLocaleString(locale),
+            moodId: m.id,
+            mood: t(m.labelKey),
+            note: noteEl.value.trim(),
+          },
+          ...entries,
+        ];
+        if (saveEntries(next)) {
+          noteEl.value = '';
+          pendingDeleteIdx = -1;
+          document.getElementById('statusMsg').textContent = t('diarySavedToast');
+          renderHistory();
+        }
+      });
+
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'sxj-lang' && window.SHIXIAOJIA_I18N) {
+          window.SHIXIAOJIA_I18N.setLang(e.data.lang);
+        }
+      });
+
+      window.addEventListener('sxj:langchange', () => {
+        document.title = t('diaryPageTitle');
+        syncDate();
+        renderMoods();
+        if (selected >= 0) {
+          document.getElementById('feedback').textContent = t(MOODS[selected].fbKey);
+        }
+        renderHistory();
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.title = t('diaryPageTitle');
+        loadEntries();
+        syncDate();
+        renderMoods();
+        renderHistory();
+
+        const params = new URLSearchParams(window.location.search);
+        const preset = params.get('mood');
+        if (preset !== null && preset !== '') {
+          const idx = Number(preset);
+          if (!Number.isNaN(idx) && idx >= 0 && idx < MOODS.length) {
+            selectMood(idx);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

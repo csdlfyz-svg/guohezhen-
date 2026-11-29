@@ -4,9 +4,10 @@ import {
   onLangChange,
   t,
   observeReveals,
+  getRoomUrl,
   iconSvg,
   escapeHtml
-} from './store.js';
+} from './store.js?v=4';
 
 const mount = document.getElementById('team');
 const STORAGE_KEY = 'guohe_echo_stickers_v1';
@@ -65,11 +66,14 @@ function render() {
           <p class="echo-card__story">“${escapeHtml(t(echo.story))}”</p>
 
           <div class="echo-card__reply">
-            <span class="echo-card__avatar-wrap">
+            <a class="echo-card__avatar-wrap echo-card__reply-link" href="${getRoomUrl(char.id)}" aria-label="${escapeHtml(`${t(char.name)} · ${t(char.roomName)}`)}">
               <img class="echo-card__avatar" src="${char.cutout}" alt="${escapeHtml(t(char.name))}" loading="lazy" width="38" height="44">
-            </span>
+            </a>
             <div>
-              <span class="echo-card__reply-name">${escapeHtml(t(char.name))} · ${escapeHtml(t(char.roomName))}</span>
+              <a class="echo-card__reply-name echo-card__reply-name-link" href="${getRoomUrl(char.id)}">
+                <span>${escapeHtml(t(char.name))} · ${escapeHtml(t(char.roomName))}</span>
+                ${iconSvg('arrowRight')}
+              </a>
               <p class="echo-card__reply-text">${escapeHtml(t(echo.reply))}</p>
             </div>
           </div>
