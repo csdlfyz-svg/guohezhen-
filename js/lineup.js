@@ -8,7 +8,7 @@ import {
   getRoomUrl,
   iconSvg,
   escapeHtml
-} from './store.js?v=4';
+} from './store.js?v=5';
 
 const mount = document.getElementById('lineup');
 let teamData = null;

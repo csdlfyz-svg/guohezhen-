@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>桃子健康日记 · 举重桃</title>
+  <link rel="stylesheet" href="../../../css/common.css?v=5" />
+  <style>
+    body.jzt-diary-page {
+      min-height: 100vh;
+      margin: 0;
+      background-color: var(--jzt-bg-top);
+      background-image: var(--jzt-grad-diary-bg);
+      color: var(--jzt-diary-ink);
+      font-family: var(--font-body);
+      padding: 24px 18px 40px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .diary-ico {
+      display: inline-block;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--jzt-diary-ink);
+      letter-spacing: 0.02em;
+    }
+
+    .header-ico {
+      color: var(--jzt-rose-main);
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--jzt-diary-ink-sub);
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--jzt-surface-solid);
+      border-radius: 22px;
+      padding: 24px 22px;
+      border: 1px solid var(--jzt-rose-border);
+      box-shadow: var(--jzt-shadow-diary-card);
+    }
+
+    /* Left Summary Card */
+    .left-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 144px;
+      height: 144px;
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-svg circle {
+      fill: none;
+      stroke-width: 11;
+    }
+
+    .ring-bg {
+      stroke: var(--jzt-rose-track);
+    }
+
+    .ring-fg {
+      stroke: var(--jzt-rose-main);
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--jzt-rose-main);
+      line-height: 1.1;
+    }
+
+    .ring-label {
+      font-size: 12px;
+      color: var(--jzt-diary-ink-muted);
+      margin-top: 3px;
+    }
+
+    .peach-pic {
+      width: 176px;
+      height: 176px;
+      border-radius: 22px;
+      object-fit: cover;
+      background: var(--jzt-surface-cream);
+      box-shadow: var(--jzt-shadow-diary-pic);
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--jzt-diary-streak-bg);
+      color: var(--jzt-diary-streak-ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .streak-pill .streak-num {
+      color: var(--jzt-rose-main);
+      font-weight: 800;
+    }
+
+    .streak-ico {
+      color: var(--jzt-peach-main);
+    }
+
+    .cheer-text {
+      font-size: 13px;
+      color: var(--jzt-diary-ink-muted);
+    }
+
+    /* Right Check-in Card */
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--jzt-diary-ink);
+      margin-bottom: 16px;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--jzt-diary-task-bg);
+      transition: background-color 0.2s ease;
+    }
+
+    .task-row.done {
+      background: var(--jzt-rose-soft);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .task-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--jzt-surface-solid);
+      color: var(--jzt-rose-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--jzt-shadow-diary-step);
+    }
+
+    .task-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--jzt-diary-ink);
+      margin-bottom: 2px;
+    }
+
+    .task-sub {
+      font-size: 12px;
+      color: var(--jzt-diary-ink-sub);
+    }
+
+    .status-btn {
+      min-width: 78px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--jzt-diary-btn-idle-bg);
+      color: var(--jzt-diary-btn-idle-ink);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .status-btn.done {
+      background: var(--jzt-rose-main);
+      color: var(--jzt-ink-white);
+      box-shadow: var(--jzt-shadow-diary-btn);
+    }
+
+    /* Water Stepper */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: var(--jzt-surface-solid);
+      color: var(--jzt-rose-main);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--jzt-shadow-diary-step);
+      transition: transform 0.12s ease;
+    }
+
+    .step-btn:active {
+      transform: scale(0.92);
+    }
+
+    .step-val {
+      min-width: 38px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--jzt-diary-ink);
+    }
+
+    /* Inputs */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .metric-field label {
+      display: block;
+      font-size: 12px;
+      color: var(--jzt-diary-ink-sub);
+      margin-bottom: 6px;
+    }
+
+    .metric-field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--jzt-rose-border);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--jzt-diary-ink);
+      background: var(--jzt-surface-solid);
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .metric-field input:focus {
+      border-color: var(--jzt-rose-main);
+    }
+
+    /* 7-Day Chart Card */
+    .chart-card {
+      padding: 22px 26px 20px;
+      margin-bottom: 22px;
+    }
+
+    .week-bars {
+      height: 150px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      align-items: end;
+      padding-top: 14px;
+    }
+
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 8px;
+    }
+
+    .bar-track {
+      width: 32px;
+      height: 110px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bar-pill {
+      width: 28px;
+      min-height: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--jzt-rose-bar);
+      transition: height 0.35s ease, background 0.25s ease;
+    }
+
+    .bar-pill.today {
+      background: var(--jzt-rose-main);
+    }
+
+    .bar-pill.has-data {
+      background: var(--jzt-grad-diary-bar);
+    }
+
+    .day-label {
+      font-size: 12px;
+      color: var(--jzt-diary-ink-muted);
+    }
+
+    .day-label.today {
+      color: var(--jzt-rose-main);
+      font-weight: 700;
+    }
+
+    /* Bottom Buttons */
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-clear {
+      padding: 12px 24px;
+      border: 1px solid var(--jzt-border-strong);
+      border-radius: var(--radius-pill);
+      background: var(--jzt-surface-solid);
+      color: var(--jzt-diary-ink-sub);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--jzt-shadow-pill);
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-clear:hover,
+    .btn-clear.is-confirm {
+      background: var(--jzt-rose-soft);
+      border-color: var(--jzt-rose-main);
+      color: var(--jzt-rose-deep);
+    }
+
+    .btn-share {
+      padding: 12px 26px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--jzt-grad-diary-share);
+      color: var(--jzt-ink-white);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--jzt-shadow-diary-share);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-share:hover {
+      transform: translateY(-1px);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--jzt-toast-bg);
+      color: var(--jzt-ink-white);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: var(--z-toast);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="jzt-diary-page">
+  <div class="wrap">
+    <header class="header">
+      <h1>
+        <svg class="diary-ico header-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20.5c-4.8-1.6-7.5-5.1-7.5-8.8 0-3.4 2.5-5.7 5.2-5.7 1.1 0 1.8.4 2.3 1 .5-.6 1.2-1 2.3-1 2.7 0 5.2 2.3 5.2 5.7 0 3.7-2.7 7.2-7.5 8.8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5c.3-2.1 1.7-3.6 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span data-i18n="title">桃子健康日记</span>
+      </h1>
+      <p data-i18n="subtitle">每天打个卡，和举重桃一起元气变强壮</p>
+    </header>
+
+    <div class="top-grid">
+      <!-- Left Progress & Peach Card -->
+      <section class="card left-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" width="144" height="144" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-pct"><span id="pctNum">0</span>%</div>
+            <div class="ring-label" data-i18n="todayDone">今日完成</div>
+          </div>
+        </div>
+        <img class="peach-pic" src="../assets/app-diary.jpg" alt="举重桃健康日记" width="176" height="176" />
+        <div class="streak-pill">
+          <svg class="diary-ico streak-ico" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10.8 2.5c.2 2.6-1.8 4-1.8 6.2 0 1.2.8 2.1 1.8 2.1 1.3 0 2-1.1 2.2-2.2 1.8 1.4 2.8 3.3 2.8 5.3a5.8 5.8 0 0 1-11.6 0c0-3.8 2.9-7.1 6.6-11.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span data-i18n="streakPrefix">连续打卡</span>
+          <span class="streak-num" id="streakNum">0</span>
+          <span data-i18n="streakUnit">天</span>
+        </div>
+        <div class="cheer-text" id="cheerText">今天也要加油哦~</div>
+      </section>
+
+      <!-- Right Today's Check-in Card -->
+      <section class="card">
+        <div class="card-title" data-i18n="todayCheckin">今日打卡</div>
+        <div class="task-list">
+          <div class="task-row" id="row-sport">
+            <div class="task-left">
+              <div class="task-icon" aria-hidden="true">
+                <svg class="diary-ico" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3 8v4M5.5 6.5v7M14.5 6.5v7M17 8v4M5.5 10h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="task-name" data-i18n="sportName">运动锻炼</div>
+                <div class="task-sub" data-i18n="sportSub">跑步 / 力量 / 拉伸均可</div>
+              </div>
+            </div>
+            <button class="status-btn" type="button" id="btn-sport">未完成</button>
+          </div>
+
+          <div class="task-row" id="row-water">
+            <div class="task-left">
+              <div class="task-icon" aria-hidden="true">
+                <svg class="diary-ico" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 3C10 3 4.8 9.2 4.8 12.6a5.2 5.2 0 1 0 10.4 0C15.2 9.2 10 3 10 3Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div class="task-name" data-i18n="waterName">喝水</div>
+                <div class="task-sub" data-i18n="waterSub">目标 8 杯</div>
+              </div>
+            </div>
+            <div class="stepper">
+              <button class="step-btn" type="button" id="btnWaterMinus" aria-label="减少一杯水">−</button>
+              <span class="step-val" id="waterVal">0/8</span>
+              <button class="step-btn" type="button" id="btnWaterPlus" aria-label="增加一杯水">+</button>
+            </div>
+          </div>
+
+          <div class="task-row" id="row-sleep">
+            <div class="task-left">
+              <div class="task-icon" aria-hidden="true">
+                <svg class="diary-ico" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M15.2 12.6A6 6 0 0 1 7.4 4.8a6.2 6.2 0 1 0 7.8 7.8Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+              </div>
+              <div>
+                <div class="task-name" data-i18n="sleepName">充足睡眠</div>
+                <div class="task-sub" data-i18n="sleepSub">睡够 7 小时以上</div>
+              </div>
+            </div>
+            <button class="status-btn" type="button" id="btn-sleep">未完成</button>
+          </div>
+
+          <div class="task-row" id="row-meals">
+            <div class="task-left">
+              <div class="task-icon" aria-hidden="true">
+                <svg class="diary-ico" width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M3.5 10.5h13a6.5 6.5 0 0 1-13 0Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M7 10.5c0-1.6 1.3-3 3-3s3 1.4 3 3M6.5 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <div class="task-name" data-i18n="mealsName">规律三餐</div>
+                <div class="task-sub" data-i18n="mealsSub">按时吃好每一餐</div>
+              </div>
+            </div>
+            <button class="status-btn" type="button" id="btn-meals">未完成</button>
+          </div>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-field">
+            <label for="weightInput" data-i18n="weightLabel">体重（kg，选填）</label>
+            <input type="number" id="weightInput" step="0.1" placeholder="例如 55.0" />
+          </div>
+          <div class="metric-field">
+            <label for="stepInput" data-i18n="stepLabel">步数（选填）</label>
+            <input type="number" id="stepInput" placeholder="例如 8000" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom 7-Day Chart -->
+    <section class="card chart-card">
+      <div class="card-title" data-i18n="weekTitle">近 7 天完成情况</div>
+      <div class="week-bars" id="weekBars"></div>
+    </section>
+
+    <div class="footer-actions">
+      <button class="btn-clear" type="button" id="btnClear" data-i18n="btnClear">清空记录</button>
+      <button class="btn-share" type="button" id="btnShare" data-i18n="btnShare">分享我的健康打卡</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'peachHealth';
+      const RING_CIRC = 314.16;
+
+      const I18N = {
+        zh: {
+          pageTitle: '桃子健康日记 · 举重桃',
+          title: '桃子健康日记',
+          subtitle: '每天打个卡，和举重桃一起元气变强壮',
+          todayDone: '今日完成',
+          streakPrefix: '连续打卡',
+          streakUnit: '天',
+          todayCheckin: '今日打卡',
+          sportName: '运动锻炼',
+          sportSub: '跑步 / 力量 / 拉伸均可',
+          waterName: '喝水',
+          waterSub: '目标 8 杯',
+          sleepName: '充足睡眠',
+          sleepSub: '睡够 7 小时以上',
+          mealsName: '规律三餐',
+          mealsSub: '按时吃好每一餐',
+          weightLabel: '体重（kg，选填）',
+          weightPh: '例如 55.0',
+          stepLabel: '步数（选填）',
+          stepPh: '例如 8000',
+          weekTitle: '近 7 天完成情况',
+          btnClear: '清空记录',
+          btnClearConfirm: '再点一次确认清空',
+          btnShare: '分享我的健康打卡',
+          done: '已完成',
+          todo: '未完成',
+          today: '今天',
+          week: ['日', '一', '二', '三', '四', '五', '六'],
+          cheer100: '太棒啦！今日目标全部达成！',
+          cheer50: '完成一半以上啦，继续稳稳冲！',
+          cheer0: '今天也要零压力加油哦~',
+          clearedToast: '已清空今日记录',
+          copiedToast: '打卡文案已复制，快发给朋友吧！',
+          shareMsg: (pct, cups) => `我今天在「桃子健康日记」完成了 ${pct}% 打卡（喝水 ${cups}/8 杯），和举重桃一起变强壮吧！`
+        },
+        ko: {
+          pageTitle: '복숭아 건강 일기 · 역도복숭',
+          title: '복숭아 건강 일기',
+          subtitle: '매일 가볍게 체크하며 역도복숭과 건강해져요',
+          todayDone: '오늘 완료',
+          streakPrefix: '연속 기록',
+          streakUnit: '일',
+          todayCheckin: '오늘의 체크',
+          sportName: '운동하기',
+          sportSub: '러닝 / 근력 / 스트레칭 모두 OK',
+          waterName: '물 마시기',
+          waterSub: '목표 8잔',
+          sleepName: '충분한 수면',
+          sleepSub: '7시간 이상 푹 자기',
+          mealsName: '규칙적인 식사',
+          mealsSub: '세 끼 챙겨 먹기',
+          weightLabel: '체중 (kg, 선택)',
+          weightPh: '예: 55.0',
+          stepLabel: '걸음 수 (선택)',
+          stepPh: '예: 8000',
+          weekTitle: '최근 7일 달성률',
+          btnClear: '오늘 기록 비우기',
+          btnClearConfirm: '한 번 더 눌러 비우기',
+          btnShare: '오늘 기록 공유하기',
+          done: '완료',
+          todo: '미완료',
+          today: '오늘',
+          week: ['일', '월', '화', '수', '목', '금', '토'],
+          cheer100: '대단해요! 오늘 목표를 모두 달성했어요!',
+          cheer50: '절반 이상 달성! 조금만 더 화이팅!',
+          cheer0: '오늘도 부담 없이 시작해 봐요~',
+          clearedToast: '오늘 기록을 비웠어요',
+          copiedToast: '공유 문구를 복사했어요!',
+          shareMsg: (pct, cups) => `오늘 《복숭아 건강 일기》 ${pct}% 달성! (물 ${cups}/8잔) 역도복숭과 함께 건강 챙겨요!`
+        }
+      };
+
+      function readLang() {
+        try {
+          const s = sessionStorage.getItem('guohe_lang_v1');
+          if (s === 'zh' || s === 'ko') return s;
+        } catch (_) {}
+        try {
+          const l = localStorage.getItem('peachLang');
+          if (l === 'zh' || l === 'ko') return l;
+        } catch (_) {}
+        return 'zh';
+      }
+
+      let lang = readLang();
+      let clearArmed = false;
+      let clearArmTimer = null;
+
+      function tr(key) {
+        return I18N[lang][key];
+      }
+
+      function applyLang() {
+        document.documentElement.lang = lang === 'ko' ? 'ko' : 'zh-CN';
+        document.title = tr('pageTitle');
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
+        });
+        document.getElementById('weightInput').placeholder = tr('weightPh');
+        document.getElementById('stepInput').placeholder = tr('stepPh');
+        if (clearArmed) {
+          document.getElementById('btnClear').textContent = tr('btnClearConfirm');
+        }
+        render();
+      }
+
+      function getDateKey(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function loadAll() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveAll(all) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        } catch (_) {}
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'peachHealthUpdated' }, '*');
+        }
+      }
+
+      function getDayData(all, key) {
+        const raw = all[key] || {};
+        return {
+          sport: !!raw.sport,
+          waterCups: typeof raw.waterCups === 'number' ? raw.waterCups : (raw.water ? 8 : 0),
+          sleep: !!raw.sleep,
+          meals: !!raw.meals,
+          weight: raw.weight || '',
+          step: raw.step || ''
+        };
+      }
+
+      function calcDayPercent(d) {
+        const sportScore = d.sport ? 25 : 0;
+        const waterScore = (Math.min(8, Math.max(0, d.waterCups)) / 8) * 25;
+        const sleepScore = d.sleep ? 25 : 0;
+        const mealsScore = d.meals ? 25 : 0;
+        return Math.round(sportScore + waterScore + sleepScore + mealsScore);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      function updateToday(mutator) {
+        const all = loadAll();
+        const key = getDateKey();
+        const cur = getDayData(all, key);
+        mutator(cur);
+        all[key] = cur;
+        saveAll(all);
+        render();
+      }
+
+      function toggleTask(field) {
+        updateToday((cur) => {
+          cur[field] = !cur[field];
+        });
+      }
+
+      function changeWater(delta) {
+        updateToday((cur) => {
+          cur.waterCups = Math.max(0, Math.min(8, cur.waterCups + delta));
+        });
+      }
+
+      function resetClearArm() {
+        clearArmed = false;
+        clearTimeout(clearArmTimer);
+        const btn = document.getElementById('btnClear');
+        btn.classList.remove('is-confirm');
+        btn.textContent = tr('btnClear');
+      }
+
+      function handleClearToday() {
+        if (!clearArmed) {
+          clearArmed = true;
+          const btn = document.getElementById('btnClear');
+          btn.classList.add('is-confirm');
+          btn.textContent = tr('btnClearConfirm');
+          clearTimeout(clearArmTimer);
+          clearArmTimer = setTimeout(resetClearArm, 3200);
+          return;
+        }
+        resetClearArm();
+        const all = loadAll();
+        delete all[getDateKey()];
+        saveAll(all);
+        render();
+        showToast(tr('clearedToast'));
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function shareDiary() {
+        const all = loadAll();
+        const cur = getDayData(all, getDateKey());
+        const pct = calcDayPercent(cur);
+        const isWeb = /^https?:/i.test(location.protocol);
+        const text = tr('shareMsg')(pct, cur.waterCups) + (isWeb ? ` ${location.href}` : '');
+        const copyFallback = () => {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text)
+              .then(() => showToast(tr('copiedToast')))
+              .catch(() => showToast(fallbackCopy(text) ? tr('copiedToast') : text));
+          } else {
+            showToast(fallbackCopy(text) ? tr('copiedToast') : text);
+          }
+        };
+        if (isWeb && navigator.share) {
+          navigator.share({ title: tr('title'), text, url: location.href }).catch(copyFallback);
+        } else {
+          copyFallback();
+        }
+      }
+
+      function calcStreak(all) {
+        let streak = 0;
+        const d = new Date();
+        while (true) {
+          const key = getDateKey(d);
+          const day = getDayData(all, key);
+          if (calcDayPercent(day) === 0) break;
+          streak += 1;
+          d.setDate(d.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function render() {
+        const all = loadAll();
+        const todayKey = getDateKey();
+        const cur = getDayData(all, todayKey);
+        const pct = calcDayPercent(cur);
+
+        document.getElementById('pctNum').textContent = pct;
+        document.getElementById('ringFg').style.strokeDashoffset = RING_CIRC * (1 - pct / 100);
+        document.getElementById('streakNum').textContent = calcStreak(all);
+
+        const cheer = document.getElementById('cheerText');
+        if (pct === 100) cheer.textContent = tr('cheer100');
+        else if (pct >= 50) cheer.textContent = tr('cheer50');
+        else cheer.textContent = tr('cheer0');
+
+        ['sport', 'sleep', 'meals'].forEach((k) => {
+          const btn = document.getElementById(`btn-${k}`);
+          const row = document.getElementById(`row-${k}`);
+          btn.classList.toggle('done', cur[k]);
+          row.classList.toggle('done', cur[k]);
+          btn.textContent = cur[k] ? tr('done') : tr('todo');
+        });
+
+        document.getElementById('waterVal').textContent = `${cur.waterCups}/8`;
+        document.getElementById('row-water').classList.toggle('done', cur.waterCups >= 8);
+
+        const wEl = document.getElementById('weightInput');
+        const sEl = document.getElementById('stepInput');
+        if (document.activeElement !== wEl) wEl.value = cur.weight;
+        if (document.activeElement !== sEl) sEl.value = cur.step;
+
+        const wrap = document.getElementById('weekBars');
+        const weekLabels = tr('week');
+        wrap.innerHTML = '';
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const k = getDateKey(d);
+          const p = calcDayPercent(getDayData(all, k));
+          const isToday = i === 0;
+          const label = isToday ? tr('today') : weekLabels[d.getDay()];
+
+          const col = document.createElement('div');
+          col.className = 'day-col';
+          const barHeight = p > 0 ? Math.max(12, Math.round((p / 100) * 105)) : 5;
+          col.innerHTML = `
+            <div class="bar-track">
+              <div class="bar-pill ${p > 0 ? 'has-data' : ''} ${isToday ? 'today' : ''}" style="height:${barHeight}px" title="${label}: ${p}%"></div>
+            </div>
+            <div class="day-label ${isToday ? 'today' : ''}">${label}</div>
+          `;
+          wrap.appendChild(col);
+        }
+      }
+
+      document.getElementById('btn-sport').addEventListener('click', () => toggleTask('sport'));
+      document.getElementById('btn-sleep').addEventListener('click', () => toggleTask('sleep'));
+      document.getElementById('btn-meals').addEventListener('click', () => toggleTask('meals'));
+      document.getElementById('btnWaterMinus').addEventListener('click', () => changeWater(-1));
+      document.getElementById('btnWaterPlus').addEventListener('click', () => changeWater(1));
+      document.getElementById('btnClear').addEventListener('click', handleClearToday);
+      document.getElementById('btnShare').addEventListener('click', shareDiary);
+
+      document.getElementById('weightInput').addEventListener('input', (e) => {
+        updateToday((cur) => { cur.weight = e.target.value; });
+      });
+      document.getElementById('stepInput').addEventListener('input', (e) => {
+        updateToday((cur) => { cur.step = e.target.value; });
+      });
+
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'peachLangChanged' && (e.data.lang === 'zh' || e.data.lang === 'ko')) {
+          lang = e.data.lang;
+          applyLang();
+        }
+      });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>

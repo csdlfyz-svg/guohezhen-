@@ -7,7 +7,7 @@ import {
   getRoomUrl,
   iconSvg,
   escapeHtml
-} from './store.js?v=4';
+} from './store.js?v=5';
 
 const mount = document.getElementById('team');
 const STORAGE_KEY = 'guohe_echo_stickers_v1';

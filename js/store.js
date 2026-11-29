@@ -18,7 +18,7 @@ document.documentElement.lang = currentLang === 'ko' ? 'ko' : 'zh-CN';
 
 export function loadTeamData() {
   if (!dataPromise) {
-    dataPromise = fetch('./data/team.json?v=4')
+    dataPromise = fetch('./data/team.json?v=5')
       .then((res) => {
         if (!res.ok) {
           throw new Error(`无法加载 data/team.json (HTTP ${res.status})`);
@@ -118,6 +118,7 @@ export function getCssToken(tokenName) {
 const CUSTOM_ROOM_URLS = {
   pomelo: './characters/daidaiyou/index.html',
   bergamot: './characters/foxiaogan/index.html',
+  peach: './characters/jvzhongtao/index.html',
   sugarapple: './characters/shixiaojia/index.html'
 };
 

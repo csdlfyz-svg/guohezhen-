@@ -359,6 +359,7 @@
     {
       "id": "peach",
       "category": "unique",
+      "roomUrl": "./characters/jvzhongtao/index.html",
       "interactionType": "power-lift",
       "colorToken": "--role-peach",
       "softColorToken": "--role-peach-soft",
