@@ -1,0 +1,21 @@
+{
+  "name": "菠大炮好运分享日记 · 파대포 행운 일기",
+  "short_name": "好运分享日记",
+  "description": "阳光幸运星菠大炮陪伴你的每日 10 秒好运心情与感恩分享日记",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFBF0",
+  "theme_color": "#F4B400",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -11,13 +11,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../css/common.css?v=5" />
-  <link rel="stylesheet" href="./css/style.css?v=3" />
+  <link rel="stylesheet" href="../../css/common.css?v=11" />
+  <link rel="stylesheet" href="./css/style.css?v=4" />
+  <link rel="stylesheet" href="../../css/town.css?v=2">
 </head>
-<body class="jzt-page">
+<body class="jzt-page town-room">
   <div class="page-shell">
     <!-- Top Floating Nav -->
-    <header class="top-nav">
+    <header class="top-nav town-room-top">
       <div class="nav-left">
         <a class="btn-back" id="btnBackTown" href="../../index.html" target="_top" data-i18n-aria="ariaBackTown" aria-label="返回果核镇主页">
           <svg class="jzt-ico" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 5L7.5 10L12.5 15" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -46,7 +47,7 @@
     </header>
 
     <!-- Hero Banner -->
-    <section class="hero-card">
+    <section class="hero-card town-room-stage">
       <svg class="hero-hills" width="1200" height="90" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
         <path class="hero-hill-back" d="M0,44 C260,12 520,76 840,36 C1020,14 1120,24 1200,32 L1200,90 L0,90 Z"/>
         <path class="hero-hill-front" d="M0,62 C300,36 620,86 960,50 C1080,38 1150,48 1200,56 L1200,90 L0,90 Z"/>
@@ -87,7 +88,7 @@
       </div>
     </section>
 
-    <!-- 5 Tabs (Character Default Active) -->
+    <!-- 7 Tabs (Character Default Active) -->
     <div class="tab-bar-wrap">
       <nav class="tab-bar" role="tablist" aria-label="房间分区">
         <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="panel-character" data-tab="character">
@@ -109,6 +110,14 @@
         <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-comics" data-tab="comics">
           <svg class="jzt-ico" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.8h5.2c1.1 0 1.8.6 1.8 1.7v9.3c-.5-.6-1.2-1-2.2-1H3.5V4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16.5 4.8h-5.2c-1.1 0-1.8.6-1.8 1.7v9.3c.5-.6 1.2-1 2.2-1h4.8V4.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
           <span data-i18n="tabComics">漫画</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-props" data-tab="props">
+          <svg class="jzt-ico" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 8v4M5.5 6.5v7M14.5 6.5v7M17 8v4M5.5 10h9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+          <span data-i18n="tabProps">道具</span>
+        </button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-merch" data-tab="merch">
+          <svg class="jzt-ico" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 7.5h11l-.9 8.2a1.6 1.6 0 0 1-1.6 1.4H7a1.6 1.6 0 0 1-1.6-1.4L4.5 7.5Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M7.5 7.5V6a2.5 2.5 0 0 1 5 0v1.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg>
+          <span data-i18n="tabMerch">周边</span>
         </button>
       </nav>
     </div>
@@ -237,10 +246,157 @@
       <section class="tab-panel" id="panel-comics" role="tabpanel">
         <div class="comics-grid" id="comicsGrid"></div>
       </section>
+
+      <!-- Panel: Signature Prop (Interactive Voice-Bubble Easter Egg) -->
+      <section class="tab-panel" id="panel-props" role="tabpanel">
+        <article class="jzt-prop-card">
+          <div class="jzt-prop-visual">
+            <button type="button" class="jzt-prop-stage" id="propStageBtn" data-i18n-aria="propTapAria" aria-label="轻点金色迷你小杠铃听举重桃说一句">
+              <img src="assets/showcase/prop-barbell.jpg?v=2" alt="举重桃随身道具 · 金色迷你小杠铃" width="1080" height="810" loading="lazy" />
+              <span class="jzt-prop-tap-badge">
+                <svg class="jzt-ico" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L11.8 7.5L17 9.2L11.8 11L10 16L8.2 11L3 9.2L8.2 7.5L10 2.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+                <span data-i18n="propTapHint">点小杠铃听一句彩蛋</span>
+              </span>
+            </button>
+
+            <div class="jzt-prop-bubble" id="propBubbleBox" role="status" aria-live="polite">
+              <img class="jzt-prop-bubble-avatar" src="assets/avatar.png" alt="举重桃" width="40" height="40" loading="lazy" />
+              <div class="jzt-prop-bubble-body">
+                <div class="jzt-prop-bubble-meta">
+                  <span data-i18n="propBubbleSpeaker">举重桃元气喊话</span>
+                  <span class="jzt-prop-bubble-count" id="propQuoteCount">1 / 4</span>
+                </div>
+                <p class="jzt-prop-bubble-text" id="propQuoteText">「嘿咻——这根金杠铃看似沉甸甸，我单手也能替你托一会儿！」</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="jzt-prop-copy">
+            <div class="jzt-showcase-head">
+              <span class="type-badge type-record" data-i18n="propBadge">随身道具 · 01</span>
+              <span class="jzt-code-tag">SIGNATURE PROP</span>
+            </div>
+            <h2 class="jzt-showcase-title" data-i18n="propTitle">金色迷你小杠铃</h2>
+            <p class="jzt-showcase-desc" data-i18n="propDesc">举重桃从不离手的香槟哑金双片小杠铃。因为拥有「可以无视物品重量」的奇妙特性，对他而言轻得像蓬松棉花；每当邻居扛着沉甸甸的大木箱或疲惫烦恼走过训练角，他都会第一时间冲上去稳稳托住。</p>
+
+            <dl class="jzt-spec-grid">
+              <div class="jzt-spec-item">
+                <dt data-i18n="propSpec1Label">常驻据点</dt>
+                <dd data-i18n="propSpec1Val">蜜桃训练屋 · 桃粉罗纹训练垫</dd>
+              </div>
+              <div class="jzt-spec-item">
+                <dt data-i18n="propSpec2Label">奇妙特性</dt>
+                <dd data-i18n="propSpec2Val">无论多重在他手里都轻飘飘的</dd>
+              </div>
+              <div class="jzt-spec-item">
+                <dt data-i18n="propSpec3Label">日常暗号</dt>
+                <dd data-i18n="propSpec3Val">硬撑久了手会抖，咱们先把杠铃放地上歇五分钟</dd>
+              </div>
+            </dl>
+
+            <div class="jzt-showcase-actions">
+              <button type="button" class="btn-primary-3d" id="propPokeBtn">
+                <svg class="jzt-ico" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L11.8 7.5L17 9.2L11.8 11L10 16L8.2 11L3 9.2L8.2 7.5L10 2.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+                <span data-i18n="propPokeBtn">托起杠铃听一句</span>
+              </button>
+              <button type="button" class="btn-secondary-pill" id="propZoomBtn">
+                <svg class="jzt-ico" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.75"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span data-i18n="showcaseZoomBtn">大图细看</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel: Merch Concept Showcase (Non-Commercial Only per PRD) -->
+      <section class="tab-panel" id="panel-merch" role="tabpanel">
+        <div class="jzt-merch-banner">
+          <div class="jzt-showcase-head">
+            <span class="type-badge type-game" data-i18n="merchNoticeBadge">概念展示 · 不售卖</span>
+            <span class="jzt-code-tag">WORLD ARCHIVE · 02 ITEMS</span>
+          </div>
+          <h2 class="jzt-merch-heading" data-i18n="merchSectionTitle">蜜桃训练屋 · 实体周边概念展柜</h2>
+          <p class="jzt-merch-sub" data-i18n="merchSectionSub">以下为举重桃世界观衍生实物提案，仅作工艺与视觉概念陈列，不标注价格亦不售卖。</p>
+        </div>
+
+        <div class="jzt-merch-grid">
+          <article class="jzt-merch-card">
+            <button type="button" class="jzt-merch-media" data-open-merch="0">
+              <img src="assets/showcase/merch-squishy.jpg" alt="金色小哑铃解压捏捏乐概念图" width="1080" height="810" loading="lazy" />
+              <span class="jzt-merch-num">CONCEPT 01</span>
+              <span class="jzt-merch-noncomm" data-i18n="merchNonCommPill">仅展示 · 非卖品</span>
+            </button>
+            <div class="jzt-merch-body">
+              <h3 data-i18n="merch1Title">金色小哑铃解压捏捏乐</h3>
+              <p class="jzt-merch-desc" data-i18n="merch1Desc">按等比缩小的圆滚滚香槟金色小哑铃，表面覆盖亲肤雾面丝绒手感涂层，两侧饼片点缀桃粉色小爱心，工作学习累了随手捏一捏超解压。</p>
+              <dl class="jzt-spec-grid jzt-spec-grid--compact">
+                <div class="jzt-spec-item">
+                  <dt data-i18n="specMaterialLabel">概念材质</dt>
+                  <dd data-i18n="merch1Mat">雾面亲肤慢回弹 PU 软胶</dd>
+                </div>
+                <div class="jzt-spec-item">
+                  <dt data-i18n="specSizeLabel">参考尺寸</dt>
+                  <dd data-i18n="merch1Size">约 13 × 6.5 cm（桌面解压握感）</dd>
+                </div>
+                <div class="jzt-spec-item">
+                  <dt data-i18n="specCraftLabel">工艺亮点</dt>
+                  <dd data-i18n="merch1Craft">香槟哑金涂层 + 桃粉爱心立体浮雕</dd>
+                </div>
+              </dl>
+              <div class="jzt-showcase-actions">
+                <button type="button" class="zoom-chip" data-open-merch="0">
+                  <svg class="jzt-ico" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.75"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                  <span data-i18n="showcaseZoomBtn">大图细看</span>
+                </button>
+                <a class="zoom-chip zoom-chip-solid" href="assets/showcase/merch-squishy.jpg" download="jvzhongtao-merch-squishy.jpg">
+                  <svg class="jzt-ico" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v9.5M6.5 9.8L10 13.3l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-i18n="saveConceptBtn">保存概念图</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="jzt-merch-card">
+            <button type="button" class="jzt-merch-media" data-open-merch="1">
+              <img src="assets/showcase/merch-towel.jpg" alt="粉桃软绒毛巾概念图" width="1080" height="810" loading="lazy" />
+              <span class="jzt-merch-num">CONCEPT 02</span>
+              <span class="jzt-merch-noncomm" data-i18n="merchNonCommPill">仅展示 · 非卖品</span>
+            </button>
+            <div class="jzt-merch-body">
+              <h3 data-i18n="merch2Title">粉桃软绒毛巾</h3>
+              <p class="jzt-merch-desc" data-i18n="merch2Desc">选用蓬松长绒精梳纯棉织造的珊瑚蜜桃粉擦汗巾，摸起来像桃子表面的软绒毛；下摆一角绣着迷你举重桃举着小哑铃陪你一起流汗与休息。</p>
+              <dl class="jzt-spec-grid jzt-spec-grid--compact">
+                <div class="jzt-spec-item">
+                  <dt data-i18n="specMaterialLabel">概念材质</dt>
+                  <dd data-i18n="merch2Mat">精梳长绒有机纯棉毛圈布</dd>
+                </div>
+                <div class="jzt-spec-item">
+                  <dt data-i18n="specSizeLabel">参考尺寸</dt>
+                  <dd data-i18n="merch2Size">约 34 × 75 cm（日常运动长巾）</dd>
+                </div>
+                <div class="jzt-spec-item">
+                  <dt data-i18n="specCraftLabel">工艺亮点</dt>
+                  <dd data-i18n="merch2Craft">桃粉亲肤柔绒 + 角落举哑铃小桃刺绣</dd>
+                </div>
+              </dl>
+              <div class="jzt-showcase-actions">
+                <button type="button" class="zoom-chip" data-open-merch="1">
+                  <svg class="jzt-ico" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.75"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                  <span data-i18n="showcaseZoomBtn">大图细看</span>
+                </button>
+                <a class="zoom-chip zoom-chip-solid" href="assets/showcase/merch-towel.jpg" download="jvzhongtao-merch-towel.jpg">
+                  <svg class="jzt-ico" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v9.5M6.5 9.8L10 13.3l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-i18n="saveConceptBtn">保存概念图</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
 
     <!-- 果核镇 8 邻居串门地图 -->
-    <section class="jzt-neighbors-card" aria-label="果核镇邻里串门">
+    <section class="jzt-neighbors-card town-room-neighbors" aria-label="果核镇邻里串门">
       <div class="jzt-neighbors-head">
         <div>
           <span class="jzt-neighbors-kicker">
@@ -255,12 +411,12 @@
         </a>
       </div>
 
-      <div class="jzt-neighbors-grid">
-        <a class="jzt-neighbor-link" href="../../room.html?role=pineapple" target="_top">
+      <div class="jzt-neighbors-grid town-room-neighbor-grid">
+        <a class="jzt-neighbor-link" href="../bodapao/index.html" target="_top">
           <img src="../../assets/char-pineapple.png" alt="菠大炮" width="44" height="44" loading="lazy" />
           <span data-i18n="nb_pineapple">菠大炮</span>
         </a>
-        <a class="jzt-neighbor-link" href="../../room.html?role=strawberry" target="_top">
+        <a class="jzt-neighbor-link" href="../caomeicai/index.html" target="_top">
           <img src="../../assets/char-strawberry.png" alt="草莓菜" width="44" height="44" loading="lazy" />
           <span data-i18n="nb_strawberry">草莓菜</span>
         </a>
@@ -276,11 +432,11 @@
           <img src="../../assets/char-peach.png" alt="举重桃" width="44" height="44" loading="lazy" />
           <span data-i18n="nb_peach">举重桃</span>
         </a>
-        <a class="jzt-neighbor-link" href="../../room.html?role=grape" target="_top">
+        <a class="jzt-neighbor-link" href="../puxiaotao/index.html" target="_top">
           <img src="../../assets/char-grape.png" alt="葡小萄" width="44" height="44" loading="lazy" />
           <span data-i18n="nb_grape">葡小萄</span>
         </a>
-        <a class="jzt-neighbor-link" href="../../room.html?role=apple" target="_top">
+        <a class="jzt-neighbor-link" href="../qingpingguo/index.html" target="_top">
           <img src="../../assets/char-apple.png" alt="青苹果" width="44" height="44" loading="lazy" />
           <span data-i18n="nb_apple">青苹果</span>
         </a>
@@ -394,7 +550,7 @@
     </div>
   </div>
 
-  <script src="js/data.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/data.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

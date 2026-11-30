@@ -1,0 +1,96 @@
+{
+  "id": "cai",
+  "name": { "zh": "草莓菜", "ko": "딸기채" },
+  "oneWord": { "zh": "小小的草莓，也有大大的勇气。", "ko": "작은 딸기에도 큰 용기가 있다." },
+  "habit": {
+    "zh": "出门一定背着那颗小小白菜，走路时会不自觉挺起胸。",
+    "ko": "외출할 때는 꼭 작은 배추를 메고, 걸을 때면 저도 모르게 가슴을 펴요."
+  },
+  "likes": [
+    { "zh": "晒太阳", "ko": "볕 쬐기" },
+    { "zh": "交新朋友", "ko": "새 친구 사귀기" },
+    { "zh": "草莓牛奶", "ko": "딸기 우유" }
+  ],
+  "dislikes": [
+    { "zh": "被说“你好小一颗”", "ko": "“너 되게 작다”는 말" },
+    { "zh": "被捏脸", "ko": "볼 꼬집기" },
+    { "zh": "下雨天", "ko": "비 오는 날" }
+  ],
+  "catchphrase": { "zh": "我来保护你！", "ko": "내가 지켜줄게!" },
+  "says": [
+    { "expression": "neutral", "line": { "zh": "今天也要好好看家。", "ko": "오늘도 집을 잘 지킬게." } },
+    { "expression": "joy", "line": { "zh": "见到你真好！", "ko": "만나서 정말 반가워!" } },
+    { "expression": "surprise", "line": { "zh": "哇，好大的白菜！", "ko": "와, 엄청 큰 배추다!" } },
+    { "expression": "anger", "line": { "zh": "不许欺负我的朋友！", "ko": "내 친구를 괴롭히지 마!" } },
+    { "expression": "shy", "line": { "zh": "别、别一直看我啦。", "ko": "자, 자꾸 보지 마." } }
+  ],
+  "neverSays": [
+    { "zh": "算了，不管了。", "ko": "됐어, 몰라." },
+    { "zh": "你太小了，帮不上忙。", "ko": "너는 너무 작아서 도움이 안 돼." }
+  ],
+  "color": { "name": { "zh": "草莓红", "ko": "딸기 레드" }, "hex": "#e2403a" },
+  "prop": {
+    "name": { "zh": "小小白菜背包", "ko": "작은 배추 가방" },
+    "desc": {
+      "zh": "出门必带。看起来只是一颗普通白菜，其实是最重要的守护道具。",
+      "ko": "외출할 때 꼭 챙겨요. 평범한 배추 같지만 제일 중요한 수호 도구예요."
+    }
+  },
+  "expressions": {
+    "neutral": "assets/cai-normal.png",
+    "joy": "assets/cai-happy.png",
+    "surprise": "assets/cai-surprise.png",
+    "anger": "assets/cai-angry.png",
+    "shy": "assets/cai-shy.png"
+  },
+  "poses": [
+    { "id": "walk", "name": { "zh": "行走", "ko": "걷기" }, "img": "assets/pose-walk.png" },
+    { "id": "think", "name": { "zh": "思考", "ko": "생각" }, "img": "assets/pose-think.png" },
+    { "id": "jump", "name": { "zh": "跳跃", "ko": "점프" }, "img": "assets/pose-jump.png" }
+  ],
+  "relations": [
+    {
+      "id": "foxiaogan",
+      "name": { "zh": "佛小柑", "ko": "불소감" },
+      "note": {
+        "zh": "在茶铺认识的第一个朋友，总说我像一颗会走路的小太阳。",
+        "ko": "찻집에서 처음 사귄 친구. 걷는 작은 태양 같대요."
+      },
+      "href": "../foxiaogan/index.html"
+    },
+    {
+      "id": "grape",
+      "name": { "zh": "葡小萄", "ko": "포도리" },
+      "note": {
+        "zh": "后山探险的搭档，跑得比我快，但总会回头等我。",
+        "ko": "뒷산 탐험 파트너. 나보다 빠르지만 늘 돌아봐 줘요."
+      },
+      "href": "../../room.html?role=grape"
+    },
+    {
+      "id": "jvzhongtao",
+      "name": { "zh": "举重桃", "ko": "역도복숭" },
+      "note": {
+        "zh": "把我的白菜背包当枕头睡午觉的朋友。",
+        "ko": "내 배추 가방을 베고 낮잠 자는 친구."
+      },
+      "href": "../jvzhongtao/index.html"
+    }
+  ],
+  "transform": {
+    "title": { "zh": "白菜变大", "ko": "배추가 커진다" },
+    "desc": {
+      "zh": "察觉到朋友有危险时，背上的小小白菜会变大，把大家护在里面。",
+      "ko": "친구가 위험하다고 느끼면 등에 멘 작은 배추가 커져 모두를 감싸요."
+    },
+    "trigger": {
+      "zh": "鼠标靠近我，或者点一下我。",
+      "ko": "마우스를 가까이 대거나 나를 눌러 봐."
+    },
+    "reduceMotion": { "zh": "只替换为白菜变大的图片。", "ko": "배추가 커진 이미지로만 바뀝니다." }
+  },
+  "aiCredit": {
+    "zh": "角色形象由 AI 生成，页面由本人用 HTML/CSS/JS 手写。",
+    "ko": "캐릭터 이미지는 AI 생성, 페이지는 직접 작성."
+  }
+}

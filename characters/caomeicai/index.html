@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>草莓菜的房间 · 果核镇</title>
+<meta name="description" content="果核镇水果角色团队，草莓菜的个人角色房间。">
+<meta name="theme-color" content="#e2403a">
+<link rel="stylesheet" href="../../css/common.css?v=11">
+<link rel="stylesheet" href="room.css?v=1">
+  <link rel="stylesheet" href="../../css/town.css?v=2">
+</head>
+<body class="cmc-page town-room">
+
+<header class="topbar town-room-top">
+  <div class="shell topbar-inner">
+    <a class="back" href="../../index.html">
+      <span class="back-arrow" aria-hidden="true">‹</span>
+      <span data-zh="果核镇" data-ko="과핵진">果核镇</span>
+    </a>
+    <div class="room-title">
+      <span class="room-name" data-zh="草莓菜的房间" data-ko="딸기채의 방">草莓菜的房间</span>
+      <span class="room-badge" data-zh="守护型" data-ko="수호형">守护型</span>
+    </div>
+    <a class="cmc-mail-link" href="../../index.html?mailbox=strawberry#mailbox-portal">
+      <span data-zh="留一件小事" data-ko="소소한 메모">留一件小事</span>
+    </a>
+    <div class="lang" role="group" aria-label="语言切换 / 언어 전환">
+      <button class="lang-btn is-on" type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">한</button>
+    </div>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="hero town-room-stage">
+    <div class="hero-copy">
+      <p class="kicker" data-zh="果核镇 · 角色房间" data-ko="과핵진 · 캐릭터 방">果核镇 · 角色房间</p>
+      <h1>
+        <span data-zh="小小的草莓，" data-ko="작은 딸기에도">小小的草莓，</span><br>
+        <span data-zh="也有大大的勇气。" data-ko="큰 용기가 있다.">也有大大的勇气。</span>
+      </h1>
+      <p class="hero-sub" data-zh="我是草莓菜，住在果核镇三号房间。察觉到朋友有危险的时候，背上的小小白菜就会变大，把大家护在里面。" data-ko="저는 딸기채, 과핵진 3번 방에 살아요. 친구가 위험하다고 느끼면 등에 멘 작은 배추가 커져서 모두를 감싸 줘요.">我是草莓菜，住在果核镇三号房间。察觉到朋友有危险的时候，背上的小小白菜就会变大，把大家护在里面。</p>
+      <ul class="hero-tags">
+        <li data-zh="勇敢" data-ko="용감">勇敢</li>
+        <li data-zh="热情" data-ko="열정">热情</li>
+        <li data-zh="守护朋友" data-ko="친구 지키기">守护朋友</li>
+      </ul>
+      <p class="hero-transform" data-zh="靠近我，或者点一下我，白菜就会变大。" data-ko="가까이 오거나 나를 누르면 배추가 커져요.">靠近我，或者点一下我，白菜就会变大。</p>
+    </div>
+    <div class="hero-stage" id="heroStage">
+      <span class="hero-disc" aria-hidden="true"></span>
+      <img class="hero-char" id="heroChar" src="assets/cai-hero.png" alt="草莓菜全身像" data-alt-zh="草莓菜全身像" data-alt-ko="딸기채 전신">
+      <img class="hero-shield" src="assets/cabbage.png" alt="" aria-hidden="true">
+      <p class="hero-bubble"><span data-zh="我来保护你！" data-ko="내가 지켜줄게!">我来保护你！</span></p>
+      <button class="hero-tap" id="heroTap" type="button" aria-pressed="false">
+        <span data-zh="点我互动" data-ko="눌러 봐">点我互动</span>
+      </button>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="房间标签 / 방 탭">
+    <button class="tab is-on" id="tab-about" type="button" role="tab" aria-selected="true" aria-controls="panel-about" data-tab="about">
+      <span data-zh="角色" data-ko="캐릭터">角色</span>
+    </button>
+    <button class="tab" id="tab-props" type="button" role="tab" aria-selected="false" aria-controls="panel-props" data-tab="props" tabindex="-1">
+      <span data-zh="道具" data-ko="소품">道具</span>
+    </button>
+    <button class="tab" id="tab-comics" type="button" role="tab" aria-selected="false" aria-controls="panel-comics" data-tab="comics" tabindex="-1">
+      <span data-zh="漫画" data-ko="만화">漫画</span>
+    </button>
+    <button class="tab" id="tab-animation" type="button" role="tab" aria-selected="false" aria-controls="panel-animation" data-tab="animation" tabindex="-1">
+      <span data-zh="动画" data-ko="애니메이션">动画</span>
+    </button>
+    <button class="tab" id="tab-app" type="button" role="tab" aria-selected="false" aria-controls="panel-app" data-tab="app" tabindex="-1">
+      <span data-zh="应用" data-ko="앱">应用</span>
+    </button>
+    <button class="tab" id="tab-emoticons" type="button" role="tab" aria-selected="false" aria-controls="panel-emoticons" data-tab="emoticons" tabindex="-1">
+      <span data-zh="表情" data-ko="이모티콘">表情</span>
+    </button>
+    <button class="tab" id="tab-goods" type="button" role="tab" aria-selected="false" aria-controls="panel-goods" data-tab="goods" tabindex="-1">
+      <span data-zh="周边" data-ko="굿즈">周边</span>
+    </button>
+  </nav>
+
+  <div class="panels">
+
+    <section class="panel" id="panel-about" role="tabpanel" aria-labelledby="tab-about">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2 data-zh="角色" data-ko="캐릭터">角色</h2>
+        <p class="sec-desc" data-zh="先认识一下我" data-ko="먼저 나를 소개할게">先认识一下我</p>
+      </div>
+
+      <article class="char-card">
+        <div class="char-photo">
+          <img src="assets/cai-hero.png" alt="草莓菜" data-alt-zh="草莓菜" data-alt-ko="딸기채">
+        </div>
+        <div class="char-info">
+          <p class="char-name"><span data-zh="草莓菜" data-ko="딸기채">草莓菜</span><span class="name-alt" data-zh="딸기채" data-ko="草莓菜">딸기채</span></p>
+          <p class="char-one" data-zh="小小的草莓，也有大大的勇气。" data-ko="작은 딸기에도 큰 용기가 있다.">小小的草莓，也有大大的勇气。</p>
+          <dl class="facts">
+            <div>
+              <dt data-zh="习惯" data-ko="습관">习惯</dt>
+              <dd data-zh="出门一定背着那颗小小白菜，走路时会不自觉挺起胸。" data-ko="외출할 때는 꼭 작은 배추를 메고, 걸을 때면 저도 모르게 가슴을 펴요.">出门一定背着那颗小小白菜，走路时会不自觉挺起胸。</dd>
+            </div>
+            <div>
+              <dt data-zh="喜欢" data-ko="좋아하는 것">喜欢</dt>
+              <dd data-zh="晒太阳、交新朋友、草莓牛奶。" data-ko="볕 쬐기, 새 친구 사귀기, 딸기 우유.">晒太阳、交新朋友、草莓牛奶。</dd>
+            </div>
+            <div>
+              <dt data-zh="不喜欢" data-ko="싫어하는 것">不喜欢</dt>
+              <dd data-zh="被说“你好小一颗”、被捏脸、下雨天。" data-ko="“너 되게 작다”는 말, 볼 꼬집기, 비 오는 날.">被说“你好小一颗”、被捏脸、下雨天。</dd>
+            </div>
+            <div>
+              <dt data-zh="口头禅" data-ko="말버릇">口头禅</dt>
+              <dd data-zh="我来保护你！" data-ko="내가 지켜줄게!">我来保护你！</dd>
+            </div>
+            <div>
+              <dt data-zh="主色" data-ko="대표색">主色</dt>
+              <dd class="color-row"><span class="swatch" aria-hidden="true"></span><span data-zh="草莓红" data-ko="딸기 레드">草莓红</span><code>#e2403a</code></dd>
+            </div>
+            <div>
+              <dt data-zh="变形条件" data-ko="변신 조건">变形条件</dt>
+              <dd data-zh="只有朋友遇到危险时，背上的白菜才会变大；平时就是一颗普通白菜。" data-ko="친구가 위험할 때만 등에 멘 배추가 커져요. 평소엔 그냥 평범한 배추예요.">只有朋友遇到危险时，背上的白菜才会变大；平时就是一颗普通白菜。</dd>
+            </div>
+          </dl>
+          <ul class="chips">
+            <li data-zh="勇敢" data-ko="용감">勇敢</li>
+            <li data-zh="热情" data-ko="열정">热情</li>
+            <li data-zh="守护朋友" data-ko="친구 지키기">守护朋友</li>
+            <li data-zh="有点怕痒" data-ko="간지럼에 약함">有点怕痒</li>
+          </ul>
+          <p class="credit" data-zh="形象图由 AI 生成，页面由本人用 HTML/CSS/JS 手写。" data-ko="캐릭터 이미지는 AI 생성, 페이지는 직접 작성.">形象图由 AI 生成，页面由本人用 HTML/CSS/JS 手写。</p>
+        </div>
+      </article>
+
+      <div class="sec-sub">
+        <h3 data-zh="表情" data-ko="표정">表情</h3>
+        <p data-zh="点一张脸，听我说一句。" data-ko="얼굴을 누르면 한마디 해 줄게.">点一张脸，听我说一句。</p>
+      </div>
+      <div class="expr-grid">
+        <button class="expr-card" type="button" data-img="assets/cai-normal.png" data-name-zh="正常" data-name-ko="평범" data-line-zh="今天也要好好看家。" data-line-ko="오늘도 집을 잘 지킬게.">
+          <img src="assets/cai-normal.png" alt="正常表情" data-alt-zh="正常表情" data-alt-ko="평범한 표정">
+          <span class="expr-name" data-zh="正常" data-ko="평범">正常</span>
+        </button>
+        <button class="expr-card" type="button" data-img="assets/cai-happy.png" data-name-zh="开心" data-name-ko="기쁨" data-line-zh="见到你真好！" data-line-ko="만나서 정말 반가워!">
+          <img src="assets/cai-happy.png" alt="开心表情" data-alt-zh="开心表情" data-alt-ko="기쁜 표정">
+          <span class="expr-name" data-zh="开心" data-ko="기쁨">开心</span>
+        </button>
+        <button class="expr-card" type="button" data-img="assets/cai-surprise.png" data-name-zh="惊讶" data-name-ko="놀람" data-line-zh="哇，好大的白菜！" data-line-ko="와, 엄청 큰 배추다!">
+          <img src="assets/cai-surprise.png" alt="惊讶表情" data-alt-zh="惊讶表情" data-alt-ko="놀란 표정">
+          <span class="expr-name" data-zh="惊讶" data-ko="놀람">惊讶</span>
+        </button>
+        <button class="expr-card" type="button" data-img="assets/cai-angry.png" data-name-zh="生气" data-name-ko="화남" data-line-zh="不许欺负我的朋友！" data-line-ko="내 친구를 괴롭히지 마!">
+          <img src="assets/cai-angry.png" alt="生气表情" data-alt-zh="生气表情" data-alt-ko="화난 표정">
+          <span class="expr-name" data-zh="生气" data-ko="화남">生气</span>
+        </button>
+        <button class="expr-card" type="button" data-img="assets/cai-shy.png" data-name-zh="害羞" data-name-ko="부끄럼" data-line-zh="别、别一直看我啦。" data-line-ko="자, 자꾸 보지 마.">
+          <img src="assets/cai-shy.png" alt="害羞表情" data-alt-zh="害羞表情" data-alt-ko="부끄러운 표정">
+          <span class="expr-name" data-zh="害羞" data-ko="부끄럼">害羞</span>
+        </button>
+      </div>
+
+      <div class="sec-sub">
+        <h3 data-zh="姿势" data-ko="포즈">姿势</h3>
+        <p data-zh="我平时最常用的三种动作。" data-ko="내가 제일 자주 쓰는 세 가지 동작.">我平时最常用的三种动作。</p>
+      </div>
+      <div class="pose-grid">
+        <article class="pose-card">
+          <img src="assets/pose-walk.png" alt="行走姿势" data-alt-zh="行走姿势" data-alt-ko="걷는 포즈">
+          <div>
+            <h4 data-zh="行走" data-ko="걷기">行走</h4>
+            <p data-zh="背好白菜，出门巡逻。" data-ko="배추를 메고 순찰 나가요.">背好白菜，出门巡逻。</p>
+          </div>
+        </article>
+        <article class="pose-card">
+          <img src="assets/pose-think.png" alt="思考姿势" data-alt-zh="思考姿势" data-alt-ko="생각하는 포즈">
+          <div>
+            <h4 data-zh="思考" data-ko="생각">思考</h4>
+            <p data-zh="想不出办法时，会盯着叶子发呆。" data-ko="방법이 안 떠오르면 잎을 멍하니 봐요.">想不出办法时，会盯着叶子发呆。</p>
+          </div>
+        </article>
+        <article class="pose-card">
+          <img src="assets/pose-jump.png" alt="跳跃姿势" data-alt-zh="跳跃姿势" data-alt-ko="점프하는 포즈">
+          <div>
+            <h4 data-zh="跳跃" data-ko="점프">跳跃</h4>
+            <p data-zh="朋友一喊我，就跳起来。" data-ko="친구가 부르면 폴짝 뛰어요.">朋友一喊我，就跳起来。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="sec-sub">
+        <h3 data-zh="关系" data-ko="관계">关系</h3>
+        <p data-zh="点朋友的脸，就能去他们的房间。" data-ko="친구 얼굴을 누르면 그 방으로 갈 수 있어요.">点朋友的脸，就能去他们的房间。</p>
+      </div>
+      <div class="rel-grid">
+        <a class="rel-card" href="../foxiaogan/index.html">
+          <span class="rel-avatar">
+            <img src="../../assets/char-bergamot.png" alt="佛小柑" data-alt-zh="佛小柑" data-alt-ko="불소감" loading="lazy">
+          </span>
+          <span class="rel-text">
+            <strong>佛小柑 <em>불소감</em></strong>
+            <span data-zh="在茶铺认识的第一个朋友，总说我像一颗会走路的小太阳。" data-ko="찻집에서 처음 사귄 친구. 걷는 작은 태양 같대요.">在茶铺认识的第一个朋友，总说我像一颗会走路的小太阳。</span>
+          </span>
+          <span class="rel-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="rel-card" href="../puxiaotao/index.html">
+          <span class="rel-avatar">
+            <img src="../../assets/char-grape.png" alt="葡小萄" data-alt-zh="葡小萄" data-alt-ko="포도리" loading="lazy">
+          </span>
+          <span class="rel-text">
+            <strong>葡小萄 <em>포도리</em></strong>
+            <span data-zh="后山探险的搭档，跑得比我快，但总会回头等我。" data-ko="뒷산 탐험 파트너. 나보다 빠르지만 늘 돌아봐 줘요.">后山探险的搭档，跑得比我快，但总会回头等我。</span>
+          </span>
+          <span class="rel-arrow" aria-hidden="true">›</span>
+        </a>
+        <a class="rel-card" href="../jvzhongtao/index.html">
+          <span class="rel-avatar">
+            <img src="../../assets/char-peach.png" alt="举重桃" data-alt-zh="举重桃" data-alt-ko="역도복숭" loading="lazy">
+          </span>
+          <span class="rel-text">
+            <strong>举重桃 <em>역도복숭</em></strong>
+            <span data-zh="把我的白菜背包当枕头睡午觉的朋友。" data-ko="내 배추 가방을 베고 낮잠 자는 친구.">把我的白菜背包当枕头睡午觉的朋友。</span>
+          </span>
+          <span class="rel-arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-props" role="tabpanel" aria-labelledby="tab-props" hidden>
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2 data-zh="道具" data-ko="소품">道具</h2>
+        <p class="sec-desc" data-zh="我的道具架" data-ko="내 소품 선반">我的道具架</p>
+      </div>
+      <p class="props-hint" data-zh="点一下道具，我会回应你；把道具拖到我身上，或者连点两次，会有特别反应。" data-ko="소품을 누르면 내가 반응해요. 나에게 끌어다 주거나 두 번 누르면 특별한 반응이 나와요.">点一下道具，我会回应你；把道具拖到我身上，或者连点两次，会有特别反应。</p>
+
+      <div class="props-layout">
+        <div class="stage" id="propStage">
+          <div class="stage-body">
+            <img class="stage-shield" src="assets/cabbage.png" alt="" aria-hidden="true">
+            <img class="stage-char" src="assets/cai-hero.png" alt="草莓菜" data-alt-zh="草莓菜" data-alt-ko="딸기채">
+            <img class="stage-face" id="stageFace" src="assets/cai-normal.png" alt="" aria-hidden="true">
+          </div>
+          <div class="stage-copy">
+            <p class="stage-label" data-zh="挑一样递给我" data-ko="하나 골라서 건네 봐">挑一样递给我</p>
+            <p class="stage-bubble"><span id="stageBubbleText" data-zh="站在架子旁边，等你挑一样。" data-ko="선반 옆에서 네가 고르길 기다리는 중.">站在架子旁边，等你挑一样。</span></p>
+            <p class="stage-hint" data-zh="把道具拖到这里也可以。" data-ko="여기로 끌어다 놔도 돼요.">把道具拖到这里也可以。</p>
+          </div>
+        </div>
+
+        <ul class="shelf" id="shelf">
+          <li class="prop-card" data-prop="bag">
+            <div class="prop-inner">
+              <button class="prop-face prop-front" type="button" data-prop="bag" aria-expanded="false">
+                <img src="assets/prop-bag.png" alt="小小白菜背包" data-alt-zh="小小白菜背包" data-alt-ko="작은 배추 가방">
+                <span class="prop-name" data-zh="小小白菜背包" data-ko="작은 배추 가방">小小白菜背包</span>
+                <span class="prop-tag" data-zh="代表道具" data-ko="대표 소품">代表道具</span>
+              </button>
+              <div class="prop-face prop-back">
+                <p class="prop-story" data-zh="出门必带。看起来只是一颗普通白菜，其实是我最重要的守护道具。" data-ko="외출할 때 꼭 챙겨요. 평범한 배추 같지만 내 제일 중요한 수호 도구예요.">出门必带。看起来只是一颗普通白菜，其实是我最重要的守护道具。</p>
+                <div class="prop-actions">
+                  <button class="mini-btn mini-main" type="button" data-give="bag" data-zh="递给草莓菜" data-ko="건네기">递给草莓菜</button>
+                  <button class="mini-btn" type="button" data-back="bag" data-zh="翻回去" data-ko="되돌리기">翻回去</button>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="prop-card" data-prop="cap">
+            <div class="prop-inner">
+              <button class="prop-face prop-front" type="button" data-prop="cap" aria-expanded="false">
+                <img src="assets/prop-cap.png" alt="草莓叶子帽" data-alt-zh="草莓叶子帽" data-alt-ko="딸기 잎 모자">
+                <span class="prop-name" data-zh="草莓叶子帽" data-ko="딸기 잎 모자">草莓叶子帽</span>
+                <span class="prop-tag" data-zh="随身" data-ko="상시 착용">随身</span>
+              </button>
+              <div class="prop-face prop-back">
+                <p class="prop-story" data-zh="从第一颗草莓上摘下来的叶子。戴歪了也不许笑，扶正了才出门。" data-ko="첫 딸기에서 딴 잎. 삐뚤어져도 웃으면 안 되고, 바로 쓴 다음에 나가요.">从第一颗草莓上摘下来的叶子。戴歪了也不许笑，扶正了才出门。</p>
+                <div class="prop-actions">
+                  <button class="mini-btn mini-main" type="button" data-give="cap" data-zh="递给草莓菜" data-ko="건네기">递给草莓菜</button>
+                  <button class="mini-btn" type="button" data-back="cap" data-zh="翻回去" data-ko="되돌리기">翻回去</button>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="prop-card" data-prop="boots">
+            <div class="prop-inner">
+              <button class="prop-face prop-front" type="button" data-prop="boots" aria-expanded="false">
+                <img src="assets/prop-boots.png" alt="红色靴子" data-alt-zh="红色靴子" data-alt-ko="빨간 장화">
+                <span class="prop-name" data-zh="红色靴子" data-ko="빨간 장화">红色靴子</span>
+                <span class="prop-tag" data-zh="随身" data-ko="상시 착용">随身</span>
+              </button>
+              <div class="prop-face prop-back">
+                <p class="prop-story" data-zh="鞋底磨得最快的一双。跑起来不会摔，踩水也不怕。" data-ko="밑창이 제일 빨리 닳은 신발. 뛰어도 안 넘어지고 물도 무서워하지 않아요.">鞋底磨得最快的一双。跑起来不会摔，踩水也不怕。</p>
+                <div class="prop-actions">
+                  <button class="mini-btn mini-main" type="button" data-give="boots" data-zh="递给草莓菜" data-ko="건네기">递给草莓菜</button>
+                  <button class="mini-btn" type="button" data-back="boots" data-zh="翻回去" data-ko="되돌리기">翻回去</button>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="prop-card prop-empty">
+            <div class="empty-inner">
+              <span class="empty-plus" aria-hidden="true">+</span>
+              <p class="empty-title" data-zh="还空着一个位置" data-ko="아직 비어 있는 자리">还空着一个位置</p>
+              <p class="empty-text" data-zh="等有了新道具，就摆到这里。" data-ko="새 소품이 생기면 여기에 놓을 거예요.">等有了新道具，就摆到这里。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-comics" role="tabpanel" aria-labelledby="tab-comics" hidden>
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2 data-zh="四格漫画" data-ko="네 컷 만화">四格漫画</h2>
+        <p class="sec-desc" data-zh="两篇小故事，点开看大图" data-ko="짧은 이야기 두 편, 눌러서 크게 봐요">两篇小故事，点开看大图</p>
+      </div>
+      <div class="comic-grid">
+        <button class="comic-card" type="button" data-media="img" data-src="assets/comic-plant.jpg" data-cap-zh="教我种草莓" data-cap-ko="딸기 심는 법">
+          <span class="comic-thumb">
+            <img src="assets/comic-plant.jpg" alt="四格漫画 教我种草莓" data-alt-zh="四格漫画 教我种草莓" data-alt-ko="네 컷 만화 딸기 심는 법">
+          </span>
+          <span class="comic-info">
+            <span class="comic-title" data-zh="教我种草莓" data-ko="딸기 심는 법">教我种草莓</span>
+            <span class="comic-text" data-zh="选苗、培土、浇水，等到夏天就能摘到第一颗自己种的草莓。" data-ko="모종 고르기, 흙 채우기, 물 주기. 여름이 오면 직접 키운 첫 딸기를 딸 수 있어요.">选苗、培土、浇水，等到夏天就能摘到第一颗自己种的草莓。</span>
+          </span>
+          <span class="comic-more" data-zh="点开看大图" data-ko="눌러서 크게 보기">点开看大图</span>
+        </button>
+        <button class="comic-card" type="button" data-media="img" data-src="assets/comic-cabbage.jpg" data-cap-zh="白菜变大" data-cap-ko="배추가 커졌다">
+          <span class="comic-thumb is-square">
+            <img src="assets/comic-cabbage.jpg" alt="四格漫画 白菜变大" data-alt-zh="四格漫画 白菜变大" data-alt-ko="네 컷 만화 배추가 커졌다">
+          </span>
+          <span class="comic-info">
+            <span class="comic-title" data-zh="白菜变大" data-ko="배추가 커졌다">白菜变大</span>
+            <span class="comic-text" data-zh="出门探险遇到大雨，背上的白菜一下子长大，把我和朋友都罩在里面。" data-ko="모험을 나갔다가 큰비를 만났어요. 등에 멘 배추가 한 번에 커져서 나와 친구를 모두 감싸 줬어요.">出门探险遇到大雨，背上的白菜一下子长大，把我和朋友都罩在里面。</span>
+          </span>
+          <span class="comic-more" data-zh="点开看大图" data-ko="눌러서 크게 보기">点开看大图</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-animation" role="tabpanel" aria-labelledby="tab-animation" hidden>
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2 data-zh="动画" data-ko="애니메이션">动画</h2>
+        <p class="sec-desc" data-zh="两段竖屏小动画，点开就能看" data-ko="세로 영상 두 편, 눌러서 바로 봐요">两段竖屏小动画，点开就能看</p>
+      </div>
+      <div class="media-grid">
+        <button class="media-card" type="button" data-media="video" data-src="assets/videos/garden.mp4" data-poster="assets/videos/garden.jpg" data-cap-zh="给草莓浇水" data-cap-ko="딸기 물 주기">
+          <span class="media-thumb">
+            <img src="assets/videos/garden.jpg" alt="给草莓浇水" data-alt-zh="给草莓浇水" data-alt-ko="딸기 물 주기">
+            <span class="play-mark" aria-hidden="true"></span>
+          </span>
+          <span class="media-info">
+            <span class="media-title" data-zh="给草莓浇水" data-ko="딸기 물 주기">给草莓浇水</span>
+            <span class="media-text" data-zh="早上先到院子里，给刚种下的草莓苗浇水。" data-ko="아침에 먼저 마당에 나가 새로 심은 딸기 모종에 물을 줘요.">早上先到院子里，给刚种下的草莓苗浇水。</span>
+          </span>
+        </button>
+        <button class="media-card" type="button" data-media="video" data-src="assets/videos/walk.mp4" data-poster="assets/videos/walk.jpg" data-cap-zh="跑向大白菜" data-cap-ko="큰 배추로 달려가기">
+          <span class="media-thumb">
+            <img src="assets/videos/walk.jpg" alt="跑向大白菜" data-alt-zh="跑向大白菜" data-alt-ko="큰 배추로 달려가기">
+            <span class="play-mark" aria-hidden="true"></span>
+          </span>
+          <span class="media-info">
+            <span class="media-title" data-zh="跑向大白菜" data-ko="큰 배추로 달려가기">跑向大白菜</span>
+            <span class="media-text" data-zh="朋友一喊，我就背着白菜跑过去；需要的时候，白菜会变大。" data-ko="친구가 부르면 배추를 메고 달려가요. 필요할 때 배추가 커져요.">朋友一喊，我就背着白菜跑过去；需要的时候，白菜会变大。</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-app" role="tabpanel" aria-labelledby="tab-app" hidden>
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2 data-zh="应用" data-ko="앱">应用</h2>
+        <p class="sec-desc" data-zh="两个小应用，点一下就能玩" data-ko="작은 앱 두 개, 눌러서 바로 해 봐요">两个小应用，点一下就能玩</p>
+      </div>
+      <div class="app-grid">
+
+        <article class="app-card">
+          <div class="app-head">
+            <div>
+              <p class="app-kind" data-zh="记录" data-ko="기록">记录</p>
+              <h3 data-zh="草莓浇水日记" data-ko="딸기 물주기 일지">草莓浇水日记</h3>
+            </div>
+            <img class="app-face" src="assets/cai-happy.png" alt="" aria-hidden="true">
+          </div>
+          <p class="app-desc" data-zh="一次浇一格，每天最多三次。记录留在这台设备上，下次打开还在。" data-ko="한 번에 한 칸, 하루 세 번까지. 기록은 이 기기에 남아서 다음에 열어도 그대로예요.">一次浇一格，每天最多三次。记录留在这台设备上，下次打开还在。</p>
+          <div class="water-week" id="waterWeek" role="group" aria-label="本周浇水记录 / 이번 주 물주기 기록">
+            <div class="water-day" data-day="0">
+              <span class="water-name" data-zh="一" data-ko="월">一</span>
+              <span class="water-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="water-num" aria-hidden="true">0</span>
+            </div>
+            <div class="water-day" data-day="1">
+              <span class="water-name" data-zh="二" data-ko="화">二</span>
+              <span class="water-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="water-num" aria-hidden="true">0</span>
+            </div>
+            <div class="water-day" data-day="2">
+              <span class="water-name" data-zh="三" data-ko="수">三</span>
+              <span class="water-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="water-num" aria-hidden="true">0</span>
+            </div>
+            <div class="water-day" data-day="3">
+              <span class="water-name" data-zh="四" data-ko="목">四</span>
+              <span class="water-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="water-num" aria-hidden="true">0</span>
+            </div>
+            <div class="water-day" data-day="4">
+              <span class="water-name" data-zh="五" data-ko="금">五</span>
+              <span class="water-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="water-num" aria-hidden="true">0</span>
+            </div>
+            <div class="water-day" data-day="5">
+              <span class="water-name" data-zh="六" data-ko="토">六</span>
+              <span class="water-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="water-num" aria-hidden="true">0</span>
+            </div>
+            <div class="water-day" data-day="6">
+              <span class="water-name" data-zh="日" data-ko="일">日</span>
+              <span class="water-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="water-num" aria-hidden="true">0</span>
+            </div>
+          </div>
+          <div class="water-foot">
+            <button class="app-btn" id="waterBtn" type="button">
+              <span data-zh="浇一次水" data-ko="물 주기">浇一次水</span>
+            </button>
+            <p class="water-status" id="waterStatus" aria-live="polite"></p>
+          </div>
+          <p class="water-total" id="waterTotal"></p>
+        </article>
+
+        <article class="app-card app-card-games">
+          <div class="app-head">
+            <div>
+              <p class="app-kind" data-zh="小游戏" data-ko="미니 게임">小游戏</p>
+              <h3 data-zh="游戏选择" data-ko="게임 선택">游戏选择</h3>
+            </div>
+            <img class="app-face app-face-cabbage" src="assets/cabbage.png" alt="" aria-hidden="true">
+          </div>
+          <p class="app-desc" data-zh="挑一个玩法，点开后在弹窗里玩。" data-ko="플레이 방식을 고르고, 눌러서 팝업에서 즐겨요.">挑一个玩法，点开后在弹窗里玩。</p>
+          <div class="game-list">
+            <button class="game-item" type="button" data-game="classic">
+              <span class="game-cover">
+                <img src="assets/cabbage.png" alt="" aria-hidden="true">
+                <span class="game-tag" data-zh="经典" data-ko="클래식">经典</span>
+              </span>
+              <span class="game-item-body">
+                <span class="game-item-title" data-zh="白菜接草莓" data-ko="배추로 딸기 받기">白菜接草莓</span>
+                <span class="game-item-sub" data-zh="草莓慢慢落，45 秒。" data-ko="딸기가 천천히 떨어져요. 45초.">草莓慢慢落，45 秒。</span>
+              </span>
+              <span class="game-go" aria-hidden="true"></span>
+            </button>
+            <button class="game-item" type="button" data-game="speed">
+              <span class="game-cover">
+                <img src="assets/cabbage.png" alt="" aria-hidden="true">
+                <span class="game-tag" data-zh="加速" data-ko="스피드">加速</span>
+              </span>
+              <span class="game-item-body">
+                <span class="game-item-title" data-zh="白菜接草莓 · 加速" data-ko="배추로 딸기 받기 · 스피드">白菜接草莓 · 加速</span>
+                <span class="game-item-sub" data-zh="掉得更快，45 秒。" data-ko="더 빨리 떨어져요. 45초.">掉得更快，45 秒。</span>
+              </span>
+              <span class="game-go" aria-hidden="true"></span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="panel" id="panel-emoticons" role="tabpanel" aria-labelledby="tab-emoticons" hidden>
+      <div class="sec-head">
+        <span class="sec-no">06</span>
+        <h2 data-zh="表情包" data-ko="이모티콘">表情包</h2>
+        <p class="sec-desc" data-zh="常用的几张脸，还有一张完整设定稿" data-ko="자주 쓰는 표정과 전체 설정 원본">常用的几张脸，还有一张完整设定稿</p>
+      </div>
+      <div class="expr-grid">
+        <button class="expr-card" type="button" data-img="assets/cai-normal.png" data-name-zh="正常" data-name-ko="평범" data-line-zh="今天也要好好看家。" data-line-ko="오늘도 집을 잘 지킬게.">
+          <img src="assets/cai-normal.png" alt="正常表情" data-alt-zh="正常表情" data-alt-ko="평범한 표정">
+          <span class="expr-name" data-zh="正常" data-ko="평범">正常</span>
+        </button>
+        <button class="expr-card" type="button" data-img="assets/cai-happy.png" data-name-zh="开心" data-name-ko="기쁨" data-line-zh="见到你真好！" data-line-ko="만나서 정말 반가워!">
+          <img src="assets/cai-happy.png" alt="开心表情" data-alt-zh="开心表情" data-alt-ko="기쁜 표정">
+          <span class="expr-name" data-zh="开心" data-ko="기쁨">开心</span>
+        </button>
+        <button class="expr-card" type="button" data-img="assets/cai-surprise.png" data-name-zh="惊讶" data-name-ko="놀람" data-line-zh="哇，好大的白菜！" data-line-ko="와, 엄청 큰 배추다!">
+          <img src="assets/cai-surprise.png" alt="惊讶表情" data-alt-zh="惊讶表情" data-alt-ko="놀란 표정">
+          <span class="expr-name" data-zh="惊讶" data-ko="놀람">惊讶</span>
+        </button>
+        <button class="expr-card" type="button" data-img="assets/cai-angry.png" data-name-zh="生气" data-name-ko="화남" data-line-zh="不许欺负我的朋友！" data-line-ko="내 친구를 괴롭히지 마!">
+          <img src="assets/cai-angry.png" alt="生气表情" data-alt-zh="生气表情" data-alt-ko="화난 표정">
+          <span class="expr-name" data-zh="生气" data-ko="화남">生气</span>
+        </button>
+        <button class="expr-card" type="button" data-img="assets/cai-shy.png" data-name-zh="害羞" data-name-ko="부끄럼" data-line-zh="别、别一直看我啦。" data-line-ko="자, 자꾸 보지 마.">
+          <img src="assets/cai-shy.png" alt="害羞表情" data-alt-zh="害羞表情" data-alt-ko="부끄러운 표정">
+          <span class="expr-name" data-zh="害羞" data-ko="부끄럼">害羞</span>
+        </button>
+      </div>
+      <button class="sheet-card" type="button" data-media="img" data-src="assets/emoji-sheet.jpg" data-cap-zh="表情包设定表" data-cap-ko="이모티콘 설정표">
+        <img src="assets/emoji-sheet.jpg" alt="表情包设定表" data-alt-zh="表情包设定表" data-alt-ko="이모티콘 설정표">
+        <span class="sheet-copy">
+          <span class="sheet-title" data-zh="表情包设定表" data-ko="이모티콘 설정표">表情包设定表</span>
+          <span class="sheet-text" data-zh="一整张表情设定稿，点开可以看每一格的表情和名字。" data-ko="이모티콘 설정 원본이에요. 눌러서 칸마다 표정과 이름을 볼 수 있어요.">一整张表情设定稿，点开可以看每一格的表情和名字。</span>
+          <span class="sheet-more" data-zh="点开看大图" data-ko="눌러서 크게 보기">点开看大图</span>
+        </span>
+      </button>
+    </section>
+
+    <section class="panel" id="panel-goods" role="tabpanel" aria-labelledby="tab-goods" hidden>
+      <div class="sec-head">
+        <span class="sec-no">07</span>
+        <h2 data-zh="周边" data-ko="굿즈">周边</h2>
+        <p class="sec-desc" data-zh="两张能直接存下来的图" data-ko="바로 저장할 수 있는 그림 두 장">两张能直接存下来的图</p>
+      </div>
+      <div class="goods-grid">
+        <article class="goods-card">
+          <button class="goods-thumb is-phone" type="button" data-media="img" data-src="assets/wallpaper-phone.jpg" data-cap-zh="手机壁纸" data-cap-ko="휴대폰 배경화면">
+            <img src="assets/wallpaper-phone.jpg" alt="手机壁纸" data-alt-zh="手机壁纸" data-alt-ko="휴대폰 배경화면">
+          </button>
+          <div class="goods-info">
+            <h3 data-zh="手机壁纸" data-ko="휴대폰 배경화면">手机壁纸</h3>
+            <p class="goods-size">1080 × 1920</p>
+            <p class="goods-text" data-zh="奶油底色加圆点，锁屏和主屏都能用。" data-ko="크림색 바탕에 점 무늬, 잠금 화면과 홈 화면 모두 쓸 수 있어요.">奶油底色加圆点，锁屏和主屏都能用。</p>
+            <a class="app-btn goods-btn" href="assets/wallpaper-phone.jpg" download="cai-wallpaper-phone.jpg" data-zh="下载原图" data-ko="원본 내려받기">下载原图</a>
+          </div>
+        </article>
+        <article class="goods-card">
+          <button class="goods-thumb is-wide" type="button" data-media="img" data-src="assets/design-sheet.jpg" data-cap-zh="角色设定卡" data-cap-ko="캐릭터 설정 카드">
+            <img src="assets/design-sheet.jpg" alt="角色设定卡" data-alt-zh="角色设定卡" data-alt-ko="캐릭터 설정 카드">
+          </button>
+          <div class="goods-info">
+            <h3 data-zh="角色设定卡" data-ko="캐릭터 설정 카드">角色设定卡</h3>
+            <p class="goods-size">1200 × 800</p>
+            <p class="goods-text" data-zh="三视图、表情、姿势和细节，都收在这一张里。" data-ko="3면도, 표정, 포즈, 디테일이 한 장에 다 들어 있어요.">三视图、表情、姿势和细节，都收在这一张里。</p>
+            <a class="app-btn goods-btn" href="assets/design-sheet.jpg" download="cai-design-sheet.jpg" data-zh="下载原图" data-ko="원본 내려받기">下载原图</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="cmc-neighbors-card town-room-neighbors" aria-label="果核镇邻里串门">
+    <div class="cmc-neighbors-head">
+      <div>
+        <span class="cmc-neighbors-kicker">
+          <span class="cmc-neighbors-dot" aria-hidden="true"></span>
+          <span data-zh="VISIT NEIGHBORS · 果核镇串门地图" data-ko="VISIT NEIGHBORS · 이웃 방 구경하기">VISIT NEIGHBORS · 果核镇串门地图</span>
+        </span>
+        <h2 class="cmc-neighbors-title" data-zh="顺路去其他果核邻居的房间坐坐" data-ko="다른 과일 이웃의 방에도 들러 보세요">顺路去其他果核邻居的房间坐坐</h2>
+      </div>
+      <a class="cmc-neighbors-mail-btn" href="../../index.html?mailbox=strawberry#mailbox-portal">
+        <span data-zh="给草莓菜留一件小事" data-ko="딸기채에게 편지 남기기">给草莓菜留一件小事</span>
+      </a>
+    </div>
+
+    <div class="cmc-neighbors-grid town-room-neighbor-grid">
+      <a class="cmc-neighbor-link" href="../bodapao/index.html">
+        <img src="../../assets/char-pineapple.png" alt="菠大炮" data-alt-zh="菠大炮" data-alt-ko="보대포" loading="lazy">
+        <span data-zh="菠大炮" data-ko="보대포">菠大炮</span>
+      </a>
+      <a class="cmc-neighbor-link is-current" href="./index.html" aria-current="page">
+        <img src="../../assets/char-strawberry.png" alt="草莓菜" data-alt-zh="草莓菜" data-alt-ko="딸기채" loading="lazy">
+        <span data-zh="草莓菜" data-ko="딸기채">草莓菜</span>
+      </a>
+      <a class="cmc-neighbor-link" href="../daidaiyou/index.html">
+        <img src="../../assets/char-pomelo.png" alt="呆呆柚" data-alt-zh="呆呆柚" data-alt-ko="멍유자" loading="lazy">
+        <span data-zh="呆呆柚" data-ko="멍유자">呆呆柚</span>
+      </a>
+      <a class="cmc-neighbor-link" href="../foxiaogan/index.html">
+        <img src="../../assets/char-bergamot.png" alt="佛小柑" data-alt-zh="佛小柑" data-alt-ko="불소감" loading="lazy">
+        <span data-zh="佛小柑" data-ko="불소감">佛小柑</span>
+      </a>
+      <a class="cmc-neighbor-link" href="../jvzhongtao/index.html">
+        <img src="../../assets/char-peach.png" alt="举重桃" data-alt-zh="举重桃" data-alt-ko="역도복숭" loading="lazy">
+        <span data-zh="举重桃" data-ko="역도복숭">举重桃</span>
+      </a>
+      <a class="cmc-neighbor-link" href="../puxiaotao/index.html">
+        <img src="../../assets/char-grape.png" alt="葡小萄" data-alt-zh="葡小萄" data-alt-ko="포도리" loading="lazy">
+        <span data-zh="葡小萄" data-ko="포도리">葡小萄</span>
+      </a>
+      <a class="cmc-neighbor-link" href="../qingpingguo/index.html">
+        <img src="../../assets/char-apple.png" alt="青苹果" data-alt-zh="青苹果" data-alt-ko="청사과" loading="lazy">
+        <span data-zh="青苹果" data-ko="청사과">青苹果</span>
+      </a>
+      <a class="cmc-neighbor-link" href="../shixiaojia/index.html">
+        <img src="../../assets/char-sugarapple.png" alt="释小迦" data-alt-zh="释小迦" data-alt-ko="석가야" loading="lazy">
+        <span data-zh="释小迦" data-ko="석가야">释小迦</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>©果核镇 2026</p>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbName">
+  <button class="lb-close" type="button" id="lbClose" aria-label="关闭 / 닫기">×</button>
+  <div class="lb-inner">
+    <img class="lb-img" id="lbImg" src="assets/cai-normal.png" alt="">
+    <p class="lb-name" id="lbName">正常</p>
+    <p class="lb-line" id="lbLine"></p>
+  </div>
+</dialog>
+
+<dialog class="media-box" id="mediaBox" aria-labelledby="mediaCap">
+  <button class="lb-close" type="button" id="mediaClose" aria-label="关闭 / 닫기">×</button>
+  <div class="media-inner">
+    <img class="media-full" id="mediaImg" src="assets/cai-hero.png" alt="">
+    <video class="media-full" id="mediaVideo" controls playsinline preload="metadata" hidden></video>
+    <p class="media-cap" id="mediaCap"></p>
+  </div>
+</dialog>
+
+<dialog class="game-box" id="gameBox" aria-labelledby="gameBoxTitle">
+  <div class="game-box-head">
+    <div>
+      <p class="app-kind" id="gameBoxMode"></p>
+      <h3 id="gameBoxTitle" data-zh="白菜接草莓" data-ko="배추로 딸기 받기">白菜接草莓</h3>
+    </div>
+    <button class="game-box-close" type="button" id="gameBoxClose" aria-label="关闭 / 닫기">×</button>
+  </div>
+  <div class="game-wrap">
+    <div class="game-stage">
+      <canvas id="gameCanvas" width="480" height="540" tabindex="0" aria-label="白菜接草莓游戏 / 배추로 딸기 받기 게임"></canvas>
+      <div class="game-overlay" id="gameOverlay">
+        <div class="game-overlay-card">
+          <p class="game-overlay-text" id="gameOverlayText"></p>
+          <button class="app-btn" id="gameStart" type="button"><span id="gameStartText"></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="game-hud">
+      <span data-zh="得分" data-ko="점수">得分</span>
+      <strong id="gameScore">0</strong>
+      <span data-zh="时间" data-ko="시간">时间</span>
+      <strong id="gameTime">45</strong>
+      <span data-zh="最高" data-ko="최고">最高</span>
+      <strong id="gameBest">0</strong>
+    </div>
+  </div>
+  <p class="game-hint" data-zh="鼠标或手指左右移动，也可以按键盘左右键。" data-ko="마우스나 손가락으로 좌우로 움직이거나 키보드 방향키를 눌러요.">鼠标或手指左右移动，也可以按键盘左右键。</p>
+</dialog>
+
+<script src="room.js?v=1"></script>
+</body>
+</html>

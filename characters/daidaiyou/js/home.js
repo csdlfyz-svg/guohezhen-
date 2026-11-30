@@ -258,8 +258,33 @@
     { src: './assets/comics/comic-02.jpg', titleKey: 'comicEp2Title', download: 'daidaiyou-comic-02.jpg' }
   ];
 
+  const PROP_QUOTE_KEYS = ['propQuote0', 'propQuote1', 'propQuote2', 'propQuote3'];
+  const MERCH_ITEMS = [
+    { src: './assets/showcase/merch-hourglass.jpg', titleKey: 'merch1Title', download: 'daidaiyou-merch-hourglass.jpg' },
+    { src: './assets/showcase/merch-brooch.jpg', titleKey: 'merch2Title', download: 'daidaiyou-merch-brooch.jpg' }
+  ];
+
   let lightboxItems = [];
   let lightboxIndex = 0;
+  let propQuoteIndex = 0;
+
+  function renderPropQuote(animate) {
+    const qEl = document.getElementById('propQuoteText');
+    const cEl = document.getElementById('propQuoteCount');
+    const stageBtn = document.getElementById('propStageBtn');
+    const bubbleBox = document.getElementById('propBubbleBox');
+    const safeIdx = propQuoteIndex % PROP_QUOTE_KEYS.length;
+    if (qEl) qEl.textContent = t(PROP_QUOTE_KEYS[safeIdx]);
+    if (cEl) cEl.textContent = `${safeIdx + 1} / ${PROP_QUOTE_KEYS.length}`;
+    if (animate && !prefersReducedMotion()) {
+      [stageBtn, bubbleBox].forEach((node) => {
+        if (!node) return;
+        node.classList.remove('is-pop');
+        void node.offsetWidth;
+        node.classList.add('is-pop');
+      });
+    }
+  }
 
   function renderStickers() {
     const grid = document.getElementById('stickerGrid');
@@ -326,6 +351,40 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.title = t('homePageTitle');
     renderStickers();
+    renderPropQuote(false);
+
+    const triggerProp = () => {
+      propQuoteIndex = (propQuoteIndex + 1) % PROP_QUOTE_KEYS.length;
+      renderPropQuote(true);
+    };
+    const propStageBtn = document.getElementById('propStageBtn');
+    const propPokeBtn = document.getElementById('propPokeBtn');
+    const propZoomBtn = document.getElementById('propZoomBtn');
+    if (propStageBtn) propStageBtn.addEventListener('click', triggerProp);
+    if (propPokeBtn) propPokeBtn.addEventListener('click', triggerProp);
+    if (propZoomBtn) {
+      propZoomBtn.addEventListener('click', () => {
+        openLightbox(
+          [{ src: './assets/showcase/prop-yuzu-snack.jpg?v=3', title: `${t('charName')} · ${t('propTitle')}`, download: 'daidaiyou-prop-yuzu-snack.jpg', titleFn: () => `${t('charName')} · ${t('propTitle')}` }],
+          0
+        );
+      });
+    }
+
+    document.querySelectorAll('[data-open-merch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-open-merch')) || 0;
+        openLightbox(
+          MERCH_ITEMS.map((m) => ({
+            src: m.src,
+            title: `${t(m.titleKey)} · ${t('merchNonCommPill')}`,
+            titleFn: () => `${t(m.titleKey)} · ${t('merchNonCommPill')}`,
+            download: m.download
+          })),
+          idx
+        );
+      });
+    });
 
     document.querySelectorAll('[data-expr-view]').forEach((btn) => {
       btn.addEventListener('click', () => switchExprView(btn.getAttribute('data-expr-view')));
@@ -482,7 +541,14 @@
       setStage(currentStageKey);
       refreshHomeStats();
       renderStickers();
+      renderPropQuote(false);
       syncShortVideosLang();
+      if (lb && lb.classList.contains('open') && lightboxItems.length) {
+        lightboxItems.forEach((it) => {
+          if (typeof it.titleFn === 'function') it.title = it.titleFn();
+        });
+        renderLightbox();
+      }
       if (gbModal && gbModal.classList.contains('open')) renderGuestbook();
     });
   });

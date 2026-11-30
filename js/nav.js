@@ -9,7 +9,7 @@ import {
   showToast,
   iconSvg,
   escapeHtml
-} from './store.js?v=5';
+} from './store.js?v=9';
 
 const mount = document.getElementById('nav');
 let teamData = null;
@@ -19,6 +19,11 @@ let drawerOpen = false;
 function render() {
   if (!mount || !teamData) return;
   const lang = getLang();
+  const ui = {
+    navigation: { ko: '주 메뉴', zh: '主导航' },
+    language: { ko: '언어 전환', zh: '语言切换' },
+    closeMenu: { ko: '메뉴 닫기', zh: '关闭导航菜单' }
+  };
 
   const navLinksHtml = teamData.nav.items
     .map((item) => {
@@ -46,19 +51,19 @@ function render() {
           </span>
         </a>
 
-        <nav class="nav-links" aria-label="主导航">
+        <nav class="nav-links" aria-label="${escapeHtml(t(ui.navigation))}">
           ${navLinksHtml}
         </nav>
 
         <div class="nav-actions">
-          <div class="lang-switch" role="group" aria-label="语言切换">
+          <div class="lang-switch" role="group" aria-label="${escapeHtml(t(ui.language))}">
             <button type="button" class="lang-switch__btn${lang === 'zh' ? ' is-active' : ''}" data-set-lang="zh" aria-pressed="${lang === 'zh'}">中</button>
             <button type="button" class="lang-switch__btn${lang === 'ko' ? ' is-active' : ''}" data-set-lang="ko" aria-pressed="${lang === 'ko'}">한</button>
           </div>
           <button type="button" class="btn-amber nav-cta-desktop" id="navEnterHollowBtn">
             ${escapeHtml(t(teamData.nav.enterCta))}
           </button>
-          <button type="button" class="nav-menu-toggle" id="navMenuToggle" aria-expanded="${drawerOpen}" aria-label="${escapeHtml(t(teamData.nav.menuAria))}">
+          <button type="button" class="nav-menu-toggle" id="navMenuToggle" aria-controls="navDrawer" aria-expanded="${drawerOpen}" aria-label="${escapeHtml(t(drawerOpen ? ui.closeMenu : teamData.nav.menuAria))}">
             ${iconSvg(drawerOpen ? 'close' : 'menu')}
           </button>
         </div>
@@ -107,6 +112,7 @@ function bindEvents() {
     menuToggle.addEventListener('click', () => {
       drawerOpen = !drawerOpen;
       render();
+      mount.querySelector('#navMenuToggle')?.focus();
     });
   }
 
@@ -168,6 +174,7 @@ loadTeamData()
       if (e.key === 'Escape' && drawerOpen) {
         drawerOpen = false;
         render();
+        mount.querySelector('#navMenuToggle')?.focus();
       }
     });
   })

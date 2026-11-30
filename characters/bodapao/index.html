@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>菠大炮 · 菠萝广播屋 | 果核镇</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/common.css?v=11" />
+  <link rel="stylesheet" href="./home.css?v=1" />
+  <link rel="stylesheet" href="../../css/town.css?v=2">
+</head>
+<body class="bdp-page town-room">
+  <div class="page-shell">
+    <!-- 顶部个人主页名片区 -->
+    <header class="hero-card town-room-stage">
+      <div class="hero-top-bar town-room-top">
+        <div class="bdp-top-left">
+          <a class="bdp-back-chip" href="../../index.html" target="_top">‹ <span id="t-backTown">果核镇</span></a>
+          <span class="id-pill" id="t-zonePill">📻 菠萝广播屋</span>
+        </div>
+        <div class="bdp-top-right">
+          <a class="bdp-mail-chip" href="../../index.html?mailbox=pineapple#mailbox-portal" target="_top" id="t-mailBtn">留一件小事</a>
+          <button id="btn-lang" class="lang-btn" type="button">한국어</button>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div class="hero-avatar-box">
+          <img src="./assets/sprite/hero.png" alt="菠大炮" class="hero-avatar" />
+        </div>
+        <div class="hero-info">
+          <span class="title-badge" id="t-heroBadge">☀️ 阳光幸运星</span>
+          <h1 id="t-heroName">菠大炮（파대포）的个人主页</h1>
+          <p id="t-heroQuote" class="hero-quote">“好东西要一起分享！多吃菠萝，好运常在！”</p>
+          <div class="color-swatches">
+            <span class="swatch"><i class="swatch-dot--main"></i><em id="t-c1">菠萝黄</em></span>
+            <span class="swatch"><i class="swatch-dot--sub"></i><em id="t-c2">叶冠绿</em></span>
+            <span class="swatch"><i class="swatch-dot--accent"></i><em id="t-c3">暖棕</em></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 五大标签页导航 -->
+    <nav class="main-tabs" role="tablist" aria-label="个人主页栏目">
+      <button class="tab-item active" data-tab="character" role="tab" aria-selected="true" id="t-tabChar">🌟 角色</button>
+      <button class="tab-item" data-tab="stickers" role="tab" aria-selected="false" id="t-tabStickers">😄 表情包</button>
+      <button class="tab-item" data-tab="videos" role="tab" aria-selected="false" id="t-tabVideos">🎬 短视频</button>
+      <button class="tab-item" data-tab="anime" role="tab" aria-selected="false" id="t-tabAnime">📖 漫画</button>
+      <button class="tab-item" data-tab="apps" role="tab" aria-selected="false" id="t-tabApps">📱 应用</button>
+    </nav>
+
+    <!-- 标签 1：角色 -->
+    <section id="panel-character" class="tab-panel active">
+      <div class="section-head">
+        <h2 id="t-charSectionTitle">角色世界观与设定卡</h2>
+        <p id="t-charSectionSub">圆润立体菱格菠萝身 · 标志性黄色圆墨镜 · 乐观爱分享</p>
+      </div>
+
+      <div class="profile-grid" id="profile-grid"></div>
+
+      <div class="gallery-grid">
+        <div class="card media-card">
+          <h3 id="t-sheetTitle">角色三视图与造型设定</h3>
+          <img src="./assets/sheet.jpg" alt="菠大炮三视图设定" class="zoomable-img" />
+        </div>
+        <div class="card media-card">
+          <h3 id="t-posesTitle">三大标志动作（分享 · 思考 · 庆祝）</h3>
+          <img src="./assets/poses.jpg" alt="菠大炮三大标志姿势" class="zoomable-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 标签 2：表情包 -->
+    <section id="panel-stickers" class="tab-panel hidden">
+      <div class="section-head">
+        <h2 id="t-stickerTitle">菠大炮表情包图鉴</h2>
+        <p id="t-stickerSub">点击任意表情查看配文台词，并支持下载透明 PNG 贴纸</p>
+      </div>
+
+      <div class="card sticker-spotlight">
+        <img id="spotlight-img" src="./assets/sprite/happy.png" alt="当前表情" />
+        <div class="spotlight-info">
+          <span id="spotlight-name" class="spotlight-badge">开心闪亮</span>
+          <p id="spotlight-line" class="spotlight-line">“好运来啦！今天也要元气满满哦~”</p>
+          <a id="spotlight-download" class="mini-btn" href="./assets/sprite/happy.png" download="bodapao-happy.png">下载 PNG 贴纸</a>
+        </div>
+      </div>
+
+      <div class="sticker-grid" id="sticker-grid"></div>
+
+      <div class="card media-card">
+        <h3 id="t-exprSheetTitle">24 款立体表情全家福</h3>
+        <img src="./assets/expressions.jpg" alt="菠大炮24宫格表情" class="zoomable-img" />
+      </div>
+    </section>
+
+    <!-- 标签 3：短视频 -->
+    <section id="panel-videos" class="tab-panel hidden">
+      <div class="section-head">
+        <h2 id="t-videoTitle">菠大炮短视频剧场</h2>
+        <p id="t-videoSub">可直接播放内置角色介绍短片，也支持导入你剪辑的 MP4 视频演示</p>
+      </div>
+
+      <!-- 内置可播放 Canvas 角色短片剧场 -->
+      <div class="card theater-card">
+        <div class="theater-head">
+          <div>
+            <span class="tag-pill" id="t-reelTag">内置短片</span>
+            <h3 id="t-reelTitle">《你好！我是阳光幸运星菠大炮》</h3>
+          </div>
+          <div class="theater-controls">
+            <button id="btn-play-reel" class="primary-btn" type="button">▶ 播放短片</button>
+          </div>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="reel-canvas" width="960" height="540"></canvas>
+        </div>
+        <div class="reel-bar">
+          <span id="reel-scene-label">分镜 1 / 5 · 阳光登场</span>
+          <span id="reel-time-label">00:00 / 00:15</span>
+        </div>
+      </div>
+
+      <!-- 本地视频导入槽位 -->
+      <div class="video-slots" id="video-slots"></div>
+    </section>
+
+    <!-- 标签 4：漫画（四格漫画 + 动态小动画） -->
+    <section id="panel-anime" class="tab-panel hidden">
+      <div class="section-head">
+        <h2 id="t-animeTitle">四格漫画 & 角色动画秀</h2>
+        <p id="t-animeSub">根据菠大炮专属四格故事与动作设定打造，支持导入自定义作品</p>
+      </div>
+
+      <!-- 四格漫画 -->
+      <div class="card comic-wrapper">
+        <div class="comic-header">
+          <div>
+            <h3 id="t-comicName">四格漫画：《把好运分享给你》</h3>
+            <p id="t-comicMeta" class="muted-text">发现好运 · 分享菠萝汁 · 帮助朋友 · 开心庆祝</p>
+          </div>
+          <label class="mini-btn upload-label">
+            <span id="t-uploadComic">导入四格图</span>
+            <input id="input-comic-file" type="file" accept="image/*" hidden />
+          </label>
+        </div>
+        <div id="custom-comic-preview" class="custom-comic-preview hidden">
+          <img id="custom-comic-img" src="" alt="自定义四格漫画" class="zoomable-img" />
+        </div>
+        <div id="comic-panels" class="comic-panels"></div>
+      </div>
+
+      <!-- 角色动画实验室 -->
+      <div class="card anim-lab">
+        <div class="comic-header">
+          <div>
+            <h3 id="t-animLabTitle">角色动态姿势舞台</h3>
+            <p id="t-animLabSub" class="muted-text">点击切换菠大炮的不同招牌动画状态</p>
+          </div>
+          <label class="mini-btn upload-label">
+            <span id="t-uploadAnim">导入动画/GIF</span>
+            <input id="input-anim-file" type="file" accept="image/*,video/*" hidden />
+          </label>
+        </div>
+
+        <div class="anim-stage">
+          <div id="anim-actor" class="anim-actor pose-walk">
+            <img id="anim-actor-img" src="./assets/sprite/hero.png" alt="菠大炮动画" />
+          </div>
+          <video id="custom-anim-video" class="custom-anim-video hidden" controls loop autoplay muted></video>
+          <p id="anim-caption" class="anim-caption">🍍 行走巡逻中：准备把好运分给路过的小伙伴~</p>
+        </div>
+
+        <div class="anim-btn-row" id="anim-btn-row"></div>
+      </div>
+    </section>
+
+    <!-- 标签 5：应用 -->
+    <section id="panel-apps" class="tab-panel hidden">
+      <div class="section-head">
+        <h2 id="t-appsTitle">菠大炮专属应用</h2>
+        <p id="t-appsSub">让菠大炮走进你的一天 · 每日记录与阳光幸运转盘</p>
+      </div>
+
+      <div class="apps-grid">
+        <article class="card app-card">
+          <div class="app-card-top">
+            <img src="./app-a/icon-192.png" alt="好运分享日记" class="app-icon" />
+            <div>
+              <span class="tag-pill" id="t-appATag">记录型 · 每日打卡</span>
+              <h3 id="t-appATitle">好运分享日记</h3>
+              <p id="t-appADesc" class="muted-text">每天 10 秒选心情印章 + 写一句小确幸，日历盖章、礼物罐收集、韩/中切换与 1080×1350 卡片导出。</p>
+            </div>
+          </div>
+          <div class="app-card-actions">
+            <button class="primary-btn preview-app-btn" data-src="./app-a/index.html" data-name="好运分享日记" type="button" id="t-previewA">在此页试玩</button>
+            <a class="ghost-btn" href="./app-a/index.html" target="_blank" rel="noopener" id="t-openA">全屏打开 ↗</a>
+          </div>
+        </article>
+
+        <article class="card app-card">
+          <div class="app-card-top">
+            <img src="./app-b/icon-192.png" alt="阳光幸运一签" class="app-icon" />
+            <div>
+              <span class="tag-pill green" id="t-appBTag">运势型 · 幸运转盘</span>
+              <h3 id="t-appBTitle">阳光幸运一签</h3>
+              <p id="t-appBDesc" class="muted-text">30 条菠大炮鼓励向今日幸运签（同天结果固定）+ 3 秒平滑减速的 8 格自定义行动/午饭转盘。</p>
+            </div>
+          </div>
+          <div class="app-card-actions">
+            <button class="primary-btn preview-app-btn" data-src="./app-b/index.html" data-name="阳光幸运一签" type="button" id="t-previewB">在此页试玩</button>
+            <a class="ghost-btn" href="./app-b/index.html" target="_blank" rel="noopener" id="t-openB">全屏打开 ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 内嵌手机模拟框：不离开主页直接试玩 -->
+      <div id="phone-preview-wrap" class="card phone-preview-card hidden">
+        <div class="phone-preview-bar">
+          <strong id="phone-preview-title">应用预览</strong>
+          <button id="btn-close-preview" class="ghost-btn" type="button">收起预览</button>
+        </div>
+        <div class="phone-bezel">
+          <iframe id="app-preview-frame" title="应用实时预览"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 果核镇 8 邻居串门地图 -->
+    <section class="bdp-neighbors-card town-room-neighbors" aria-label="果核镇邻里串门">
+      <div class="bdp-neighbors-head">
+        <div>
+          <span class="bdp-neighbors-kicker">
+            <span class="bdp-neighbors-dot" aria-hidden="true"></span>
+            <span id="t-neighborsKicker">VISIT NEIGHBORS · 果核镇串门地图</span>
+          </span>
+          <h2 class="bdp-neighbors-title" id="t-neighborsTitle">顺路去其他果核邻居的房间坐坐</h2>
+        </div>
+        <a class="primary-btn" href="../../index.html?mailbox=pineapple#mailbox-portal" target="_top" id="t-neighborsMailBtn">给菠大炮留一件小事</a>
+      </div>
+
+      <div class="bdp-neighbors-grid town-room-neighbor-grid">
+        <a class="bdp-neighbor-link is-current" href="./index.html" aria-current="page">
+          <img src="../../assets/char-pineapple.png" alt="菠大炮" loading="lazy" />
+          <span id="t-nb-pineapple">菠大炮</span>
+        </a>
+        <a class="bdp-neighbor-link" href="../caomeicai/index.html" target="_top">
+          <img src="../../assets/char-strawberry.png" alt="草莓菜" loading="lazy" />
+          <span id="t-nb-strawberry">草莓菜</span>
+        </a>
+        <a class="bdp-neighbor-link" href="../daidaiyou/index.html" target="_top">
+          <img src="../../assets/char-pomelo.png" alt="呆呆柚" loading="lazy" />
+          <span id="t-nb-pomelo">呆呆柚</span>
+        </a>
+        <a class="bdp-neighbor-link" href="../foxiaogan/index.html" target="_top">
+          <img src="../../assets/char-bergamot.png" alt="佛小柑" loading="lazy" />
+          <span id="t-nb-bergamot">佛小柑</span>
+        </a>
+        <a class="bdp-neighbor-link" href="../jvzhongtao/index.html" target="_top">
+          <img src="../../assets/char-peach.png" alt="举重桃" loading="lazy" />
+          <span id="t-nb-peach">举重桃</span>
+        </a>
+        <a class="bdp-neighbor-link" href="../puxiaotao/index.html" target="_top">
+          <img src="../../assets/char-grape.png" alt="葡小萄" loading="lazy" />
+          <span id="t-nb-grape">葡小萄</span>
+        </a>
+        <a class="bdp-neighbor-link" href="../qingpingguo/index.html" target="_top">
+          <img src="../../assets/char-apple.png" alt="青苹果" loading="lazy" />
+          <span id="t-nb-apple">青苹果</span>
+        </a>
+        <a class="bdp-neighbor-link" href="../shixiaojia/index.html" target="_top">
+          <img src="../../assets/char-sugarapple.png" alt="释小迦" loading="lazy" />
+          <span id="t-nb-sugarapple">释小迦</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p id="t-footer">© 果核镇 · 菠大炮（菠萝广播屋）</p>
+    </footer>
+  </div>
+
+  <!-- 图片灯箱弹窗 -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="关闭">✕</button>
+    <img id="lightbox-img" src="" alt="放大预览" />
+  </div>
+
+  <script src="./home.js?v=2"></script>
+</body>
+</html>

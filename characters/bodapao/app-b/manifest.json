@@ -1,0 +1,21 @@
+{
+  "name": "菠大炮阳光幸运一签 · 파대포 행운 뽑기",
+  "short_name": "阳光幸运一签",
+  "description": "阳光幸运星菠大炮为你抽出每日好运签与午饭行动转盘",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFBF0",
+  "theme_color": "#F4B400",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

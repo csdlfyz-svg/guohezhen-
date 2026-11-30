@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>葡小萄 · 大树树屋 | 果核镇</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="../../css/common.css?v=11" />
+  <link rel="stylesheet" href="./shared/theme.css?v=1" />
+  <link rel="stylesheet" href="./home.css?v=1" />
+  <link rel="stylesheet" href="../../css/town.css?v=2">
+</head>
+<body class="town-room">
+  <div class="app-shell wide-shell">
+    <header class="topbar town-room-top">
+      <div class="pxt-top-left">
+        <a class="pxt-back-chip" href="../../index.html" target="_top">
+          <span aria-hidden="true">‹</span>
+          <span data-t="backTown">果核镇</span>
+        </a>
+        <div class="brand-pill">
+          <img src="./assets/icons/icon-192.png" alt="JOGEE" />
+          <span data-t="brandTitle">葡小萄 · 大树树屋</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="pxt-mail-chip" href="../../index.html?mailbox=grape#mailbox-portal" target="_top" data-t="mailBtn">留一件小事</a>
+        <button id="installBtn" class="icon-btn is-hidden" type="button" data-t="installPwa">📲 安装到主屏</button>
+        <button id="langToggle" class="lang-btn" type="button">한국어</button>
+      </div>
+    </header>
+
+    <!-- 5 个主标签页：角色 · 表情包 · 漫画 · 短视频 · 当前的应用 -->
+    <nav class="five-tabs" role="tablist" aria-label="葡小萄个人主页栏目">
+      <button class="five-tab-btn active" type="button" role="tab" aria-selected="true" data-tab="character" data-t="tabChar">🎭 角色</button>
+      <button class="five-tab-btn" type="button" role="tab" aria-selected="false" data-tab="stickers" data-t="tabStickers">😊 表情包</button>
+      <button class="five-tab-btn" type="button" role="tab" aria-selected="false" data-tab="comic" data-t="tabComic">📖 漫画</button>
+      <button class="five-tab-btn" type="button" role="tab" aria-selected="false" data-tab="video" data-t="tabVideo">🎬 短视频</button>
+      <button class="five-tab-btn" type="button" role="tab" aria-selected="false" data-tab="apps" data-t="tabApps">📱 当前的应用</button>
+    </nav>
+
+    <!-- 标签页 1：角色 -->
+    <section id="panel-character" class="tab-panel active">
+      <article class="card room-hero town-room-stage">
+        <img id="heroTap" class="room-hero-img" src="./assets/jogee-hero.png" alt="葡小萄 JOGEE" />
+        <div>
+          <div class="tag-row">
+            <span class="tag-pill purple" data-t="roleBadge">甜甜的认真派 · 달콤하지만 진지해!</span>
+            <span class="tag-pill" data-t="memoryPoint">小小一串紫葡萄，背着小背包</span>
+          </div>
+          <h1 class="room-hero-title" data-t="heroHeading">你好，我是葡小萄（JOGEE）！</h1>
+          <p class="room-hero-desc" data-t="heroDesc">
+            圆滚滚紫色葡萄串身体、头顶绿色小叶子、圆脸腮红弯眉，背着装有葡萄剪刀和小水壶的橄榄绿小背包，每天认真巡逻葡萄园！
+          </p>
+          <div id="roomBubble" class="speech-bubble" data-t="heroQuote">“今天也要像葡萄一样甜甜地努力！”</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card-heading" data-t="cardSpecTitle">📋 角色设定档案</h2>
+        <div class="spec-grid">
+          <div class="spec-box">
+            <h3 data-t="spec1Title">01 形态与固定特征</h3>
+            <p data-t="spec1Body">紫色葡萄串头套与圆滚滚身体、头顶绿色小叶子、圆脸腮红弯眉、橄榄绿小背包、棕色圆头小皮鞋。</p>
+          </div>
+          <div class="spec-box">
+            <h3 data-t="spec2Title">02 专属动词与日常</h3>
+            <p data-t="spec2Body">背起背包 → 葡萄园巡逻 → 检查葡萄；发现成熟果实 → 开心跳跃 → 分享给朋友。</p>
+          </div>
+          <div class="spec-box">
+            <h3 data-t="spec3Title">03 理由与随身道具</h3>
+            <p data-t="spec3Body">外表甜甜，做事却非常认真。背包里装着葡萄剪刀和小水壶，对每颗葡萄都用心照顾。</p>
+          </div>
+          <div class="spec-box">
+            <h3 data-t="spec4Title">04 变形条件与扩展</h3>
+            <p data-t="spec4Body">吃到葡萄时身体更饱满；开心时头顶叶子轻晃；背包道具随任务变化。周边：挂件、贴纸、应用。</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card-heading" data-t="sheetTitle">📐 角色三视图与部件细节</h2>
+        <div class="sheet-grid">
+          <div class="sheet-card">
+            <img src="./assets/turnaround.png" alt="JOGEE 三视图" />
+            <span data-t="turnaroundCap">正面 · 侧面 · 背面三视图（简洁高辨识度轮廓）</span>
+          </div>
+          <div class="sheet-card">
+            <img src="./assets/details.png" alt="JOGEE 部件细节" />
+            <span data-t="detailsCap">部件拆解：葡萄粒饱满圆润 · 背包带 · 棕色圆头鞋</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 class="card-heading" data-t="poseTitle">🏃 日常巡逻姿势（点击切换展示）</h2>
+        <div class="pose-grid" id="poseGallery">
+          <button type="button" class="gallery-item" data-pose="walk">
+            <img src="./assets/poses/walk.png" alt="背包巡逻" />
+            <span data-t="poseWalk">背包巡逻</span>
+          </button>
+          <button type="button" class="gallery-item" data-pose="think">
+            <img src="./assets/poses/think.png" alt="认真思考" />
+            <span data-t="poseThink">手托下巴思考</span>
+          </button>
+          <button type="button" class="gallery-item" data-pose="drink">
+            <img src="./assets/poses/drink.png" alt="葡萄汁干杯" />
+            <span data-t="poseDrink">葡萄汁干杯</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 标签页 2：表情包 -->
+    <section id="panel-stickers" class="tab-panel">
+      <article class="card">
+        <h2 class="card-heading-lg" data-t="stickerHeading">😊 JOGEE 表情包工坊</h2>
+        <p class="card-sub" data-t="stickerSub">
+          点击任意表情包，可修改配文并一键导出 512×512 高清贴纸 PNG 保存发送给朋友！
+        </p>
+
+        <div class="sticker-layout">
+          <div class="sticker-grid" id="stickerGrid"></div>
+
+          <aside class="sticker-preview-box">
+            <div class="sticker-preview-label" data-t="stickerPreviewLabel">贴纸预览（512×512 PNG）</div>
+            <img id="stickerPreviewImg" src="./assets/expressions/happy.png" alt="Sticker Preview" />
+            <div id="stickerPreviewBubble" class="speech-bubble">今天也加油！</div>
+            <input id="stickerCustomInput" class="sticker-custom-input" type="text" maxlength="16" aria-label="自定义表情包配文" />
+            <button id="downloadStickerBtn" class="btn-primary" type="button" data-t="downloadSticker">⬇ 保存这个表情包 PNG</button>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <!-- 标签页 3：漫画 -->
+    <section id="panel-comic" class="tab-panel">
+      <article class="card">
+        <div class="comic-toolbar">
+          <div>
+            <h2 class="comic-title" data-t="comicHeading">📖 JOGEE 四格漫画剧场</h2>
+            <p id="comicEpSubtitle" class="comic-subtitle"></p>
+          </div>
+          <div class="ep-pills">
+            <button type="button" class="ep-pill active" data-ep="0" data-t="ep1Btn">第 1 话 · 葡萄园巡逻</button>
+            <button type="button" class="ep-pill" data-ep="1" data-t="ep2Btn">第 2 话 · 小水壶救援</button>
+          </div>
+        </div>
+
+        <div class="comic-grid" id="comicGrid"></div>
+
+        <div class="comic-download-wrap">
+          <button id="downloadComicBtn" class="btn-secondary" type="button" data-t="downloadComic">
+            🖼️ 保存四格漫画长图 (1080×1350 PNG)
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 标签页 4：短视频 -->
+    <section id="panel-video" class="tab-panel">
+      <article class="card">
+        <h2 class="card-heading-lg" data-t="videoHeading">🎬 JOGEE 角色介绍动画短视频</h2>
+        <p class="card-sub" data-t="videoSub">
+          内置 16 秒 4 幕角色介绍动画（支持中/韩双语字幕与轻快音效），也可选择本地 MP4/WebM 视频直接预览。
+        </p>
+
+        <div class="video-stage">
+          <div class="video-phone-frame">
+            <canvas id="videoCanvas" class="video-canvas" width="360" height="560"></canvas>
+            <video id="localVideoPlayer" class="local-video-player" controls playsinline></video>
+          </div>
+
+          <div class="video-controls-col">
+            <div class="video-play-row">
+              <button id="videoPlayBtn" class="btn-primary video-play-btn" type="button" data-t="videoPlay">▶ 播放动画短片</button>
+              <button id="videoMuteBtn" class="icon-btn" type="button" aria-label="Video Audio">🔊</button>
+            </div>
+
+            <div class="progress-bar">
+              <div id="videoProgress" class="progress-fill"></div>
+            </div>
+            <div id="videoTimeLabel" class="video-time-label">00:00 / 00:16</div>
+
+            <div class="scene-list" id="sceneList"></div>
+
+            <div class="video-upload-box">
+              <label for="localVideoInput" class="video-upload-label" data-t="uploadVideoLabel">
+                📂 预览本地视频（MP4 / WebM，不会上传服务器）：
+              </label>
+              <input id="localVideoInput" class="video-upload-input" type="file" accept="video/*" />
+              <button id="backToAnimBtn" class="btn-secondary is-hidden" type="button" data-t="backToAnim">
+                ↩ 切回内置动画短片
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 标签页 5：当前的应用 -->
+    <section id="panel-apps" class="tab-panel">
+      <div class="apps-grid">
+        <article class="card app-launch-card">
+          <div>
+            <span class="badge-step" data-t="badgeAppA">记录型 · 每日打卡</span>
+            <h2 class="app-card-title" data-t="cardAppATitle">葡萄园巡逻打卡</h2>
+            <p class="app-card-desc" data-t="cardAppADesc">
+              10 秒完成 4 项习惯打卡，含表情台词互动、0.4s 星星庆祝与 1080×1350 结果卡保存。
+            </p>
+          </div>
+          <div class="app-card-actions">
+            <div id="statAppA" class="stat-chip">...</div>
+            <button class="btn-primary inline-app-btn" type="button" data-src="./app-a/index.html" data-t="previewAppA">在下方直接体验</button>
+            <a class="btn-secondary" href="./app-a/index.html" data-t="openFull">全屏打开 →</a>
+          </div>
+        </article>
+
+        <article class="card app-launch-card">
+          <div>
+            <span class="badge-step green" data-t="badgeAppB">游戏型 · 接葡萄</span>
+            <h2 class="app-card-title" data-t="cardAppBTitle">接葡萄大作战</h2>
+            <p class="app-card-desc" data-t="cardAppBDesc">
+              左右键或触屏接住紫葡萄与葡萄汁加成，躲避葡萄虫！含 30 秒提速、音效与自动暂停。
+            </p>
+          </div>
+          <div class="app-card-actions">
+            <div id="statAppB" class="stat-chip">...</div>
+            <button class="btn-primary btn-sub inline-app-btn" type="button" data-src="./app-b/index.html" data-t="previewAppB">在下方直接试玩</button>
+            <a class="btn-secondary" href="./app-b/index.html" data-t="openFull">全屏打开 →</a>
+          </div>
+        </article>
+
+        <article class="card app-launch-card">
+          <div>
+            <span class="badge-step gold" data-t="badgePwa">集成版 · PWA 应用</span>
+            <h2 class="app-card-title" data-t="cardPwaTitle">手机主屏 PWA 应用</h2>
+            <p class="app-card-desc" data-t="cardPwaDesc">
+              将「我的房间 + 葡萄园打卡 + 接葡萄游戏」合一的可安装 PWA 应用，支持离线缓存。
+            </p>
+          </div>
+          <div class="app-card-actions">
+            <div class="stat-chip" data-t="statPwaReady">✅ 支持添加到主屏幕 (PWA)</div>
+            <button class="btn-primary btn-accent inline-app-btn" type="button" data-src="./app/index.html" data-t="previewPwa">在下方预览 PWA</button>
+            <a class="btn-secondary" href="./app/index.html" data-t="openFull">全屏打开 →</a>
+          </div>
+        </article>
+      </div>
+
+      <article class="card inline-preview-card">
+        <div class="inline-frame-title" data-t="inlineFrameTitle">
+          📱 当前应用实时预览窗口（可直接操作，数据实时保存到本地）
+        </div>
+        <iframe id="inlineAppFrame" class="inline-preview-frame" src="./app-a/index.html" title="JOGEE Current App"></iframe>
+      </article>
+    </section>
+
+    <!-- 果核镇 8 邻居串门地图 -->
+    <section class="pxt-neighbors-card town-room-neighbors" aria-label="果核镇邻里串门">
+      <div class="pxt-neighbors-head">
+        <div>
+          <span class="pxt-neighbors-kicker">
+            <span class="pxt-neighbors-dot" aria-hidden="true"></span>
+            <span data-t="neighborsKicker">VISIT NEIGHBORS · 果核镇串门地图</span>
+          </span>
+          <h2 class="pxt-neighbors-title" data-t="neighborsTitle">顺路去其他果核邻居的房间坐坐</h2>
+        </div>
+        <a class="btn-primary pxt-neighbors-mail" href="../../index.html?mailbox=grape#mailbox-portal" target="_top" data-t="neighborsMailBtn">给葡小萄留一件小事</a>
+      </div>
+
+      <div class="pxt-neighbors-grid town-room-neighbor-grid">
+        <a class="pxt-neighbor-link" href="../bodapao/index.html" target="_top">
+          <img src="../../assets/char-pineapple.png" alt="菠大炮" loading="lazy" />
+          <span data-t="nb_pineapple">菠大炮</span>
+        </a>
+        <a class="pxt-neighbor-link" href="../caomeicai/index.html" target="_top">
+          <img src="../../assets/char-strawberry.png" alt="草莓菜" loading="lazy" />
+          <span data-t="nb_strawberry">草莓菜</span>
+        </a>
+        <a class="pxt-neighbor-link" href="../daidaiyou/index.html" target="_top">
+          <img src="../../assets/char-pomelo.png" alt="呆呆柚" loading="lazy" />
+          <span data-t="nb_pomelo">呆呆柚</span>
+        </a>
+        <a class="pxt-neighbor-link" href="../foxiaogan/index.html" target="_top">
+          <img src="../../assets/char-bergamot.png" alt="佛小柑" loading="lazy" />
+          <span data-t="nb_bergamot">佛小柑</span>
+        </a>
+        <a class="pxt-neighbor-link" href="../jvzhongtao/index.html" target="_top">
+          <img src="../../assets/char-peach.png" alt="举重桃" loading="lazy" />
+          <span data-t="nb_peach">举重桃</span>
+        </a>
+        <a class="pxt-neighbor-link is-current" href="./index.html" aria-current="page">
+          <img src="../../assets/char-grape.png" alt="葡小萄" loading="lazy" />
+          <span data-t="nb_grape">葡小萄</span>
+        </a>
+        <a class="pxt-neighbor-link" href="../qingpingguo/index.html" target="_top">
+          <img src="../../assets/char-apple.png" alt="青苹果" loading="lazy" />
+          <span data-t="nb_apple">青苹果</span>
+        </a>
+        <a class="pxt-neighbor-link" href="../shixiaojia/index.html" target="_top">
+          <img src="../../assets/char-sugarapple.png" alt="释小迦" loading="lazy" />
+          <span data-t="nb_sugarapple">释小迦</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer-note" data-t="footerNote">
+      © 果核镇 · 葡小萄（大树树屋）· 所有互动数据仅存本地
+    </footer>
+  </div>
+
+  <script src="./shared/i18n.js?v=1"></script>
+  <script src="./main.js?v=1"></script>
+  <script src="./follow.js?v=1"></script>
+</body>
+</html>

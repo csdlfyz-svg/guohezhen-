@@ -1,15 +1,14 @@
-/* 负责人：首屏主视觉分块 · 填充 #hero（树洞推进互动、3层视差、8位3D抠图角色快览条与 reduced-motion 降级） */
+/* 首页树洞舞台、居民快览与入镇转场 */
 import {
   loadTeamData,
   onLangChange,
   t,
   prefersReducedMotion,
-  getRoomUrl,
   onAction,
   showToast,
   iconSvg,
   escapeHtml
-} from './store.js?v=5';
+} from './store.js?v=9';
 
 const mount = document.getElementById('hero');
 let teamData = null;
@@ -89,27 +88,24 @@ function triggerPortalTransition() {
 function render() {
   if (!mount || !teamData) return;
   const hero = teamData.hero;
+  const headline = t(hero.headline).replace(/^“|”$/g, '');
+  const residentsLabel = { ko: '과핵진 주민 여덟 명', zh: '果核镇八位居民' };
 
   const castStripHtml = teamData.characters
     .map(
       (char) => `
-      <a class="hero__cast-chip" data-role="${char.id}" href="${getRoomUrl(char.id)}">
+      <span class="hero__cast-chip" data-role="${char.id}">
         <span class="hero__cast-avatar-box">
-          <img class="hero__cast-avatar" src="${char.cutout}" alt="${escapeHtml(t(char.name))}" width="34" height="40">
+          <img class="hero__cast-avatar" src="${char.cutout}" alt="" width="34" height="40">
         </span>
         <span>${escapeHtml(t(char.name))}</span>
-      </a>
+      </span>
     `
     )
     .join('');
 
   mount.innerHTML = `
     <div class="hero" id="heroStageWrap">
-      <div class="hero__bg" aria-hidden="true">
-        <img class="hero__bg-img" id="heroParallaxBg" src="${hero.image}" alt="" fetchpriority="high">
-      </div>
-      <div class="hero__scrim" aria-hidden="true"></div>
-      <div class="hero__radial" aria-hidden="true"></div>
       <div class="hero__dust" id="heroParallaxDust" aria-hidden="true">
         <span class="dust-dot dust-dot--1"></span>
         <span class="dust-dot dust-dot--2"></span>
@@ -120,47 +116,36 @@ function render() {
       </div>
 
       <div class="container hero__content">
-        <div class="hero__portal-frame" id="heroParallaxFrame">
-          <div class="hero__portal-stage" id="heroPortalStage" role="button" tabindex="0" aria-label="${escapeHtml(t(hero.primaryCta))}">
-            <img
-              class="hero__portal-img"
-              src="${hero.image}"
-              alt="${escapeHtml(t(hero.imageAlt))}"
-              fetchpriority="high"
-            >
-
-            <button type="button" class="hero__hotspot" id="heroHotspotBtn">
-              <span class="hotspot-pulse" aria-hidden="true"></span>
-              <span>${escapeHtml(t(hero.hotspot))}</span>
+        <div class="hero__intro">
+          <h1 class="hero__caption-title">${escapeHtml(t(teamData.group.name))}</h1>
+          <p class="hero__intro-text">${escapeHtml(headline)}</p>
+          <div class="hero__cta-row">
+            <button type="button" class="btn-amber hero__cta-primary" id="heroPrimaryCta">
+              ${iconSvg('door')}
+              <span>${escapeHtml(t(hero.primaryCta))}</span>
+              ${iconSvg('arrowDown')}
             </button>
-
-            <div class="hero__caption">
-              <div>
-                <span class="hero__caption-kicker">${escapeHtml(t(hero.kicker))}</span>
-                <h1 class="hero__caption-title">${escapeHtml(t(hero.headline))}</h1>
-              </div>
-              <div class="hero__resident-badge">
-                <span class="hero__resident-dot" aria-hidden="true"></span>
-                <span>${escapeHtml(t(hero.residentStatus))}</span>
-              </div>
-            </div>
+            <a class="btn-wood" href="#world">
+              ${iconSvg('book')}
+              <span>${escapeHtml(t(hero.secondaryCta))}</span>
+            </a>
           </div>
         </div>
 
-        <div class="hero__cast-strip" aria-label="果核镇8位水果居民快览">
-          ${castStripHtml}
+        <div class="hero__portal-frame" id="heroParallaxFrame">
+          <button type="button" class="hero__portal-stage" id="heroPortalStage" aria-label="${escapeHtml(t(hero.hotspot))}">
+            <img class="hero__portal-img" src="${hero.image}" alt="${escapeHtml(t(hero.imageAlt))}"
+              width="1024" height="682" fetchpriority="high">
+
+          </button>
         </div>
 
-        <div class="hero__cta-row">
-          <button type="button" class="btn-amber hero__cta-primary" id="heroPrimaryCta">
-            ${iconSvg('door')}
-            <span>${escapeHtml(t(hero.primaryCta))}</span>
-            ${iconSvg('arrowDown')}
-          </button>
-          <a class="btn-wood" href="#world">
-            ${iconSvg('book')}
-            <span>${escapeHtml(t(hero.secondaryCta))}</span>
-          </a>
+        <div class="hero__cast-strip" role="group" aria-label="${escapeHtml(t(residentsLabel))}">
+          <div class="hero__resident-badge">
+            <span class="hero__resident-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(t(hero.residentStatus))}</span>
+          </div>
+          <div class="hero__cast-links">${castStripHtml}</div>
         </div>
       </div>
     </div>
@@ -172,34 +157,13 @@ function render() {
 
 function bindEvents() {
   const stage = mount.querySelector('#heroPortalStage');
-  const hotspot = mount.querySelector('#heroHotspotBtn');
   const primaryCta = mount.querySelector('#heroPrimaryCta');
 
-  if (hotspot) {
-    hotspot.addEventListener('click', (e) => {
-      e.stopPropagation();
-      triggerPortalTransition();
-    });
-  }
-
-  if (stage) {
-    stage.addEventListener('click', triggerPortalTransition);
-    stage.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        triggerPortalTransition();
-      }
-    });
-  }
-
-  if (primaryCta) {
-    primaryCta.addEventListener('click', triggerPortalTransition);
-  }
+  stage?.addEventListener('click', triggerPortalTransition);
+  primaryCta?.addEventListener('click', triggerPortalTransition);
 
   const heroWrap = mount.querySelector('#heroStageWrap');
-  const bgImg = mount.querySelector('#heroParallaxBg');
   const dust = mount.querySelector('#heroParallaxDust');
-  const frame = mount.querySelector('#heroParallaxFrame');
 
   if (heroWrap && !prefersReducedMotion()) {
     heroWrap.addEventListener('pointermove', (e) => {
@@ -207,15 +171,11 @@ function bindEvents() {
       const rect = heroWrap.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      if (bgImg) bgImg.style.transform = `scale(1.06) translate(${(-nx * 14).toFixed(1)}px, ${(-ny * 10).toFixed(1)}px)`;
       if (dust) dust.style.transform = `translate(${(nx * 12).toFixed(1)}px, ${(ny * 10).toFixed(1)}px)`;
-      if (frame) frame.style.transform = `translate(${(nx * 4).toFixed(1)}px, ${(ny * 3).toFixed(1)}px)`;
     });
 
     heroWrap.addEventListener('pointerleave', () => {
-      if (bgImg) bgImg.style.transform = 'scale(1.06)';
       if (dust) dust.style.transform = '';
-      if (frame) frame.style.transform = '';
     });
   }
 }

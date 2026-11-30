@@ -13,11 +13,13 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
-  <link rel="stylesheet" href="./css/style.css?v=16" />
+  <link rel="stylesheet" href="../../css/common.css?v=11" />
+  <link rel="stylesheet" href="./css/style.css?v=18" />
+  <link rel="stylesheet" href="../../css/town.css?v=2">
 </head>
-<body class="room-page yuzu-atelier">
+<body class="room-page yuzu-atelier town-room">
   <!-- 1. 清透轻玻璃眉栏（原创手账屋风，区别于悬浮胶囊条） -->
-  <header class="atelier-header">
+  <header class="atelier-header town-room-top">
     <div class="atelier-header-inner">
       <div class="topbar-left">
         <a id="townBackBtn" class="atelier-back-chip" href="../../index.html" target="_top" aria-label="返回果核镇主页">
@@ -50,9 +52,9 @@
   <div class="atelier-wrap">
     <main>
       <!-- 2. 原创非对称 Bento Hero：左侧阳光拱窗小窝 × 右侧手账欢迎卡 -->
-      <section class="bento-hero">
+      <section class="bento-hero town-room-stage">
         <!-- 左卡：拱形阳光窗台小窝（呆呆柚专属安静角落） -->
-        <div class="nook-window-card">
+        <div class="nook-window-card town-room-stage-panel">
           <div class="nook-sunbeam" aria-hidden="true"></div>
           <div class="hero-status-float nook-status-pill" id="heroStatusFloat"></div>
           <div class="nook-arch-window">
@@ -81,7 +83,7 @@
 
         <!-- 右列：手账欢迎主卡 + 双实时状态小卡 -->
         <div class="bento-right-col">
-          <div class="welcome-memo-card">
+          <div class="welcome-memo-card town-room-stage-panel">
             <div class="welcome-eyebrow">
               <span class="eyebrow-dot" aria-hidden="true"></span>
               <span data-i18n="heroTag1">果核镇 · 元气零食分享官</span>
@@ -110,27 +112,35 @@
         </div>
       </section>
 
-      <!-- 3. 书签文件夹式 5 标签栏（角色居首并默认展开） -->
+      <!-- 3. 书签文件夹式 7 标签栏（角色居首并默认展开，末尾新增道具与周边） -->
       <nav class="folder-tabs-bar" role="tablist" aria-label="房间内容分类">
         <button class="folder-tab-btn active" role="tab" aria-selected="true" type="button" data-room-tab="role">
-          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5C7 4.5 5 8 5 11.2C5 14.5 7.2 16.5 10 16.5C12.8 16.5 15 14.5 15 11.2C15 8 13 4.5 10 4.5Z" fill="#F2BE33"/><path d="M10 4.5C10.5 2.5 12.8 2 14.5 2.8C13.8 4.4 11.8 5 10 4.5Z" fill="#78AC38"/></svg>
+          <svg class="tab-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5C7 4.5 5 8 5 11.2C5 14.5 7.2 16.5 10 16.5C12.8 16.5 15 14.5 15 11.2C15 8 13 4.5 10 4.5Z" fill="#F2BE33"/><path d="M10 4.5C10.5 2.5 12.8 2 14.5 2.8C13.8 4.4 11.8 5 10 4.5Z" fill="#78AC38"/></svg>
           <span data-i18n="tabRole">角色</span>
         </button>
-        <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="apps">
-          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="14.5" r="0.9" fill="currentColor"/></svg>
-          <span data-i18n="tabApps">应用</span>
-        </button>
         <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="expr">
-          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#F8CE4E"/><circle cx="7.6" cy="9" r="1.1" fill="#3B2B1E"/><circle cx="12.4" cy="9" r="1.1" fill="#3B2B1E"/><path d="M7.5 12.2Q10 14.2 12.5 12.2" fill="none" stroke="#3B2B1E" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="tab-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="#F8CE4E"/><circle cx="7.6" cy="9" r="1.1" fill="#3B2B1E"/><circle cx="12.4" cy="9" r="1.1" fill="#3B2B1E"/><path d="M7.5 12.2Q10 14.2 12.5 12.2" fill="none" stroke="#3B2B1E" stroke-width="1.5" stroke-linecap="round"/></svg>
           <span data-i18n="tabExpr">表情</span>
         </button>
+        <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="apps">
+          <svg class="tab-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="14.5" r="0.9" fill="currentColor"/></svg>
+          <span data-i18n="tabApps">应用</span>
+        </button>
         <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="video">
-          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.8" y="4.5" width="14.4" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><polygon points="8.5,7.5 13.5,10 8.5,12.5" fill="currentColor"/></svg>
+          <svg class="tab-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.8" y="4.5" width="14.4" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><polygon points="8.5,7.5 13.5,10 8.5,12.5" fill="currentColor"/></svg>
           <span data-i18n="tabVideo">视频</span>
         </button>
         <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="comic">
-          <svg class="tab-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.8H9.2C9.8 4.8 10 5.3 10 6V15.5C9.4 14.8 8.4 14.6 7.5 14.6H3.5V4.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 4.8H10.8C10.2 4.8 10 5.3 10 6V15.5C10.6 14.8 11.6 14.6 12.5 14.6H16.5V4.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg class="tab-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 4.8H9.2C9.8 4.8 10 5.3 10 6V15.5C9.4 14.8 8.4 14.6 7.5 14.6H3.5V4.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 4.8H10.8C10.2 4.8 10 5.3 10 6V15.5C10.6 14.8 11.6 14.6 12.5 14.6H16.5V4.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           <span data-i18n="tabComic">漫画</span>
+        </button>
+        <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="props">
+          <svg class="tab-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="4.2" y="3.4" width="11.6" height="13.2" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.65"/><path d="M4.2 6.4h11.6M4.2 13.6h11.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="10" cy="10" r="2.1" fill="none" stroke="currentColor" stroke-width="1.45"/></svg>
+          <span data-i18n="tabProps">道具</span>
+        </button>
+        <button class="folder-tab-btn" role="tab" aria-selected="false" type="button" data-room-tab="merch">
+          <svg class="tab-icon" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7.5h11l-.9 8.2a1.6 1.6 0 0 1-1.6 1.4H7a1.6 1.6 0 0 1-1.6-1.4L4.5 7.5Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M7.5 7.5V6a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg>
+          <span data-i18n="tabMerch">周边</span>
         </button>
       </nav>
 
@@ -429,10 +439,155 @@
           </div>
         </div>
       </section>
+
+      <!-- 标签页 6：呆呆柚专属道具（点击弹角色气泡彩蛋） -->
+      <section class="tab-panel" id="panel-props" role="tabpanel" hidden>
+        <article class="ddy-prop-card">
+          <div class="ddy-prop-visual">
+            <button type="button" class="ddy-prop-stage" id="propStageBtn" data-i18n-aria="propTapAria" aria-label="轻点元气柚子干听呆呆柚说一句">
+              <img src="./assets/showcase/prop-yuzu-snack.jpg?v=3" alt="呆呆柚随身道具 · 元气柚子干" width="1080" height="810" loading="lazy" />
+              <span class="ddy-prop-tap-badge">
+                <svg class="ui-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L11.8 7.5L17 9.2L11.8 11L10 16L8.2 11L3 9.2L8.2 7.5L10 2.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+                <span data-i18n="propTapHint">点柚子干听一句彩蛋</span>
+              </span>
+            </button>
+
+            <div class="ddy-prop-bubble" id="propBubbleBox" role="status" aria-live="polite">
+              <img class="ddy-prop-bubble-avatar" src="./assets/expressions/happy.png" alt="呆呆柚" width="40" height="40" loading="lazy" />
+              <div class="ddy-prop-bubble-body">
+                <div class="ddy-prop-bubble-meta">
+                  <span data-i18n="propBubbleSpeaker">呆呆柚慢悠悠地说</span>
+                  <span class="ddy-prop-bubble-count" id="propQuoteCount">1 / 4</span>
+                </div>
+                <p class="ddy-prop-bubble-text" id="propQuoteText">「刚晒好的一袋酥脆元气柚子干，清甜微酸不腻口，先分你一半呀。」</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ddy-prop-copy">
+            <div class="ddy-showcase-head">
+              <span class="ddy-badge-leaf" data-i18n="propBadge">随身道具 · 01</span>
+              <span class="ddy-code-tag">SIGNATURE PROP</span>
+            </div>
+            <h2 class="ddy-showcase-title" data-i18n="propTitle">元气柚子干</h2>
+            <p class="ddy-showcase-desc" data-i18n="propDesc">呆呆柚随身揣着、见人就分的招牌小零食——青金渐变密封袋里装着低温慢烘的黄金文旦柚果干，入口清甜带一丝微酸果香。每次递给赶工疲惫的邻居一袋，他头顶的绿叶都会精神地立起来。</p>
+
+            <dl class="ddy-spec-grid">
+              <div class="ddy-spec-item">
+                <dt data-i18n="propSpec1Label">常驻据点</dt>
+                <dd data-i18n="propSpec1Val">溪畔木桥 · 阳光桥栏边</dd>
+              </div>
+              <div class="ddy-spec-item">
+                <dt data-i18n="propSpec2Label">风味秘诀</dt>
+                <dd data-i18n="propSpec2Val">低温慢烘黄金柚片 · 原味 / 蜂蜜 / 桂花 / 乌龙</dd>
+              </div>
+              <div class="ddy-spec-item">
+                <dt data-i18n="propSpec3Label">奇妙反应</dt>
+                <dd data-i18n="propSpec3Val">撕开一袋边吃边发呆，周围忙碌的节奏也会放慢两拍</dd>
+              </div>
+            </dl>
+
+            <div class="ddy-showcase-actions">
+              <button type="button" class="btn atelier-btn-leaf" id="propPokeBtn">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L11.8 7.5L17 9.2L11.8 11L10 16L8.2 11L3 9.2L8.2 7.5L10 2.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+                <span data-i18n="propPokeBtn">拆一袋柚子干听一句</span>
+              </button>
+              <button type="button" class="btn atelier-btn-honey" id="propZoomBtn">
+                <svg class="ui-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.75"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span data-i18n="showcaseZoomBtn">大图细看</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 标签页 7：呆呆柚实体周边概念展柜（仅展示 · 不售卖） -->
+      <section class="tab-panel" id="panel-merch" role="tabpanel" hidden>
+        <div class="ddy-merch-banner">
+          <div class="ddy-showcase-head">
+            <span class="ddy-badge-honey" data-i18n="merchNoticeBadge">概念展示 · 不售卖</span>
+            <span class="ddy-code-tag">WORLD ARCHIVE · 02 ITEMS</span>
+          </div>
+          <h2 class="ddy-merch-heading" data-i18n="merchSectionTitle">溪畔木桥 · 实体周边概念展柜</h2>
+          <p class="ddy-merch-sub" data-i18n="merchSectionSub">以下为呆呆柚世界观衍生实物提案，仅作工艺与视觉概念展示，不标注价格亦不售卖。</p>
+        </div>
+
+        <div class="ddy-merch-grid">
+          <article class="ddy-merch-card">
+            <button type="button" class="ddy-merch-media" data-open-merch="0">
+              <img src="./assets/showcase/merch-hourglass.jpg" alt="呆呆柚慢时光沙漏摆件概念图" width="1080" height="810" loading="lazy" />
+              <span class="ddy-merch-num">CONCEPT 01</span>
+              <span class="ddy-merch-noncomm" data-i18n="merchNonCommPill">仅展示 · 非卖品</span>
+            </button>
+            <div class="ddy-merch-body">
+              <h3 data-i18n="merch1Title">呆呆柚慢时光沙漏摆件</h3>
+              <p class="ddy-merch-desc" data-i18n="merch1Desc">以温润蜂蜜橡木搭起的小桌面计时沙漏，顶盖趴着一颗柔软植绒黄金文旦柚；翻过来发五分钟呆，看着细金沙慢慢落完，紧绷的节奏就缓下来。</p>
+              <dl class="ddy-spec-grid ddy-spec-grid--compact">
+                <div class="ddy-spec-item">
+                  <dt data-i18n="specMaterialLabel">概念材质</dt>
+                  <dd data-i18n="merch1Mat">温润蜂蜜橡木 · 吹制玻璃 · 植绒小柚</dd>
+                </div>
+                <div class="ddy-spec-item">
+                  <dt data-i18n="specSizeLabel">参考尺寸</dt>
+                  <dd data-i18n="merch1Size">约 Ø7.5 × 14.5 cm（约 5 分钟流沙）</dd>
+                </div>
+                <div class="ddy-spec-item">
+                  <dt data-i18n="specCraftLabel">工艺亮点</dt>
+                  <dd data-i18n="merch1Craft">顶盖植绒立体果蒂 + 细密浅金沙粒</dd>
+                </div>
+              </dl>
+              <div class="ddy-showcase-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-open-merch="0">
+                  <svg class="ui-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.75"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                  <span data-i18n="showcaseZoomBtn">大图细看</span>
+                </button>
+                <a class="btn btn-primary btn-sm" href="./assets/showcase/merch-hourglass.jpg" download="daidaiyou-merch-hourglass.jpg" data-i18n="saveConceptBtn">
+                  保存概念图
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="ddy-merch-card">
+            <button type="button" class="ddy-merch-media" data-open-merch="1">
+              <img src="./assets/showcase/merch-brooch.jpg" alt="青布包刺绣胸针概念图" width="1080" height="810" loading="lazy" />
+              <span class="ddy-merch-num">CONCEPT 02</span>
+              <span class="ddy-merch-noncomm" data-i18n="merchNonCommPill">仅展示 · 非卖品</span>
+            </button>
+            <div class="ddy-merch-body">
+              <h3 data-i18n="merch2Title">青布包刺绣胸针</h3>
+              <p class="ddy-merch-desc" data-i18n="merch2Desc">把呆呆柚斜挎的橄榄绿小布包按微缩比例做成绒面刺绣别针，翻盖处点缀一颗浅黄刺绣果扣，包角还挂着一枚会轻轻晃动的小柚子挂坠。</p>
+              <dl class="ddy-spec-grid ddy-spec-grid--compact">
+                <div class="ddy-spec-item">
+                  <dt data-i18n="specMaterialLabel">概念材质</dt>
+                  <dd data-i18n="merch2Mat">橄榄绿羊毛毡 · 棉线刺绣 · 合金别针</dd>
+                </div>
+                <div class="ddy-spec-item">
+                  <dt data-i18n="specSizeLabel">参考尺寸</dt>
+                  <dd data-i18n="merch2Size">约 4.5 × 4.2 cm（轻巧徽章款）</dd>
+                </div>
+                <div class="ddy-spec-item">
+                  <dt data-i18n="specCraftLabel">工艺亮点</dt>
+                  <dd data-i18n="merch2Craft">手工锁边翻盖 + 立体小柚子金属坠</dd>
+                </div>
+              </dl>
+              <div class="ddy-showcase-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-open-merch="1">
+                  <svg class="ui-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.75"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                  <span data-i18n="showcaseZoomBtn">大图细看</span>
+                </button>
+                <a class="btn btn-primary btn-sm" href="./assets/showcase/merch-brooch.jpg" download="daidaiyou-merch-brooch.jpg" data-i18n="saveConceptBtn">
+                  保存概念图
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
 
     <!-- 果核镇 8 邻居串门地图（与主站、佛小柑页双向互通） -->
-    <section class="ddy-neighbors-card" aria-label="果核镇邻里串门">
+    <section class="ddy-neighbors-card town-room-neighbors" aria-label="果核镇邻里串门">
       <div class="ddy-neighbors-head">
         <div>
           <span class="ddy-neighbors-kicker">
@@ -447,12 +602,12 @@
         </a>
       </div>
 
-      <div class="ddy-neighbors-grid">
-        <a class="ddy-neighbor-link" href="../../room.html?role=pineapple" target="_top">
+      <div class="ddy-neighbors-grid town-room-neighbor-grid">
+        <a class="ddy-neighbor-link" href="../bodapao/index.html" target="_top">
           <img src="../../assets/char-pineapple.png" alt="菠大炮" loading="lazy" />
           <span data-i18n="nb_pineapple">菠大炮</span>
         </a>
-        <a class="ddy-neighbor-link" href="../../room.html?role=strawberry" target="_top">
+        <a class="ddy-neighbor-link" href="../caomeicai/index.html" target="_top">
           <img src="../../assets/char-strawberry.png" alt="草莓菜" loading="lazy" />
           <span data-i18n="nb_strawberry">草莓菜</span>
         </a>
@@ -468,11 +623,11 @@
           <img src="../../assets/char-peach.png" alt="举重桃" loading="lazy" />
           <span data-i18n="nb_peach">举重桃</span>
         </a>
-        <a class="ddy-neighbor-link" href="../../room.html?role=grape" target="_top">
+        <a class="ddy-neighbor-link" href="../puxiaotao/index.html" target="_top">
           <img src="../../assets/char-grape.png" alt="葡小萄" loading="lazy" />
           <span data-i18n="nb_grape">葡小萄</span>
         </a>
-        <a class="ddy-neighbor-link" href="../../room.html?role=apple" target="_top">
+        <a class="ddy-neighbor-link" href="../qingpingguo/index.html" target="_top">
           <img src="../../assets/char-apple.png" alt="青苹果" loading="lazy" />
           <span data-i18n="nb_apple">青苹果</span>
         </a>
@@ -545,8 +700,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./js/i18n.js?v=16"></script>
-  <script src="./js/home.js?v=16"></script>
+  <script src="./js/i18n.js?v=18"></script>
+  <script src="./js/home.js?v=19"></script>
   <script src="./follow/follow.js?v=16" defer></script>
 </body>
 </html>

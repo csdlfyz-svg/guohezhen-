@@ -1,0 +1,880 @@
+/* 青苹果专属房间样式（全部色值统一取自 ../../css/common.css 的 --qpg-* 令牌） */
+
+body.qpg-page {
+  margin: 0;
+  color: var(--qpg-brown);
+  font-family: "Noto Sans SC", "Noto Sans KR", "Microsoft YaHei", "Malgun Gothic", system-ui, sans-serif;
+  background-color: var(--qpg-cream);
+  background-image: var(--qpg-grad-bg);
+  min-height: 100vh;
+}
+
+.qpg-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.qpg-page button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.qpg-page a:focus-visible,
+.qpg-page button:focus-visible {
+  outline: none;
+  box-shadow: var(--qpg-focus-ring);
+}
+
+.shell {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 18px 28px 34px;
+}
+
+/* 顶部导航栏 */
+.top {
+  min-height: 66px;
+  border: 1px solid var(--qpg-line-top);
+  background: var(--qpg-surface-top);
+  border-radius: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  box-shadow: var(--qpg-shadow-top);
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qpg-back-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 20px;
+  border: 1px solid var(--qpg-line-lang);
+  background: var(--qpg-surface-lang);
+  color: var(--qpg-ink-brand);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.qpg-back-chip:hover {
+  background: var(--qpg-white);
+  border-color: var(--qpg-lime);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+  color: var(--qpg-ink-brand);
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: var(--qpg-surface-brand);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.brand small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--qpg-ink-muted);
+  margin-left: 6px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--qpg-ink-nav);
+  border-radius: 22px;
+  padding: 10px 15px;
+  font-weight: 750;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.nav button.active,
+.nav button:hover {
+  background: var(--qpg-white);
+  border-color: var(--qpg-line-nav);
+  color: var(--qpg-deep-alt);
+  box-shadow: var(--qpg-shadow-nav);
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qpg-mail-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 20px;
+  border: 1px solid var(--qpg-line-lang);
+  background: var(--qpg-surface-lang);
+  color: var(--qpg-deep-alt);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.qpg-mail-chip:hover {
+  background: var(--qpg-white);
+  border-color: var(--qpg-lime);
+}
+
+.lang {
+  border: 1px solid var(--qpg-line-lang);
+  border-radius: 22px;
+  padding: 4px;
+  display: flex;
+  gap: 3px;
+  background: var(--qpg-surface-lang);
+}
+
+.lang button {
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 18px;
+  color: var(--qpg-ink-nav);
+  font-weight: 700;
+  transition: all 0.18s ease;
+}
+
+.lang button:hover {
+  color: var(--qpg-deep-alt);
+}
+
+.lang button.on {
+  background: var(--qpg-gold-lang);
+  color: var(--qpg-ink-lang-on);
+  font-weight: 900;
+  box-shadow: var(--qpg-shadow-lang);
+}
+
+/* 顶部英雄横幅 */
+.hero {
+  margin: 24px 0 20px;
+  min-height: 330px;
+  border: 1px solid var(--qpg-line-hero);
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  background: var(--qpg-grad-hero);
+  box-shadow: var(--qpg-shadow-hero);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 48px;
+  background: var(--qpg-grad-hill);
+  opacity: 0.8;
+  clip-path: polygon(0 42%, 16% 20%, 32% 43%, 50% 17%, 67% 42%, 84% 12%, 100% 34%, 100% 100%, 0 100%);
+}
+
+.hero-copy {
+  padding: 42px 50px;
+  z-index: 1;
+  align-self: center;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font-size: 12px;
+  border: 1px solid var(--qpg-line-chip);
+  border-radius: 20px;
+  padding: 7px 12px;
+  background: var(--qpg-surface-chip);
+  color: var(--qpg-olive);
+  font-weight: 700;
+}
+
+.qpg-page h1 {
+  font-size: clamp(30px, 3.2vw, 47px);
+  line-height: 1.25;
+  letter-spacing: 1px;
+  color: var(--qpg-ink-title);
+  margin: 17px 0 12px;
+}
+
+.hero-copy p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--qpg-ink-copy);
+  margin: 0 0 22px;
+  max-width: 580px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 22px;
+  padding: 12px 19px;
+  font-size: 14px;
+  font-weight: 900;
+  background: var(--qpg-grad-btn);
+  color: var(--qpg-ink-btn);
+  box-shadow: var(--qpg-shadow-btn);
+}
+
+.btn.alt {
+  background: var(--qpg-surface-lang);
+  border: 1px solid var(--qpg-line-btn);
+  box-shadow: none;
+  color: var(--qpg-ink-btn-alt);
+}
+
+.hero-visual {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 34px 35px;
+}
+
+.hero-visual img {
+  width: min(100%, 330px);
+  height: 310px;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 0;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  filter: var(--qpg-shadow-visual);
+}
+
+/* 二级胶囊导航 */
+.subnav {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  max-width: 780px;
+  margin: 0 auto 24px;
+  padding: 8px;
+  background: var(--qpg-surface-subnav);
+  border: 1px solid var(--qpg-line-subnav);
+  border-radius: 28px;
+}
+
+.subnav button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 12px 14px;
+  border-radius: 22px;
+  color: var(--qpg-ink-subnav);
+  font-size: 14px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.subnav button.active {
+  background: var(--qpg-white);
+  box-shadow: var(--qpg-shadow-subnav);
+  color: var(--qpg-deep-alt);
+}
+
+/* 内容面板 */
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+  animation: appear 0.22s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0.3;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 2px 15px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  margin: 0;
+  color: var(--qpg-deep-alt);
+  font-size: 22px;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--qpg-ink-sub);
+  font-size: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--qpg-surface-card);
+  border: 1px solid var(--qpg-line-card);
+  border-radius: 23px;
+  padding: 19px;
+  box-shadow: var(--qpg-shadow-card);
+  min-width: 0;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: var(--qpg-deep-card);
+}
+
+.card p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--qpg-ink-card);
+  margin: 7px 0 12px;
+}
+
+.thumb {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: var(--qpg-surface-thumb);
+  border-radius: 16px;
+  display: block;
+}
+
+.thumb--game {
+  height: 250px;
+  object-fit: contain;
+  background: var(--qpg-surface-game);
+  padding: 8px;
+}
+
+.smalltag {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--qpg-olive-tag);
+  background: var(--qpg-surface-tag);
+  border-radius: 14px;
+  padding: 6px 10px;
+  display: inline-block;
+  margin-bottom: 9px;
+}
+
+/* 角色档案 */
+.profile {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.profile img {
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  background: var(--qpg-surface-profile);
+  border-radius: 18px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.fact {
+  background: var(--qpg-surface-fact);
+  border-radius: 15px;
+  padding: 13px;
+}
+
+.fact b {
+  display: block;
+  color: var(--qpg-olive-fact);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.fact span {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--qpg-ink-fact);
+}
+
+/* 视频与小游戏 */
+.video video {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: var(--qpg-surface-video);
+  border-radius: 15px;
+  display: block;
+}
+
+.gamecard {
+  padding: 0;
+  overflow: hidden;
+}
+
+.gameintro {
+  padding: 18px 20px 8px;
+}
+
+.game-start-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 330px) 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 12px 20px 22px;
+}
+
+.game-start-shot {
+  width: 100%;
+  max-height: 570px;
+  object-fit: contain;
+  display: block;
+  background: var(--qpg-surface-game);
+  border: 7px solid var(--qpg-surface-game);
+  border-radius: 24px;
+  box-shadow: var(--qpg-shadow-shot);
+}
+
+.game-start-copy h3 {
+  font-size: 22px;
+  color: var(--qpg-deep-card);
+  margin: 0 0 10px;
+}
+
+.game-start-copy p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--qpg-ink-card);
+}
+
+.game-embed-title {
+  padding: 0 20px 10px;
+  color: var(--qpg-olive-embed);
+  font-weight: 900;
+}
+
+.gameframe {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 0 20px 10px;
+  height: 680px;
+  border: 1px solid var(--qpg-line-frame);
+  border-radius: 16px;
+  background: var(--qpg-white);
+}
+
+.gamefoot {
+  padding: 14px 20px 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.note {
+  background: var(--qpg-surface-note);
+  border-left: 4px solid var(--qpg-lime-border);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--qpg-ink-note);
+}
+
+/* 树屋陪伴小游戏 */
+.companion-card {
+  margin-top: 22px;
+}
+
+.companion-wrap {
+  padding: 16px 20px 22px;
+}
+
+.companion-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.companion-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.companion-pill {
+  background: var(--qpg-surface-fact);
+  border: 1px solid var(--qpg-line-pill);
+  border-radius: 16px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--qpg-olive-pill);
+}
+
+.companion-pill span {
+  color: var(--qpg-ink-title);
+  font-weight: 900;
+}
+
+.companion-stage {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.companion-room {
+  position: relative;
+  border: 1px solid var(--qpg-line-room);
+  border-radius: 20px;
+  background: var(--qpg-grad-room);
+  padding: 18px;
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.companion-mood-tag {
+  align-self: flex-start;
+  background: var(--qpg-surface-card);
+  border: 1px solid var(--qpg-line-soft);
+  border-radius: 14px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--qpg-deep-card);
+  z-index: 2;
+}
+
+.companion-avatar-box {
+  position: relative;
+  margin: auto;
+  text-align: center;
+  z-index: 2;
+  transition: transform 0.28s ease;
+}
+
+.companion-avatar-box.bounce {
+  transform: translateY(-10px) scale(1.04);
+}
+
+.companion-avatar-box img {
+  width: 156px;
+  height: 156px;
+  object-fit: contain;
+  margin: 0 auto;
+  filter: var(--qpg-shadow-avatar);
+  cursor: pointer;
+}
+
+.companion-bubble {
+  margin-top: 8px;
+  background: var(--qpg-surface-card);
+  border: 1px solid var(--qpg-line-soft);
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--qpg-ink-bubble);
+  box-shadow: var(--qpg-shadow-bubble);
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.companion-actions-panel {
+  border: 1px solid var(--qpg-line-card);
+  border-radius: 20px;
+  background: var(--qpg-surface-panel);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.companion-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.companion-act-btn {
+  border: 1px solid var(--qpg-line-soft);
+  background: var(--qpg-white);
+  border-radius: 16px;
+  padding: 12px 13px;
+  text-align: left;
+  color: var(--qpg-ink-brand);
+  font-weight: 800;
+  font-size: 13px;
+  transition: all 0.16s ease;
+  box-shadow: var(--qpg-shadow-act);
+}
+
+.companion-act-btn:hover {
+  background: var(--qpg-surface-hover);
+  border-color: var(--qpg-lime);
+  transform: translateY(-1px);
+}
+
+.companion-act-btn small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--qpg-ink-act-sub);
+  margin-top: 3px;
+}
+
+.companion-log {
+  background: var(--qpg-surface-log);
+  border-radius: 14px;
+  padding: 11px 13px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--qpg-ink-log);
+  min-height: 48px;
+}
+
+/* 果核镇 8 邻居串门地图 */
+.qpg-neighbors-card {
+  margin-top: 28px;
+  background: var(--qpg-surface-card);
+  border: 1px solid var(--qpg-line-card);
+  border-radius: 23px;
+  padding: 20px 22px;
+  box-shadow: var(--qpg-shadow-card);
+}
+
+.qpg-neighbors-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.qpg-neighbors-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--qpg-olive-tag);
+}
+
+.qpg-neighbors-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--qpg-green);
+}
+
+.qpg-neighbors-title {
+  margin: 4px 0 0;
+  font-size: 18px;
+  color: var(--qpg-deep-card);
+}
+
+.qpg-neighbors-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qpg-neighbor-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 16px;
+  border: 1px solid var(--qpg-line-soft);
+  background: var(--qpg-surface-lang);
+  color: var(--qpg-ink-brand);
+  font-size: 12px;
+  font-weight: 800;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.qpg-neighbor-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--qpg-lime);
+  background: var(--qpg-white);
+}
+
+.qpg-neighbor-link.is-current {
+  background: var(--qpg-surface-tag);
+  border-color: var(--qpg-green);
+  color: var(--qpg-deep);
+}
+
+.qpg-neighbor-link img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.qpg-page .qpg-footer {
+  text-align: center;
+  padding: 28px 10px 5px;
+  color: var(--qpg-ink-footer);
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+}
+
+@media (max-width: 1024px) {
+  .qpg-neighbors-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .shell {
+    padding: 12px;
+  }
+  .top {
+    height: auto;
+    min-height: 60px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .nav button {
+    white-space: nowrap;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy {
+    padding: 28px 24px 10px;
+  }
+  .hero-visual {
+    padding: 10px 20px 38px;
+  }
+  .hero-visual img {
+    height: 230px;
+    width: 240px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .profile {
+    grid-template-columns: 1fr;
+  }
+  .profile img {
+    height: 260px;
+  }
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .subnav {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  .subnav button {
+    flex: 0 0 auto;
+  }
+  .gameframe {
+    height: 65vh;
+    min-height: 500px;
+  }
+  .game-start-layout {
+    grid-template-columns: 1fr;
+  }
+  .game-start-shot {
+    max-height: 620px;
+    width: min(100%, 340px);
+    margin: 0 auto;
+  }
+  .game-start-copy {
+    text-align: center;
+  }
+  .companion-stage {
+    grid-template-columns: 1fr;
+  }
+  .companion-btn-grid {
+    grid-template-columns: 1fr;
+  }
+  .qpg-neighbors-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+}

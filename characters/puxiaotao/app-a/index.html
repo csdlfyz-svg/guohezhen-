@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6B469C" />
+  <title>JOGEE 葡萄园打卡 · 조지 포도밭 체크</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="../../../css/common.css?v=9" />
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <style>
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .mini-stat {
+      background: #FCF9F3;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .mini-stat strong {
+      display: block;
+      font-size: 16px;
+      color: var(--main-dark);
+    }
+    .mini-stat span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .habit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .habit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FCF9F3;
+      text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .habit-btn:active {
+      transform: scale(0.985);
+    }
+    .habit-btn.checked {
+      background: var(--main-soft);
+      border-color: var(--main);
+    }
+    .habit-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .habit-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .habit-text strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .habit-text small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .check-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #BFB2CE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      background: #FFFFFF;
+    }
+    .habit-btn.checked .check-circle {
+      background: var(--main);
+      border-color: var(--main);
+    }
+    .note-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .note-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FCF9F3;
+      font-size: 14px;
+      outline: none;
+    }
+    .note-input:focus {
+      border-color: var(--main);
+      background: #FFFFFF;
+    }
+    .note-save-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--sub);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .saved-note-pill {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--sub-soft);
+      color: var(--sub);
+      font-size: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .day-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      background: #FCF9F3;
+      border: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .day-cell.today {
+      border-color: var(--main);
+      font-weight: 800;
+      color: var(--main-dark);
+    }
+    .day-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: #EFEAE0;
+    }
+    .day-dot.partial {
+      background: #E2D5F3;
+    }
+    .day-dot.full {
+      background: var(--main);
+      color: #FFFFFF;
+    }
+
+    /* Intro 3-Card Modal (P28) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(39, 33, 48, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 370px;
+      background: var(--card);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 48px rgba(39, 33, 48, 0.28);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .intro-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .intro-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #DED4EA;
+    }
+    .intro-dot.active {
+      width: 20px;
+      border-radius: 999px;
+      background: var(--main);
+    }
+    .test-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .test-chip {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FCF9F3;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand-pill" href="../index.html">
+        <img src="../assets/icons/icon-192.png" alt="JOGEE" />
+        <span data-t="appTitle">葡萄园打卡</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="helpBtn" class="icon-btn" type="button" aria-label="Intro & Tools">?</button>
+        <button id="langToggle" class="lang-btn" type="button">한국어</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="App Tabs">
+      <a class="nav-tab" href="../index.html" data-t="tabRoom">🏡 我的房间</a>
+      <a class="nav-tab active" href="./index.html" data-t="tabAppA">🍇 打卡</a>
+      <a class="nav-tab" href="../app-b/index.html" data-t="tabAppB">🎮 游戏</a>
+      <a class="nav-tab" href="../app/index.html" data-t="tabPwa">📱 PWA</a>
+    </nav>
+
+    <!-- 角色反应区 (react 函数唯一展示区) -->
+    <section class="card character-stage">
+      <div id="jogeeBubble" class="speech-bubble">...</div>
+      <div class="avatar-wrap">
+        <img id="jogeeExprImg" class="avatar-img" src="../assets/expressions/surprised.png" alt="JOGEE" />
+        <div id="starBurst" class="star-burst" aria-hidden="true"></div>
+      </div>
+      <div id="backpackTag" class="tag-pill" style="display:inline-flex; padding:4px 12px; border-radius:999px; background:var(--sub-soft); color:var(--sub); font-size:12px; font-weight:700;"></div>
+    </section>
+
+    <!-- 空白画面：今日 0 记录时仅显示“第一步”大按钮 (P28/P33) -->
+    <section id="blankStateCard" class="card" style="display:none; text-align:center;">
+      <p id="blankHint" style="margin:0 0 14px; font-size:14px; color:var(--muted);"></p>
+      <button id="firstStepBtn" class="btn-primary" type="button" data-t="firstStepBtn">
+        🌱 第一步：开始今日巡逻
+      </button>
+    </section>
+
+    <!-- 10 秒核心打卡区 -->
+    <section id="mainCheckCard" class="card" style="display:none;">
+      <div class="stats-bar" style="margin-bottom:12px;">
+        <div class="mini-stat">
+          <strong id="todayProgress">0/4</strong>
+          <span data-t="statToday">今日进度</span>
+        </div>
+        <div class="mini-stat">
+          <strong id="streakCount">0</strong>
+          <span data-t="statStreak">连续天数</span>
+        </div>
+        <div class="mini-stat">
+          <strong id="totalGrapes">0</strong>
+          <span data-t="statGrapes">收获葡萄</span>
+        </div>
+      </div>
+
+      <div class="habit-list" id="habitList"></div>
+
+      <form id="noteForm" class="note-row" autocomplete="off">
+        <input id="noteInput" class="note-input" type="text" maxlength="60" />
+        <button id="noteSaveBtn" class="note-save-btn" type="submit" data-t="saveNoteBtn">记一句</button>
+      </form>
+      <div id="savedNotePill" class="saved-note-pill" style="display:none;"></div>
+
+      <div class="week-strip" id="weekStrip"></div>
+
+      <div style="margin-top:14px;">
+        <button id="saveCardBtn" class="btn-secondary" type="button" data-t="saveCardBtn">
+          🖼️ 保存今日结果卡 (1080×1350)
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer-note" data-t="privacyNote">
+      记录只保存在这台手机里 · 绝不评价外貌与扣分
+    </footer>
+  </div>
+
+  <!-- 第一次打开 3 张自我介绍卡 + 测试日期工具弹窗 (P28 & P33) -->
+  <div id="introModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <img id="introImg" src="../assets/jogee-hero.png" alt="JOGEE" style="width:110px; height:110px; object-fit:contain; margin:0 auto;" />
+      <h2 id="introTitle" style="margin:0; font-size:18px; color:var(--main-dark);"></h2>
+      <p id="introBody" style="margin:0; font-size:14px; color:var(--muted);"></p>
+      <div class="intro-dots" id="introDots"></div>
+      <div style="display:flex; gap:8px;">
+        <button id="introNextBtn" class="btn-primary" type="button"></button>
+      </div>
+      <div id="dateTestBox" style="display:none; border-top:1px solid var(--border); padding-top:10px; margin-top:4px;">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;" data-t="testTitle">
+          🧪 反应测试（模拟隔天未打卡，可随时恢复）
+        </div>
+        <div class="test-tools">
+          <button type="button" class="test-chip" data-sim="missed" data-t="simMissed">模拟漏了一天</button>
+          <button type="button" class="test-chip" data-sim="comeback" data-t="simComeback">模拟隔 3 天才来</button>
+          <button type="button" class="test-chip" data-sim="reset" data-t="simReset">恢复今天</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

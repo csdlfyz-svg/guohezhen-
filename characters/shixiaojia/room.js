@@ -17,12 +17,40 @@
     { src: './assets/comic-sleep.jpg', titleKey: 'comic02Title', download: 'shixiaojia-comic-02.jpg' },
   ];
 
+  const PROP_QUOTE_KEYS = ['propQuote0', 'propQuote1', 'propQuote2', 'propQuote3'];
+  const MERCH_ITEMS = [
+    { src: './assets/showcase/merch-ceramic-jar.jpg', titleKey: 'merch1Title', download: 'shixiaojia-merch-ceramic-jar.jpg' },
+    { src: './assets/showcase/merch-windchime.jpg', titleKey: 'merch2Title', download: 'shixiaojia-merch-windchime.jpg' },
+  ];
+
   let speechIndex = 0;
+  let propQuoteIdx = 0;
   let activeTab = 'character';
   let activeApp = 'menu';
   let lbItems = [];
   let lbIdx = 0;
   let lbLabelKey = 'btnSaveImg';
+
+  function renderPropQuote(animate) {
+    const qEl = document.getElementById('propQuoteText');
+    const cEl = document.getElementById('propQuoteCount');
+    const stageBtn = document.getElementById('propStageBtn');
+    const bubbleBox = document.getElementById('propBubbleBox');
+    const safeIdx = propQuoteIdx % PROP_QUOTE_KEYS.length;
+    if (qEl) qEl.textContent = t(PROP_QUOTE_KEYS[safeIdx]);
+    if (cEl) cEl.textContent = `${safeIdx + 1} / ${PROP_QUOTE_KEYS.length}`;
+    if (animate) {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        [stageBtn, bubbleBox].forEach((node) => {
+          if (!node) return;
+          node.classList.remove('is-pop');
+          void node.offsetWidth;
+          node.classList.add('is-pop');
+        });
+      }
+    }
+  }
 
   function t(key) {
     return window.SHIXIAOJIA_I18N ? window.SHIXIAOJIA_I18N.t(key) : key;
@@ -220,7 +248,48 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.title = t('pageTitle');
     renderStickers();
+    renderPropQuote(false);
     refreshAppStats();
+
+    // 道具点击回声气泡彩蛋 + 大图/周边概念灯箱
+    const triggerProp = () => {
+      propQuoteIdx = (propQuoteIdx + 1) % PROP_QUOTE_KEYS.length;
+      renderPropQuote(true);
+    };
+    const propStageBtn = document.getElementById('propStageBtn');
+    const propPokeBtn = document.getElementById('propPokeBtn');
+    const propZoomBtn = document.getElementById('propZoomBtn');
+    if (propStageBtn) propStageBtn.addEventListener('click', triggerProp);
+    if (propPokeBtn) propPokeBtn.addEventListener('click', triggerProp);
+    if (propZoomBtn) {
+      propZoomBtn.addEventListener('click', () => {
+        openLightbox(
+          [{
+            src: './assets/showcase/prop-satchel.jpg?v=2',
+            title: `${t('propTitle')} · ${t('propBadge')}`,
+            titleFn: () => `${t('propTitle')} · ${t('propBadge')}`,
+            download: 'shixiaojia-prop-satchel.jpg',
+          }],
+          0,
+          'saveConceptBtn'
+        );
+      });
+    }
+    document.querySelectorAll('[data-open-merch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-open-merch')) || 0;
+        openLightbox(
+          MERCH_ITEMS.map((m) => ({
+            src: m.src,
+            title: `${t(m.titleKey)} · ${t('merchNonCommPill')}`,
+            titleFn: () => `${t(m.titleKey)} · ${t('merchNonCommPill')}`,
+            download: m.download,
+          })),
+          idx,
+          'saveConceptBtn'
+        );
+      });
+    });
 
     // 拍拍小迦切换台词与弹跳
     const charBtn = document.getElementById('heroCharBtn');
@@ -342,10 +411,17 @@
       document.title = t('pageTitle');
       if (speechEl) speechEl.textContent = t(SPEECH_KEYS[speechIndex]);
       renderStickers();
+      renderPropQuote(false);
       refreshAppStats();
       syncIframeLang(gameFrame);
       syncIframeLang(diaryFrame);
       if (modal && modal.classList.contains('is-open')) {
+        if (lbItems.length) {
+          lbItems.forEach((it) => {
+            if (typeof it.titleFn === 'function') it.title = it.titleFn();
+          });
+          renderLightbox();
+        }
         const dlLabel = document.getElementById('lightboxDownloadLabel');
         if (dlLabel) dlLabel.textContent = t(lbLabelKey);
       }

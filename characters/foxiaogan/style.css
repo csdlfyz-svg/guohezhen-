@@ -724,10 +724,11 @@ main {
   box-shadow: var(--fg-shadow-sm);
 }
 
-/* ======================== 5 栏目胶囊切换条 ======================== */
+/* ======================== 7 栏目胶囊切换条 ======================== */
 .tab-bar {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   background: var(--fg-surface-pill);
   backdrop-filter: blur(14px);
@@ -740,7 +741,9 @@ main {
 
 @media (min-width: 860px) {
   .tab-bar {
-    max-width: 720px;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    max-width: 920px;
     width: 100%;
     margin: 0 auto;
     padding: 6px;
@@ -750,20 +753,30 @@ main {
 
 .tab-btn {
   position: relative;
-  min-height: 46px;
-  padding: 0 10px;
+  flex: 0 0 calc(25% - 5px);
+  min-height: 42px;
+  padding: 0 8px;
   border-radius: 16px;
   background: transparent;
   border: 1px solid transparent;
   color: var(--fg-ink-muted);
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
+}
+
+@media (min-width: 860px) {
+  .tab-btn {
+    flex: initial;
+    min-height: 46px;
+    font-size: 13.5px;
+    gap: 6px;
+  }
 }
 
 .tab-ico {
@@ -2152,16 +2165,6 @@ main {
   border-radius: 18px;
   background: var(--fg-card-soft);
   border: 1px solid var(--fg-border-hairline);
-  text-decoration: none;
-  color: inherit;
-  transition: transform 0.18s var(--ease-spring), border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-}
-
-.tea-bond-item:hover {
-  transform: translateY(-2px);
-  background: var(--fg-grad-tile);
-  border-color: var(--fg-border-hover);
-  box-shadow: var(--fg-shadow-sm);
 }
 
 .tea-bond-avatar {
@@ -2183,11 +2186,6 @@ main {
   object-fit: contain;
   flex-shrink: 0;
   filter: var(--fg-shadow-tile-img);
-  transition: transform 0.2s var(--ease-spring);
-}
-
-.tea-bond-item:hover img {
-  transform: scale(1.06);
 }
 
 .tea-bond-copy {
@@ -2207,27 +2205,6 @@ main {
   font-size: 12.2px;
   color: var(--fg-ink-muted);
   line-height: 1.5;
-}
-
-.tea-bond-arrow {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-pill);
-  background: var(--fg-main-soft);
-  color: var(--fg-main-deep);
-  font-size: 13px;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.18s var(--ease-spring), background-color 0.18s ease, color 0.18s ease;
-}
-
-.tea-bond-item:hover .tea-bond-arrow {
-  transform: translateX(3px);
-  background: var(--fg-grad-btn-main);
-  color: var(--fg-ink);
 }
 
 /* Tab 2: 心情贴纸抽签卡 */
@@ -2855,5 +2832,408 @@ main {
   }
   .hero-pedestal {
     width: 94px;
+  }
+}
+
+/* ======================== 道具与周边概念展柜 ======================== */
+.fg-prop-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  background: var(--fg-grad-card);
+  border: 1px solid var(--fg-border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--fg-shadow-card-refined), var(--fg-shadow-inset-white);
+}
+
+@media (min-width: 860px) {
+  .fg-prop-card {
+    grid-template-columns: 1.08fr 1fr;
+    gap: 26px;
+    padding: 26px;
+    align-items: center;
+  }
+}
+
+.fg-prop-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fg-prop-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1.5px solid var(--fg-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--fg-card-warm);
+  box-shadow: var(--fg-shadow-md);
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-spring), border-color 0.18s ease;
+}
+
+.fg-prop-stage:hover {
+  transform: translateY(-2px);
+  border-color: var(--fg-main);
+}
+
+.fg-prop-stage img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.fg-prop-stage.is-pop {
+  animation: fgPropPop 0.36s var(--ease-spring);
+}
+
+@keyframes fgPropPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.024); }
+  100% { transform: scale(1); }
+}
+
+.fg-prop-tap-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--fg-wood-pill);
+  color: var(--fg-ink-wood-btn);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: var(--fg-shadow-sm);
+}
+
+.fg-prop-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--fg-grad-motto);
+  border: 1px solid var(--fg-border-strong);
+  box-shadow: var(--fg-shadow-sm);
+}
+
+.fg-prop-bubble.is-pop {
+  animation: fgPropPop 0.32s var(--ease-spring);
+}
+
+.fg-prop-bubble-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--fg-main);
+  background: var(--fg-card);
+  flex-shrink: 0;
+}
+
+.fg-prop-bubble-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.fg-prop-bubble-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--fg-main-deep);
+  margin-bottom: 3px;
+}
+
+.fg-prop-bubble-count {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--fg-card);
+  border: 1px solid var(--fg-border);
+  font-size: 11px;
+  color: var(--fg-ink-muted);
+}
+
+.fg-prop-bubble-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--fg-ink);
+}
+
+.fg-prop-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fg-showcase-head-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fg-showcase-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--fg-ink);
+  line-height: 1.25;
+}
+
+.fg-showcase-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--fg-ink-muted);
+}
+
+.fg-spec-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.fg-spec-item {
+  padding: 10px 13px;
+  border-radius: var(--radius-md);
+  background: var(--fg-card-soft);
+  border: 1px solid var(--fg-border);
+}
+
+.fg-spec-item dt {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--fg-main-deep);
+  margin-bottom: 2px;
+}
+
+.fg-spec-item dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg-ink);
+}
+
+.fg-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.fg-btn-main,
+.fg-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.fg-btn-main {
+  background: var(--fg-grad-btn-main);
+  color: var(--fg-ink);
+  box-shadow: var(--fg-shadow-btn-main);
+}
+
+.fg-btn-main:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--fg-shadow-btn-main-hover);
+}
+
+.fg-btn-ghost {
+  background: var(--fg-card);
+  color: var(--fg-ink);
+  border: 1.5px solid var(--fg-border-strong);
+  box-shadow: var(--fg-shadow-sm);
+}
+
+.fg-btn-ghost:hover {
+  border-color: var(--fg-main-deep);
+  transform: translateY(-1px);
+}
+
+/* 周边概念展柜 */
+.fg-merch-banner {
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--fg-grad-motto);
+  border: 1px solid var(--fg-border-strong);
+  box-shadow: var(--fg-shadow-sm), var(--fg-shadow-inset-white);
+}
+
+.fg-merch-heading {
+  margin: 8px 0 4px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--fg-ink);
+}
+
+.fg-merch-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--fg-ink-muted);
+}
+
+.fg-merch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 820px) {
+  .fg-merch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fg-merch-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--fg-grad-card);
+  border: 1px solid var(--fg-border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--fg-shadow-card-refined), var(--fg-shadow-inset-white);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fg-merch-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--fg-shadow-card-hover);
+}
+
+.fg-merch-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid var(--fg-border);
+  background: var(--fg-card-warm);
+  cursor: zoom-in;
+}
+
+.fg-merch-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.fg-merch-media--wallpaper {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--fg-grad-motto);
+  overflow: hidden;
+}
+
+.fg-merch-media--portrait img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--fg-border-strong);
+  box-shadow: var(--fg-shadow-md);
+}
+
+.fg-merch-media--landscape img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--fg-border-strong);
+  box-shadow: var(--fg-shadow-md);
+}
+
+.fg-merch-num {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--fg-wood-pill);
+  color: var(--fg-ink-wood-btn);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.fg-merch-noncomm {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--fg-leaf-soft);
+  border: 1px solid var(--fg-leaf);
+  color: var(--fg-leaf-deep);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.fg-merch-body {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fg-merch-body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--fg-ink);
+}
+
+.fg-merch-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--fg-ink-muted);
+}
+
+.fg-spec-grid--compact {
+  margin-top: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-prop-stage.is-pop,
+  .fg-prop-bubble.is-pop {
+    animation: none !important;
   }
 }

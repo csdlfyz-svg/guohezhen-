@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4B400" />
+  <title>好运分享日记 · 菠大炮</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">🍍</span>
+        <div>
+          <h1 id="t-appTitle" class="brand-title">好运分享日记</h1>
+          <p id="t-appSub" class="brand-sub">菠大炮 · 阳光幸运星</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-intro" class="icon-btn" type="button" aria-label="介绍">?</button>
+        <button id="btn-lang" class="lang-btn" type="button">한국어</button>
+      </div>
+    </header>
+
+    <!-- 角色陪伴区（所有状态反应统一呈现） -->
+    <section class="mascot-stage" aria-live="polite">
+      <div id="speech-bubble" class="speech-bubble">
+        <span id="bubble-text"></span>
+      </div>
+      <div class="mascot-wrap">
+        <div id="star-burst" class="star-burst" aria-hidden="true">
+          <span>✦</span><span>★</span><span>✦</span><span>★</span>
+          <span>✦</span><span>★</span><span>✦</span><span>★</span>
+        </div>
+        <img id="mascot-img" class="mascot-img" src="../assets/sprite/happy.png" alt="菠大炮" />
+      </div>
+      <div class="streak-pills">
+        <span class="pill" id="pill-streak"></span>
+        <span class="pill pill-green" id="pill-month"></span>
+      </div>
+    </section>
+
+    <!-- 导航标签：一屏一事 -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="today" role="tab" aria-selected="true" id="t-tabToday">今日记录</button>
+      <button class="tab-btn" data-tab="calendar" role="tab" aria-selected="false" id="t-tabCalendar">好运月历</button>
+      <button class="tab-btn" data-tab="gifts" role="tab" aria-selected="false" id="t-tabGifts">礼物罐</button>
+    </nav>
+
+    <!-- 视图 1：今日记录（含空白画面） -->
+    <main id="view-today" class="view active">
+      <!-- 空白画面：没有任何数据时展示 -->
+      <div id="empty-state" class="card empty-card hidden">
+        <p id="t-emptyHint" class="empty-hint"></p>
+        <button id="btn-first-step" class="primary-btn" type="button"></button>
+      </div>
+
+      <!-- 记录卡片 -->
+      <div id="record-panel" class="card">
+        <div class="date-row">
+          <span id="today-date-label" class="date-label"></span>
+          <span id="today-status-badge" class="status-badge"></span>
+        </div>
+
+        <label class="field-label" id="t-pickMood">选一个此刻心情印章</label>
+        <div id="mood-grid" class="mood-grid" role="radiogroup"></div>
+
+        <div class="label-row">
+          <label class="field-label" for="diary-input" id="t-writeLabel">今天想分享的一件小事</label>
+          <span id="char-count" class="char-count">0/140</span>
+        </div>
+        <textarea id="diary-input" class="diary-input" rows="3" maxlength="140"></textarea>
+
+        <div class="prompt-chips" id="prompt-chips"></div>
+
+        <div class="action-row">
+          <button id="btn-save" class="primary-btn" type="button"></button>
+          <button id="btn-share-card" class="secondary-btn" type="button"></button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 视图 2：好运月历 -->
+    <section id="view-calendar" class="view hidden">
+      <div class="card">
+        <div class="cal-header">
+          <button id="cal-prev" class="icon-btn" type="button" aria-label="上个月">‹</button>
+          <h2 id="cal-month-title" class="cal-title"></h2>
+          <button id="cal-next" class="icon-btn" type="button" aria-label="下个月">›</button>
+        </div>
+        <div id="cal-goal-banner" class="goal-banner"></div>
+        <div id="cal-weekdays" class="cal-weekdays"></div>
+        <div id="cal-grid" class="cal-grid"></div>
+        <div id="cal-detail" class="cal-detail hidden"></div>
+      </div>
+    </section>
+
+    <!-- 视图 3：礼物罐 -->
+    <section id="view-gifts" class="view hidden">
+      <div class="card">
+        <h2 id="t-giftTitle" class="section-title"></h2>
+        <p id="t-giftSub" class="section-sub"></p>
+        <div id="gift-grid" class="gift-grid"></div>
+      </div>
+    </section>
+
+    <!-- 底部隐私声明 -->
+    <footer class="app-footer">
+      <p id="t-privacyNote"></p>
+    </footer>
+  </div>
+
+  <!-- 第一次访问：3 张自我介绍卡弹窗 -->
+  <div id="intro-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="intro-dots" id="intro-dots"></div>
+      <div class="intro-img-wrap">
+        <img id="intro-img" src="../assets/sprite/pose-share.png" alt="菠大炮" />
+      </div>
+      <h2 id="intro-title" class="intro-title"></h2>
+      <p id="intro-desc" class="intro-desc"></p>
+      <div class="intro-actions">
+        <button id="btn-intro-skip" class="ghost-btn" type="button"></button>
+        <button id="btn-intro-next" class="primary-btn" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏 Canvas 用于导出 1080×1350 结果卡 -->
+  <canvas id="share-canvas" width="1080" height="1350" class="hidden"></canvas>
+
+  <script src="./app.js"></script>
+</body>
+</html>

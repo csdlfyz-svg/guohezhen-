@@ -13,7 +13,7 @@ import {
   hideToast,
   iconSvg,
   escapeHtml
-} from './store.js?v=5';
+} from './store.js?v=9';
 
 const navMount = document.getElementById('room-nav');
 const mainMount = document.getElementById('room-main');
@@ -276,7 +276,7 @@ function renderMain(char) {
       </section>
 
       <!-- 串门导航：上一间 / 下一间 + 8位邻居快捷条 -->
-      <section class="room-neighbors">
+      <section class="room-neighbors town-room-neighbors">
         <div>
           <span class="section-kicker">
             <span class="section-kicker__dot section-kicker__dot--moss" aria-hidden="true"></span>
@@ -296,7 +296,7 @@ function renderMain(char) {
           </button>
         </div>
 
-        <div class="neighbor-dock" aria-label="其他角色房间">
+        <div class="neighbor-dock town-room-neighbor-grid" aria-label="其他角色房间">
           ${neighborsHtml}
         </div>
       </section>

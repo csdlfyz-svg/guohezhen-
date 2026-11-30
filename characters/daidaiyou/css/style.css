@@ -2206,14 +2206,16 @@ body.yuzu-atelier {
     padding: 18px 16px;
   }
   .folder-tabs-bar {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
   }
   .folder-tab-btn {
-    padding: 6px 2px;
+    flex: 0 0 calc(25% - 5px);
+    padding: 6px 4px;
     gap: 3px;
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     min-height: 38px;
     border-radius: 11px;
   }
@@ -2380,5 +2382,345 @@ body.yuzu-atelier {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================= 道具与实体周边概念展柜（100% 复用变量，零硬编码色） ================= */
+.ddy-prop-card {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.ddy-prop-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ddy-prop-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-warm);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.16s ease;
+}
+
+.ddy-prop-stage:hover {
+  transform: translateY(-2px);
+  border-color: var(--sub);
+}
+
+.ddy-prop-stage img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.ddy-prop-stage.is-pop,
+.ddy-prop-bubble.is-pop {
+  animation: ddyPropPop 0.34s ease;
+}
+
+@keyframes ddyPropPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.022); }
+  100% { transform: scale(1); }
+}
+
+.ddy-prop-tap-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--sub-deep);
+  color: var(--surface);
+  font-size: 0.76rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+
+.ddy-prop-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: var(--main-soft);
+  border: 1.5px solid var(--border);
+}
+
+.ddy-prop-bubble-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+  border: 1.5px solid var(--main-deep);
+  flex-shrink: 0;
+}
+
+.ddy-prop-bubble-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ddy-prop-bubble-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--sub-deep);
+  margin-bottom: 3px;
+}
+
+.ddy-prop-bubble-count {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.ddy-prop-bubble-text {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.ddy-prop-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ddy-showcase-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ddy-badge-leaf,
+.ddy-badge-honey {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.ddy-badge-leaf {
+  background: var(--sub-soft);
+  color: var(--sub-deep);
+  border: 1px solid var(--sub);
+}
+
+.ddy-badge-honey {
+  background: var(--main-soft);
+  color: var(--text);
+  border: 1px solid var(--main-deep);
+}
+
+.ddy-code-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.ddy-showcase-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.ddy-showcase-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--text-muted);
+}
+
+.ddy-spec-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.ddy-spec-item {
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+}
+
+.ddy-spec-item dt {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--sub-deep);
+  margin-bottom: 2px;
+}
+
+.ddy-spec-item dd {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ddy-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.ddy-merch-banner {
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--main-soft);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.ddy-merch-heading {
+  margin: 8px 0 4px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.ddy-merch-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.ddy-merch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ddy-merch-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ddy-merch-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.ddy-merch-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-bottom: 1.5px solid var(--border);
+  background: var(--surface-warm);
+  cursor: zoom-in;
+}
+
+.ddy-merch-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.ddy-merch-num {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  color: var(--surface);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.ddy-merch-noncomm {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sub-soft);
+  border: 1px solid var(--sub);
+  color: var(--sub-deep);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.ddy-merch-body {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ddy-merch-body h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.ddy-merch-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+}
+
+.ddy-spec-grid--compact {
+  margin-top: auto;
+}
+
+@media (max-width: 820px) {
+  .ddy-prop-card,
+  .ddy-merch-grid {
+    grid-template-columns: 1fr;
   }
 }

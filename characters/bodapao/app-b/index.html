@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4B400" />
+  <title>阳光幸运一签 · 菠大炮</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">🍀</span>
+        <div>
+          <h1 id="t-appTitle" class="brand-title">阳光幸运一签</h1>
+          <p id="t-appSub" class="brand-sub">菠大炮 · 阳光幸运星</p>
+        </div>
+      </div>
+      <button id="btn-lang" class="lang-btn" type="button">한국어</button>
+    </header>
+
+    <!-- 角色陪伴台 -->
+    <section class="mascot-stage" aria-live="polite">
+      <div class="speech-bubble">
+        <span id="bubble-text"></span>
+      </div>
+      <div class="mascot-wrap">
+        <div id="star-burst" class="star-burst" aria-hidden="true">
+          <span>✦</span><span>★</span><span>✦</span><span>★</span>
+          <span>✦</span><span>★</span><span>✦</span><span>★</span>
+        </div>
+        <img id="mascot-img" class="mascot-img" src="../assets/sprite/happy.png" alt="菠大炮" />
+      </div>
+    </section>
+
+    <!-- 功能切换：每日一签 / 幸运转盘 -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="fortune" role="tab" aria-selected="true" id="t-tabFortune">今日幸运签</button>
+      <button class="tab-btn" data-tab="wheel" role="tab" aria-selected="false" id="t-tabWheel">菠萝小转盘</button>
+    </nav>
+
+    <!-- 视图 1：今日一签（同天固定结果） -->
+    <main id="view-fortune" class="view">
+      <div class="card fortune-card">
+        <div class="date-row">
+          <span id="fortune-date" class="date-label"></span>
+          <span id="fortune-tier-badge" class="tier-badge"></span>
+        </div>
+
+        <!-- 未抽签前：摇晃签卡 -->
+        <div id="fortune-unopened" class="unopened-box">
+          <button id="btn-draw" class="oracle-tile" type="button">
+            <span class="tile-emoji">🍍✨</span>
+            <span id="t-drawPrompt" class="tile-title">点一下，抽今日阳光幸运签</span>
+            <span id="t-drawRule" class="tile-sub">每天一签，同一天结果固定哦</span>
+          </button>
+        </div>
+
+        <!-- 抽签后：结果展示 -->
+        <div id="fortune-opened" class="opened-box hidden">
+          <div class="result-pill" id="result-type-label"></div>
+          <p id="result-text" class="result-text"></p>
+          <div class="lucky-meta">
+            <span id="lucky-item"></span>
+          </div>
+          <button id="btn-save-card" class="secondary-btn" type="button"></button>
+        </div>
+
+        <p id="t-disclaimer" class="disclaimer"></p>
+      </div>
+    </main>
+
+    <!-- 视图 2：午饭/行动转盘（3 秒减速停下 + 可编辑保存） -->
+    <section id="view-wheel" class="view hidden">
+      <div class="card wheel-card">
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true">▼</div>
+          <canvas id="wheel-canvas" width="560" height="560"></canvas>
+        </div>
+
+        <div id="wheel-result-box" class="wheel-result hidden">
+          <span id="wheel-result-label"></span>
+        </div>
+
+        <div class="wheel-actions">
+          <button id="btn-spin" class="primary-btn" type="button"></button>
+          <button id="btn-edit-menu" class="ghost-btn" type="button"></button>
+        </div>
+
+        <div id="menu-editor" class="menu-editor hidden">
+          <p id="t-editHint" class="edit-hint"></p>
+          <div id="menu-inputs" class="menu-inputs"></div>
+          <div class="editor-btns">
+            <button id="btn-reset-menu" class="ghost-btn" type="button"></button>
+            <button id="btn-save-menu" class="primary-btn" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p id="t-privacyNote"></p>
+    </footer>
+  </div>
+
+  <canvas id="share-canvas" width="1080" height="1350" class="hidden"></canvas>
+  <script src="./app.js"></script>
+</body>
+</html>

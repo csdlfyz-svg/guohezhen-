@@ -381,11 +381,11 @@ body.sxj-page main {
   color: var(--sxj-muted);
 }
 
-/* ================= 5 标签常驻切换条 ================= */
+/* ================= 7 标签常驻切换条 ================= */
 .sxj-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
   margin: 22px 0 20px;
   padding: 6px;
   border-radius: 22px;
@@ -1059,9 +1059,14 @@ body.sxj-page main {
     justify-content: center;
   }
   .sxj-tabs {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 5px;
-    padding: 5px;
+    padding: 6px;
+  }
+  .sxj-tab-btn {
+    flex: 0 0 calc(25% - 5px);
   }
   .sxj-profile-grid,
   .sxj-apps-grid,
@@ -1138,5 +1143,276 @@ body.sxj-page main {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================= 道具与实体周边概念展柜（100% --sxj-* 令牌） ================= */
+.sxj-prop-card {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.sxj-prop-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sxj-prop-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1.5px solid var(--sxj-line-strong);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--sxj-paper-soft);
+  box-shadow: var(--sxj-shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.16s ease;
+}
+
+.sxj-prop-stage:hover {
+  transform: translateY(-2px);
+  border-color: var(--sxj-green);
+}
+
+.sxj-prop-stage img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.sxj-prop-stage.is-pop,
+.sxj-prop-bubble.is-pop {
+  animation: sxjPropPop 0.34s ease;
+}
+
+@keyframes sxjPropPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.022); }
+  100% { transform: scale(1); }
+}
+
+.sxj-prop-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 18px;
+  background: var(--sxj-grad-quote);
+  border: 1.5px solid var(--sxj-line);
+}
+
+.sxj-prop-bubble-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--sxj-green);
+  background: var(--sxj-paper);
+  flex-shrink: 0;
+}
+
+.sxj-prop-bubble-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sxj-prop-bubble-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--sxj-deep);
+  margin-bottom: 3px;
+}
+
+.sxj-prop-bubble-count {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--sxj-paper);
+  border: 1px solid var(--sxj-line);
+  font-size: 0.7rem;
+  color: var(--sxj-muted);
+}
+
+.sxj-prop-bubble-text {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--sxj-ink);
+}
+
+.sxj-prop-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sxj-spec-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.sxj-spec-item {
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--sxj-paper-soft);
+  border: 1px solid var(--sxj-line);
+}
+
+.sxj-spec-item dt {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--sxj-deep);
+  margin-bottom: 2px;
+}
+
+.sxj-spec-item dd {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--sxj-ink);
+}
+
+.sxj-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sxj-showcase-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sxj-tag--gold {
+  background: var(--sxj-gold-soft);
+  border-color: var(--sxj-gold);
+  color: var(--sxj-gold-ink);
+}
+
+.sxj-merch-banner {
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  border-radius: 22px;
+  background: var(--sxj-paper-warm);
+  border: 1.5px solid var(--sxj-line);
+  box-shadow: var(--sxj-shadow-sm);
+}
+
+.sxj-merch-heading {
+  margin: 8px 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--sxj-ink);
+}
+
+.sxj-merch-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sxj-ink-soft);
+}
+
+.sxj-merch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sxj-merch-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.sxj-merch-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-bottom: 1.5px solid var(--sxj-line);
+  background: var(--sxj-paper-soft);
+  cursor: zoom-in;
+}
+
+.sxj-merch-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.sxj-merch-num {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sxj-deep);
+  color: var(--sxj-ink-on-deep);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.sxj-merch-noncomm {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sxj-gold-soft);
+  border: 1px solid var(--sxj-gold);
+  color: var(--sxj-gold-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.sxj-merch-body {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sxj-merch-body h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--sxj-ink);
+}
+
+.sxj-merch-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--sxj-ink-soft);
+}
+
+.sxj-spec-grid--compact {
+  margin-top: auto;
+}
+
+@media (max-width: 820px) {
+  .sxj-prop-card,
+  .sxj-merch-grid {
+    grid-template-columns: 1fr;
   }
 }

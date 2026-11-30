@@ -1,0 +1,25 @@
+{
+  "name": "JOGEE 园 · 조지 포도밭",
+  "short_name": "JOGEE 园",
+  "description": "甜甜的认真派 JOGEE 的手机主屏 PWA 应用：葡萄园打卡 + 接葡萄小游戏",
+  "start_url": "./index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#6B469C",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

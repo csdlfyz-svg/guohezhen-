@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "id": "bag",
+      "name": { "zh": "小小白菜背包", "ko": "작은 배추 가방" },
+      "img": "assets/prop-bag.png",
+      "story": {
+        "zh": "出门必带。看起来只是一颗普通白菜，其实是最重要的守护道具。",
+        "ko": "외출할 때 꼭 챙겨요. 평범한 배추 같지만 제일 중요한 수호 도구예요."
+      },
+      "reaction": {
+        "expression": "joy",
+        "line": { "zh": "背得动，也护得住！", "ko": "메고 갈 수도, 지킬 수도 있어!" }
+      },
+      "special": {
+        "expression": "surprise",
+        "line": { "zh": "白菜，变大吧！", "ko": "배추야, 커져라!" }
+      },
+      "representative": true
+    },
+    {
+      "id": "cap",
+      "name": { "zh": "草莓叶子帽", "ko": "딸기 잎 모자" },
+      "img": "assets/prop-cap.png",
+      "story": {
+        "zh": "从第一颗草莓上摘下来的叶子。戴歪了也不许笑，扶正了才出门。",
+        "ko": "첫 딸기에서 딴 잎. 삐뚤어져도 웃으면 안 되고, 바로 쓴 다음에 나가요."
+      },
+      "reaction": {
+        "expression": "shy",
+        "line": { "zh": "别笑，我知道歪了。", "ko": "웃지 마, 삐뚤어진 거 알아." }
+      },
+      "special": {
+        "expression": "joy",
+        "line": { "zh": "帽子扶正，出发！", "ko": "모자 바로 쓰고 출발!" }
+      },
+      "representative": false
+    },
+    {
+      "id": "boots",
+      "name": { "zh": "红色靴子", "ko": "빨간 장화" },
+      "img": "assets/prop-boots.png",
+      "story": {
+        "zh": "鞋底磨得最快的一双。跑起来不会摔，踩水也不怕。",
+        "ko": "밑창이 제일 빨리 닳은 신발. 뛰어도 안 넘어지고 물도 무서워하지 않아요."
+      },
+      "reaction": {
+        "expression": "neutral",
+        "line": { "zh": "跑起来才不会摔。", "ko": "뛰어야 안 넘어져." }
+      },
+      "special": {
+        "expression": "joy",
+        "line": { "zh": "踩水花，交朋友！", "ko": "물튀기며 친구 만들기!" }
+      },
+      "representative": false
+    }
+  ],
+  "emptySlot": {
+    "zh": "等有了新道具，就摆到这里。",
+    "ko": "새 소품이 생기면 여기에 놓을 거예요."
+  }
+}

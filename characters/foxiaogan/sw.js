@@ -1,12 +1,17 @@
-const CACHE_NAME = 'foshou-room-v25';
+const CACHE_NAME = 'foshou-room-v29';
 const ASSETS = [
   './',
   './index.html',
-  '../../css/common.css?v=25',
-  './style.css?v=25',
-  './room.js?v=25',
+  '../../css/common.css?v=9',
+  './style.css?v=28',
+  './room.js?v=29',
   './manifest.json',
   './follow/walker.js?v=25',
+  './assets/showcase/merch-glass-cup.jpg',
+  './assets/showcase/merch-sachet.jpg',
+  './assets/showcase/merch-wallpaper-phone.jpg',
+  './assets/showcase/merch-wallpaper-desktop.jpg',
+  './assets/showcase/prop-teacup.jpg',
   './assets/sprite/idle.png',
   './assets/sprite/walk.png',
   './assets/sprite/sleep.png',

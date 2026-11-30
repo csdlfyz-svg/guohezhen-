@@ -9,7 +9,7 @@ import {
   showToast,
   iconSvg,
   escapeHtml
-} from './store.js?v=5';
+} from './store.js?v=9';
 
 const mount = document.getElementById('footer');
 let teamData = null;

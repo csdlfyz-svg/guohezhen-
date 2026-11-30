@@ -41,6 +41,75 @@
     tabStickers: { zh: '表情', ko: '표정' },
     tabShorts: { zh: '视频', ko: '숏폼' },
     tabComics: { zh: '漫画', ko: '만화' },
+    tabProps: { zh: '道具', ko: '소품' },
+    tabMerch: { zh: '周边', ko: '굿즈' },
+    propTapAria: { zh: '轻点手捧叶纹玻璃茶杯听佛小柑说一句', ko: '나뭇잎 유리 찻잔을 눌러 불소감의 한마디 듣기' },
+    propTapHint: { zh: '点道具听一句彩蛋', ko: '소품 눌러 한마디 듣기' },
+    propBubbleSpeaker: { zh: '佛小柑轻声说', ko: '불소감의 한마디' },
+    propBadge: { zh: '随身道具 · 01', ko: '전용 소품 · 01' },
+    propTitle: { zh: '手捧叶纹玻璃茶杯', ko: '나뭇잎 유리 찻잔' },
+    propDesc: {
+      zh: '佛小柑走遍果核镇永远捧在掌心的透明小茶杯。杯壁印着一片刚摘下的嫩绿柑橘叶，杯里常年盛着温热透亮的安神花草茶，只要凑近闻到那缕柑橘清香，紧绷了一整天的心就会慢慢松开。',
+      ko: '불소감이 과핵진을 거닐며 늘 손에 들고 다니는 투명한 작은 찻잔입니다. 유리 표면에 초록 잎사귀 무늬가 그려져 있고, 늘 60°C의 따뜻한 허브차가 담겨 있어 곁에 앉기만 해도 마음이 차분해져요.',
+    },
+    propSpec1Label: { zh: '常驻据点', ko: '상주 거점' },
+    propSpec1Val: { zh: '风车茶坡 · 晒茶木台', ko: '풍차 차 언덕 · 차 건조 테이블' },
+    propSpec2Label: { zh: '使用习惯', ko: '사용 습관' },
+    propSpec2Val: { zh: '把晒干的烦恼橘皮泡进 60°C 温水', ko: '말린 고민 껍질을 60°C 미지근한 물에 우리기' },
+    propSpec3Label: { zh: '奇妙回响', ko: '신비한 효과' },
+    propSpec3Val: { zh: '在他身边喝完半杯就会感到宁静', ko: '곁에서 반 잔만 마셔도 마음이 고요해짐' },
+    propPokeBtn: { zh: '轻敲茶杯听一句', ko: '찻잔 톡톡 두드리기' },
+    showcaseZoomBtn: { zh: '大图细看', ko: '크게 보기' },
+    merchNoticeBadge: { zh: '概念展示 · 不售卖', ko: '컨셉 전시 · 비매품' },
+    merchNonCommPill: { zh: '仅展示 · 非卖品', ko: '전시 전용 · 비매품' },
+    merchWallpaperPill: { zh: '高清壁纸 · 非卖品', ko: '고화질 배경 · 비매품' },
+    merchSectionTitle: { zh: '风车茶坡 · 周边概念与壁纸展柜', ko: '풍차 차 언덕 · 굿즈·배경화면 쇼케이스' },
+    merchSectionSub: {
+      zh: '以下为佛小柑世界观衍生实物提案与免费高清壁纸，仅作工艺与视觉陈列，不设价格亦不开放售卖。',
+      ko: '불소감의 세계관을 담은 굿즈 컨셉과 무료 고화질 배경화면입니다. 전시 전용이며 판매하지 않습니다.',
+    },
+    specMaterialLabel: { zh: '概念材质', ko: '컨셉 소재' },
+    specSizeLabel: { zh: '参考尺寸', ko: '참고 규격' },
+    specCraftLabel: { zh: '工艺亮点', ko: '제작 포인트' },
+    specFormatLabel: { zh: '画面规格', ko: '화면 규격' },
+    specSceneLabel: { zh: '适用场景', ko: '추천 용도' },
+    specDetailLabel: { zh: '画面细节', ko: '디테일 포인트' },
+    saveConceptBtn: { zh: '保存概念图', ko: '컨셉 이미지 저장' },
+    saveWallpaperBtn: { zh: '保存高清壁纸', ko: '고화질 배경 저장' },
+    savePhoneWallpaperBtn: { zh: '保存手机壁纸', ko: '모바일 배경 저장' },
+    saveDesktopWallpaperBtn: { zh: '保存电脑壁纸', ko: 'PC 배경 저장' },
+    merch1Title: { zh: '佛小柑玻璃叶纹茶杯', ko: '불소감 나뭇잎 유리 찻잔' },
+    merch1Desc: {
+      zh: '复刻佛小柑掌心温茶杯的通透质感，搭配手工刻画的柑橘枝叶纹与天然竹制杯垫，随杯构想一枚金佛手造型小茶漏。',
+      ko: '불소감의 손바닥 찻잔 질감을 그대로 살린 내열 유리컵. 에칭 감귤 잎 무늬와 대나무 코스터, 황금 불수감 차 거름망 구성을 더했어요.',
+    },
+    merch1Mat: { zh: '高硼硅耐热玻璃 · 天然竹垫', ko: '내열 붕규산 유리 · 천연 대나무 코스터' },
+    merch1Size: { zh: '约 260 ml · 杯高 8.5 cm', ko: '약 260 ml · 높이 8.5 cm' },
+    merch1Craft: { zh: '釉彩柑橘叶纹与柔和暖金描口', ko: '감귤 나뭇잎 에칭 & 은은한 골드 림 마감' },
+    merch2Title: { zh: '天然柑橘香囊', ko: '천연 시트러스 향낭' },
+    merch2Desc: {
+      zh: '以原色水洗棉麻缝制的随身小香袋，内填日晒佛手干片与安神草本，可挂在书桌灯旁、衣柜或通勤帆布包侧。',
+      ko: '워싱 코튼 린넨으로 지은 휴대용 미니 향낭. 햇볕에 말린 불수감 껍질과 허브를 담아 책상이나 가방에 걸어둘 수 있어요.',
+    },
+    merch2Mat: { zh: '水洗棉麻 · 干佛手片 · 原木珠', ko: '워싱 면린넨 · 건조 불수감 · 원목 비즈' },
+    merch2Size: { zh: '约 9 × 12 cm（手掌便携款）', ko: '약 9 × 12 cm (휴대용 미니 사이즈)' },
+    merch2Craft: { zh: '立体丝线柑橘刺绣 + 编织金抽绳', ko: '입체 감귤 자수 + 골드 브레이드 스트링' },
+    merch3Title: { zh: '手机竖屏壁纸 · 风车茶坡晨光', ko: '모바일 세로 배경화면 · 풍차 언덕 아침' },
+    merch3Desc: {
+      zh: '风车茶坡晒茶木台上的笑眼佛小柑，顶部预留温柔晨雾留白，适配手机锁屏时钟与桌面小组件。',
+      ko: '풍차 차 언덕 나무 테라스에서 웃는 불소감 세로 배경화면이에요. 상단 여백이 넉넉해 잠금 화면 시계와 잘 어울려요.',
+    },
+    merch3Format: { zh: '1080 × 1920 px · 9:16 竖屏', ko: '1080 × 1920 px · 9:16 세로형' },
+    merch3Scene: { zh: '手机锁屏 · 主屏幕壁纸', ko: '스마트폰 잠금화면 · 홈 화면' },
+    merch3Detail: { zh: '笑眼抱温茶 · 晒茶竹匾 · 叶翼双风车', ko: '웃는 찻잔 포즈 · 건조 불수감 채반 · 잎사귀 풍차' },
+    merch4Title: { zh: '电脑横屏壁纸 · 风车茶坡全景', ko: '데스크톱 가로 배경화면 · 풍차 언덕 전경' },
+    merch4Desc: {
+      zh: '宽幅呈现阳光茶坡、绿叶双风车、暖瓷茶壶与柑橘花叶，画面左侧预留宁静草坡与晨光留白，摆放桌面图标不遮挡主体。',
+      ko: '따스한 풍차 언덕, 잎사귀 풍차, 백자 주전자를 담은 와이드 배경화면이에요. 왼쪽 여백 덕분에 바탕화면 아이콘이 깔끔하게 보여요.',
+    },
+    merch4Format: { zh: '1920 × 1080 px · 16:9 横屏', ko: '1920 × 1080 px · 16:9 가로형' },
+    merch4Scene: { zh: '电脑桌面 · 平板横屏壁纸', ko: 'PC 바탕화면 · 태블릿 가로 화면' },
+    merch4Detail: { zh: '静候端茶 · 暖心白瓷壶 · 左侧图标留白', ko: '고요한 티타임 · 백자 주전자 · 좌측 여백 구성' },
     tabProfile: { zh: '角色', ko: '캐릭터' },
     stickerPackBadge: { zh: '表情包 · 24 款', ko: '이모티콘 · 24종' },
     stickerPackTitle: { zh: '佛小柑日常表情包', ko: '불소감 일상 이모티콘' },
@@ -219,8 +288,8 @@
     bondsBadge: { zh: '茶缘手账', ko: '이웃 차 일기' },
     bondsTitle: { zh: '茶坡上的常客邻居', ko: '차 언덕의 단골 이웃들' },
     bondsLead: {
-      zh: '风车茶坡永远为邻居温着一壶茶，点任意一位就能去对方房间串门。',
-      ko: '풍차 차 언덕은 언제나 이웃을 위해 차를 데워 둬요. 이웃을 눌러 방에 놀러 가 보세요.',
+      zh: '风车茶坡永远为邻居温着一壶茶，记着常来歇脚的几位老茶友。',
+      ko: '풍차 차 언덕은 언제나 이웃을 위해 차를 데워 둬요. 자주 쉬어 가는 단골 차 친구들을 기록해 두었어요.',
     },
     bond1Name: { zh: '呆呆柚 · 溪畔木桥', ko: '멍멍유 · 시냇가 나무다리' },
     bond1Desc: {
@@ -462,6 +531,60 @@
     { file: '24_back', cat: 'pose', zh: '背面', ko: '뒷모습', qzh: '背影也是一颗完美的金佛手！', qko: '뒷모습도 완벽한 황금 불수감!' },
   ];
 
+  const PROP_QUOTES = [
+    {
+      zh: '「60°C 温水慢慢泡出来的佛手柑茶最香啦，先润润喉再继续忙吧～」',
+      ko: '“60°C 미지근한 물로 천천히 우린 불수감 차가 제일 향긋해요, 목 좀 축이고 하세요~”',
+    },
+    {
+      zh: '「把皱巴巴的烦恼写在干橘皮上晒一晒，泡进杯里就变成清甜茶香咯。」',
+      ko: '“구겨진 고민은 말린 껍질에 적어 햇볕에 말리면 향긋한 차가 된답니다.”',
+    },
+    {
+      zh: '「玻璃杯太冰可不行，我喜欢握在手心里刚刚好暖手的那一度。」',
+      ko: '“차가운 컵은 질색이에요! 두 손에 감쌌을 때 딱 기분 좋게 따뜻한 온도가 최고죠.”',
+    },
+    {
+      zh: '「风车转一圈大概三十秒，陪我盯着茶烟発一会儿呆也不会扣分哦。」',
+      ko: '“풍차가 한 바퀴 도는 30초 동안 차 김을 보며 멍때려도 아무 일 안 생겨요~”',
+    },
+  ];
+
+  const MERCH_ITEMS = [
+    {
+      src: './assets/showcase/merch-glass-cup.jpg',
+      titleKey: 'merch1Title',
+      descKey: 'merch1Desc',
+      pillKey: 'merchNonCommPill',
+      downloadLabelKey: 'saveConceptBtn',
+      download: 'foxiaogan-merch-glass-cup.jpg',
+    },
+    {
+      src: './assets/showcase/merch-sachet.jpg',
+      titleKey: 'merch2Title',
+      descKey: 'merch2Desc',
+      pillKey: 'merchNonCommPill',
+      downloadLabelKey: 'saveConceptBtn',
+      download: 'foxiaogan-merch-sachet.jpg',
+    },
+    {
+      src: './assets/showcase/merch-wallpaper-phone.jpg',
+      titleKey: 'merch3Title',
+      descKey: 'merch3Desc',
+      pillKey: 'merchWallpaperPill',
+      downloadLabelKey: 'saveWallpaperBtn',
+      download: 'foxiaogan-wallpaper-phone-1080x1920.jpg',
+    },
+    {
+      src: './assets/showcase/merch-wallpaper-desktop.jpg',
+      titleKey: 'merch4Title',
+      descKey: 'merch4Desc',
+      pillKey: 'merchWallpaperPill',
+      downloadLabelKey: 'saveWallpaperBtn',
+      download: 'foxiaogan-wallpaper-desktop-1920x1080.jpg',
+    },
+  ];
+
   const langSwitchBtns = document.querySelectorAll('[data-fg-lang]');
   const installBtn = document.getElementById('installBtn');
   const timeGreeting = document.getElementById('timeGreeting');
@@ -482,6 +605,14 @@
   const panelShorts = document.getElementById('panel-shorts');
   const panelComics = document.getElementById('panel-comics');
   const panelProfile = document.getElementById('panel-profile');
+  const panelProps = document.getElementById('panel-props');
+  const panelMerch = document.getElementById('panel-merch');
+  const propStageBtn = document.getElementById('propStageBtn');
+  const propPokeBtn = document.getElementById('propPokeBtn');
+  const propZoomBtn = document.getElementById('propZoomBtn');
+  const propBubbleBox = document.getElementById('propBubbleBox');
+  const propQuoteText = document.getElementById('propQuoteText');
+  const propQuoteCount = document.getElementById('propQuoteCount');
   const stickerGrid = document.getElementById('stickerGrid');
   const stickerFilterBtns = document.querySelectorAll('[data-sticker-filter]');
   const openSheetBtn = document.getElementById('openSheetBtn');
@@ -542,9 +673,10 @@
 
   let activeTab = 'profile';
   let activeStickerFilter = 'all';
-  let lightboxState = { mode: null, comicNum: null, stickerIndex: 0 };
+  let lightboxState = { mode: null, comicNum: null, stickerIndex: 0, merchIndex: 0 };
   let selectedExpr = 'base';
   let patIndex = 0;
+  let propQuoteIdx = 0;
   let pickedStickerIndex = 7;
   let toastTimer = null;
   let timerTotalSec = 30;
@@ -857,6 +989,28 @@
         openStickerLightbox(lightboxState.stickerIndex);
       } else if (lightboxState.mode === 'sheet') {
         openSheetLightbox();
+      } else if (lightboxState.mode === 'prop') {
+        openPropLightbox();
+      } else if (lightboxState.mode === 'merch') {
+        openMerchLightbox(lightboxState.merchIndex);
+      }
+    }
+  }
+
+  function renderPropQuote(animate) {
+    const q = PROP_QUOTES[propQuoteIdx % PROP_QUOTES.length];
+    if (propQuoteText) propQuoteText.textContent = q[lang];
+    if (propQuoteCount) propQuoteCount.textContent = `${(propQuoteIdx % PROP_QUOTES.length) + 1} / ${PROP_QUOTES.length}`;
+    if (animate) {
+      if (propStageBtn) {
+        propStageBtn.classList.remove('is-pop');
+        void propStageBtn.offsetWidth;
+        propStageBtn.classList.add('is-pop');
+      }
+      if (propBubbleBox) {
+        propBubbleBox.classList.remove('is-pop');
+        void propBubbleBox.offsetWidth;
+        propBubbleBox.classList.add('is-pop');
       }
     }
   }
@@ -890,6 +1044,7 @@
     renderExprGrid();
     renderPickedSticker(false);
     renderStickerGrid();
+    renderPropQuote(false);
     renderTeaTimer();
     syncShortsLanguage();
     syncComicsLanguage();
@@ -922,6 +1077,8 @@
       if (panelStickers) panelStickers.classList.toggle('hidden', tab !== 'stickers');
       if (panelShorts) panelShorts.classList.toggle('hidden', tab !== 'shorts');
       if (panelComics) panelComics.classList.toggle('hidden', tab !== 'comics');
+      if (panelProps) panelProps.classList.toggle('hidden', tab !== 'props');
+      if (panelMerch) panelMerch.classList.toggle('hidden', tab !== 'merch');
       panelProfile.classList.toggle('hidden', tab !== 'profile');
 
       ALL_SHORT_VIDEOS.forEach((vid, idx) => {
@@ -1196,7 +1353,7 @@
     };
     const title = (titleMap[safeNum] || TEXT.comic1Title)[lang];
     const src = `./comics/comic0${safeNum}-${suffix}.jpg`;
-    lightboxState = { mode: 'comic', comicNum: safeNum, stickerIndex: 0 };
+    lightboxState = { mode: 'comic', comicNum: safeNum, stickerIndex: 0, merchIndex: 0 };
     if (lightboxMediaWrap) lightboxMediaWrap.classList.remove('is-sticker');
     if (lightboxImg) {
       lightboxImg.src = src;
@@ -1209,12 +1366,14 @@
       lbDownloadBtn.setAttribute('download', `foxiaogan-comic0${safeNum}-${suffix}.jpg`);
     }
     if (lbDownloadLabel) lbDownloadLabel.textContent = TEXT.downloadComic[lang];
+    if (lbPrevBtn) lbPrevBtn.classList.remove('hidden');
+    if (lbNextBtn) lbNextBtn.classList.remove('hidden');
     if (lightboxStickerControls) lightboxStickerControls.classList.remove('hidden');
     showLightboxModal();
   }
 
   function openSheetLightbox() {
-    lightboxState = { mode: 'sheet', comicNum: null, stickerIndex: 0 };
+    lightboxState = { mode: 'sheet', comicNum: null, stickerIndex: 0, merchIndex: 0 };
     if (lightboxMediaWrap) lightboxMediaWrap.classList.remove('is-sticker');
     if (lightboxImg) {
       lightboxImg.src = './assets/stickers/sheet.jpg';
@@ -1230,7 +1389,7 @@
     const safeIdx = ((index % STICKERS.length) + STICKERS.length) % STICKERS.length;
     const st = STICKERS[safeIdx];
     const src = `./assets/stickers/${st.file}.png`;
-    lightboxState = { mode: 'sticker', comicNum: null, stickerIndex: safeIdx };
+    lightboxState = { mode: 'sticker', comicNum: null, stickerIndex: safeIdx, merchIndex: 0 };
     if (lightboxMediaWrap) lightboxMediaWrap.classList.add('is-sticker');
     if (lightboxImg) {
       lightboxImg.src = src;
@@ -1248,6 +1407,62 @@
       lbDownloadBtn.setAttribute('download', `foxiaogan-${st.file}.png`);
     }
     if (lbDownloadLabel) lbDownloadLabel.textContent = TEXT.downloadSingleSticker[lang];
+    if (lbPrevBtn) lbPrevBtn.classList.remove('hidden');
+    if (lbNextBtn) lbNextBtn.classList.remove('hidden');
+    if (lightboxStickerControls) lightboxStickerControls.classList.remove('hidden');
+    showLightboxModal();
+  }
+
+  function openPropLightbox() {
+    const q = PROP_QUOTES[propQuoteIdx % PROP_QUOTES.length];
+    lightboxState = { mode: 'prop', comicNum: null, stickerIndex: 0, merchIndex: 0 };
+    if (lightboxMediaWrap) lightboxMediaWrap.classList.remove('is-sticker');
+    if (lightboxImg) {
+      lightboxImg.src = './assets/showcase/prop-teacup.jpg?v=2';
+      lightboxImg.alt = TEXT.propTitle[lang];
+    }
+    if (lightboxCaption) lightboxCaption.textContent = `${TEXT.propTitle[lang]} · ${TEXT.propBadge[lang]}`;
+    if (lightboxQuote) {
+      lightboxQuote.textContent = q[lang];
+      lightboxQuote.classList.remove('hidden');
+    }
+    if (lbDownloadBtn) {
+      lbDownloadBtn.href = './assets/showcase/prop-teacup.jpg?v=2';
+      lbDownloadBtn.setAttribute('download', 'foxiaogan-prop-teacup.jpg');
+    }
+    if (lbDownloadLabel) lbDownloadLabel.textContent = TEXT.saveConceptBtn[lang];
+    if (lbPrevBtn) lbPrevBtn.classList.add('hidden');
+    if (lbNextBtn) lbNextBtn.classList.add('hidden');
+    if (lightboxStickerControls) lightboxStickerControls.classList.remove('hidden');
+    showLightboxModal();
+  }
+
+  function openMerchLightbox(index) {
+    const safeIdx = ((Number(index) % MERCH_ITEMS.length) + MERCH_ITEMS.length) % MERCH_ITEMS.length;
+    const item = MERCH_ITEMS[safeIdx];
+    const title = TEXT[item.titleKey][lang];
+    const pillText = TEXT[item.pillKey || 'merchNonCommPill'][lang];
+    const dlText = TEXT[item.downloadLabelKey || 'saveConceptBtn'][lang];
+    lightboxState = { mode: 'merch', comicNum: null, stickerIndex: 0, merchIndex: safeIdx };
+    if (lightboxMediaWrap) lightboxMediaWrap.classList.remove('is-sticker');
+    if (lightboxImg) {
+      lightboxImg.src = item.src;
+      lightboxImg.alt = title;
+    }
+    if (lightboxCaption) {
+      lightboxCaption.textContent = `${title} (${safeIdx + 1} / ${MERCH_ITEMS.length}) · ${pillText}`;
+    }
+    if (lightboxQuote) {
+      lightboxQuote.textContent = TEXT[item.descKey][lang];
+      lightboxQuote.classList.remove('hidden');
+    }
+    if (lbDownloadBtn) {
+      lbDownloadBtn.href = item.src;
+      lbDownloadBtn.setAttribute('download', item.download);
+    }
+    if (lbDownloadLabel) lbDownloadLabel.textContent = dlText;
+    if (lbPrevBtn) lbPrevBtn.classList.remove('hidden');
+    if (lbNextBtn) lbNextBtn.classList.remove('hidden');
     if (lightboxStickerControls) lightboxStickerControls.classList.remove('hidden');
     showLightboxModal();
   }
@@ -1257,8 +1472,19 @@
     comicLightbox.classList.add('hidden');
     document.documentElement.classList.remove('lightbox-open');
     document.body.classList.remove('lightbox-open');
-    lightboxState = { mode: null, comicNum: null, stickerIndex: 0 };
+    lightboxState = { mode: null, comicNum: null, stickerIndex: 0, merchIndex: 0 };
   }
+
+  function triggerPropEasterEgg() {
+    propQuoteIdx = (propQuoteIdx + 1) % PROP_QUOTES.length;
+    renderPropQuote(true);
+  }
+  if (propStageBtn) propStageBtn.addEventListener('click', triggerPropEasterEgg);
+  if (propPokeBtn) propPokeBtn.addEventListener('click', triggerPropEasterEgg);
+  if (propZoomBtn) propZoomBtn.addEventListener('click', openPropLightbox);
+  document.querySelectorAll('[data-open-merch]').forEach((btn) => {
+    btn.addEventListener('click', () => openMerchLightbox(btn.getAttribute('data-open-merch')));
+  });
 
   document.querySelectorAll('[data-open-comic]').forEach((btn) => {
     btn.addEventListener('click', () => openComicLightbox(btn.getAttribute('data-open-comic')));
@@ -1269,6 +1495,8 @@
       e.stopPropagation();
       if (lightboxState.mode === 'comic' && lightboxState.comicNum) {
         openComicLightbox(Number(lightboxState.comicNum) - 1);
+      } else if (lightboxState.mode === 'merch') {
+        openMerchLightbox(lightboxState.merchIndex - 1);
       } else {
         openStickerLightbox(lightboxState.stickerIndex - 1);
       }
@@ -1279,6 +1507,8 @@
       e.stopPropagation();
       if (lightboxState.mode === 'comic' && lightboxState.comicNum) {
         openComicLightbox(Number(lightboxState.comicNum) + 1);
+      } else if (lightboxState.mode === 'merch') {
+        openMerchLightbox(lightboxState.merchIndex + 1);
       } else {
         openStickerLightbox(lightboxState.stickerIndex + 1);
       }
@@ -1307,6 +1537,12 @@
       }
       if (lightboxState.mode === 'comic' && lightboxState.comicNum && e.key === 'ArrowRight') {
         openComicLightbox(Number(lightboxState.comicNum) + 1);
+      }
+      if (lightboxState.mode === 'merch' && e.key === 'ArrowLeft') {
+        openMerchLightbox(lightboxState.merchIndex - 1);
+      }
+      if (lightboxState.mode === 'merch' && e.key === 'ArrowRight') {
+        openMerchLightbox(lightboxState.merchIndex + 1);
       }
     }
   });

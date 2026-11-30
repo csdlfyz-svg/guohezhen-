@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#6B469C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="JOGEE 园" />
+  <title>JOGEE 园 · PWA 应用</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="../../../css/common.css?v=9" />
+  <link rel="stylesheet" href="../shared/theme.css" />
+  <style>
+    .pwa-frame-shell {
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    .pwa-top {
+      padding: 10px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    .pwa-body {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow-y: auto;
+    }
+    .pwa-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: var(--bg);
+    }
+    .pwa-overview {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bottom-dock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .dock-btn.active {
+      background: var(--main-soft);
+      color: var(--main-dark);
+    }
+    .install-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .install-steps li + li {
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="pwa-frame-shell">
+    <header class="pwa-top">
+      <a class="brand-pill" href="../index.html" style="box-shadow:none; padding:4px 10px;">
+        <img src="../assets/icons/icon-192.png" alt="JOGEE" />
+        <span data-t="pwaName">JOGEE 园 · PWA</span>
+      </a>
+      <div class="topbar-actions">
+        <button id="installBtn" class="icon-btn" type="button" style="display:none;" data-t="installNow">📲 安装</button>
+        <button id="langToggle" class="lang-btn" type="button">한국어</button>
+      </div>
+    </header>
+
+    <main class="pwa-body">
+      <div id="overviewPane" class="pwa-overview">
+        <section class="card" style="text-align:center;">
+          <img src="../assets/jogee-hero.png" alt="JOGEE" style="width:108px; height:108px; object-fit:contain;" />
+          <h1 style="margin:6px 0 4px; font-size:20px; color:var(--main-dark);" data-t="welcomeTitle">把 JOGEE 装进手机主屏！</h1>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--muted);" data-t="welcomeDesc">
+            今天也要像葡萄一样甜甜地努力！点击下方标签即可在同一个应用内切换「葡萄园打卡」与「接葡萄小游戏」。
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="goAppA" class="btn-primary" type="button" data-t="btnCheckin">🍇 10秒打卡</button>
+            <button id="goAppB" class="btn-secondary" type="button" data-t="btnGame">🎮 玩一局游戏</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 style="margin:0 0 8px; font-size:15px;" data-t="installGuideTitle">📲 如何安装到手机主屏幕 (PWA)</h2>
+          <ol class="install-steps">
+            <li data-t="stepAndroid">Android Chrome / Edge：点击右上角菜单「添加到主屏幕」或本页顶部安装按钮。</li>
+            <li data-t="stepIos">iPhone Safari：点击底部分享按钮，选择「添加到主屏幕」即可像原生 App 一样打开。</li>
+            <li data-t="stepRoom">返回房间：<a href="../index.html" style="color:var(--main); font-weight:700; text-decoration:underline;">点击回到我的房间主页</a></li>
+          </ol>
+        </section>
+      </div>
+
+      <iframe id="appFrame" class="pwa-iframe" title="JOGEE Mini App" style="display:none;"></iframe>
+    </main>
+
+    <nav class="bottom-dock" aria-label="PWA Dock">
+      <button class="dock-btn active" type="button" data-view="overview" data-t="dockHome">🏡 概览</button>
+      <button class="dock-btn" type="button" data-view="app-a" data-t="dockAppA">🍇 打卡</button>
+      <button class="dock-btn" type="button" data-view="app-b" data-t="dockAppB">🎮 游戏</button>
+    </nav>
+  </div>
+
+  <script src="../shared/i18n.js"></script>
+  <script>
+    (() => {
+      const TEXT = {
+        pwaName: { zh: 'JOGEE 园 · PWA', ko: '조지 포도밭 · PWA' },
+        installNow: { zh: '📲 安装', ko: '📲 설치' },
+        welcomeTitle: { zh: '把 JOGEE 装进手机主屏！', ko: '조지를 휴대폰 홈 화면에!' },
+        welcomeDesc: {
+          zh: '今天也要像葡萄一样甜甜地努力！点击下方标签即可在同一个应用内切换「葡萄园打卡」与「接葡萄小游戏」。',
+          ko: '오늘도 포도처럼 달콤하게 힘내자! 아래 탭에서 포도밭 체크와 포도 받기 게임을 바로 전환해요.'
+        },
+        btnCheckin: { zh: '🍇 10秒打卡', ko: '🍇 10초 체크' },
+        btnGame: { zh: '🎮 玩一局游戏', ko: '🎮 게임 한 판' },
+        installGuideTitle: { zh: '📲 如何安装到手机主屏幕 (PWA)', ko: '📲 홈 화면 설치 방법 (PWA)' },
+        stepAndroid: {
+          zh: 'Android Chrome / Edge：点击右上角菜单「添加到主屏幕」或本页顶部安装按钮。',
+          ko: '안드로이드 Chrome / Edge: 메뉴에서 “홈 화면에 추가” 또는 상단 설치 버튼 클릭.'
+        },
+        stepIos: {
+          zh: 'iPhone Safari：点击底部分享按钮，选择「添加到主屏幕」即可像原生 App 一样打开。',
+          ko: 'iPhone Safari: 하단 공유 버튼 → “홈 화면에 추가” 선택.'
+        },
+        stepRoom: {
+          zh: '完整展示：点击左上角图标可随时回到「我的房间」桌面互动页。',
+          ko: '전체 방 보기: 왼쪽 위 로고를 누르면 “내 방” 페이지로 돌아갑니다.'
+        },
+        dockHome: { zh: '🏡 概览', ko: '🏡 홈' },
+        dockAppA: { zh: '🍇 打卡', ko: '🍇 체크' },
+        dockAppB: { zh: '🎮 游戏', ko: '🎮 게임' }
+      };
+
+      let lang = JogeeCommon.getLang();
+      const overviewPane = document.getElementById('overviewPane');
+      const appFrame = document.getElementById('appFrame');
+      const dockBtns = document.querySelectorAll('.dock-btn');
+
+      function renderLang() {
+        document.documentElement.lang = lang === 'ko' ? 'ko' : 'zh-CN';
+        document.getElementById('langToggle').textContent = lang === 'ko' ? '中文' : '한국어';
+        document.querySelectorAll('[data-t]').forEach((el) => {
+          const k = el.getAttribute('data-t');
+          if (TEXT[k] && TEXT[k][lang]) el.textContent = TEXT[k][lang];
+        });
+      }
+
+      function switchView(view) {
+        dockBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-view') === view));
+        if (view === 'overview') {
+          appFrame.style.display = 'none';
+          overviewPane.style.display = 'flex';
+        } else if (view === 'app-a') {
+          overviewPane.style.display = 'none';
+          appFrame.style.display = 'block';
+          appFrame.src = '../app-a/index.html';
+        } else if (view === 'app-b') {
+          overviewPane.style.display = 'none';
+          appFrame.style.display = 'block';
+          appFrame.src = '../app-b/index.html';
+        }
+      }
+
+      dockBtns.forEach((b) => b.addEventListener('click', () => switchView(b.getAttribute('data-view'))));
+      document.getElementById('goAppA').addEventListener('click', () => switchView('app-a'));
+      document.getElementById('goAppB').addEventListener('click', () => switchView('app-b'));
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        lang = JogeeCommon.setLang(lang === 'zh' ? 'ko' : 'zh');
+        renderLang();
+        if (appFrame.style.display !== 'none' && appFrame.src) {
+          appFrame.src = appFrame.src;
+        }
+      });
+
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('installBtn');
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = 'inline-flex';
+      });
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = 'none';
+      });
+
+      JogeeCommon.registerSW('./sw.js');
+      renderLang();
+    })();
+  </script>
+</body>
+</html>

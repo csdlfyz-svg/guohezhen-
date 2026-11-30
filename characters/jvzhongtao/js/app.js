@@ -25,9 +25,11 @@
   persistLang(lang);
 
   let quoteIndex = 0;
+  let propQuoteIdx = 0;
   let currentStickerIdx = 0;
   let comicModalMode = 'comic';
   let currentComicIdx = 0;
+  let currentMerchIdx = 0;
   let currentVideoIdx = -1;
   let currentAppKind = '';
 
@@ -108,10 +110,29 @@
     renderStickers();
     renderVideos();
     renderComics();
+    renderPropQuote(false);
     syncDiaryStatus();
     syncDiffStatus();
     refreshOpenModalText();
     notifyIframeLang();
+  }
+
+  function renderPropQuote(animate) {
+    const quotes = DATA.i18n[lang].propQuotes || [];
+    if (!quotes.length) return;
+    const safeIdx = propQuoteIdx % quotes.length;
+    const qEl = $('#propQuoteText');
+    const cEl = $('#propQuoteCount');
+    if (qEl) qEl.textContent = quotes[safeIdx];
+    if (cEl) cEl.textContent = `${safeIdx + 1} / ${quotes.length}`;
+    if (animate) {
+      [$('#propStageBtn'), $('#propBubbleBox')].forEach((node) => {
+        if (!node) return;
+        node.classList.remove('is-pop');
+        void node.offsetWidth;
+        node.classList.add('is-pop');
+      });
+    }
   }
 
   function refreshOpenModalText() {
@@ -121,6 +142,10 @@
     if ($('#comicModal').classList.contains('open')) {
       if (comicModalMode === 'sheet') {
         $('#comicModalTitle').textContent = t('charName');
+      } else if (comicModalMode === 'prop') {
+        openPropLightbox();
+      } else if (comicModalMode === 'merch') {
+        showMerchAt(currentMerchIdx);
       } else {
         showComicAt(currentComicIdx);
       }
@@ -397,6 +422,37 @@
     openModal('comicModal');
   }
 
+  function openPropLightbox() {
+    comicModalMode = 'prop';
+    const quotes = DATA.i18n[lang].propQuotes || [];
+    const safeIdx = propQuoteIdx % Math.max(1, quotes.length);
+    $('#comicModalTitle').textContent = `${t('propTitle')} · ${t('propBadge')}`;
+    $('#comicPreviewImg').src = 'assets/showcase/prop-barbell.jpg?v=2';
+    $('#comicPreviewImg').alt = t('propTitle');
+    $('#comicDownloadBtn').href = 'assets/showcase/prop-barbell.jpg?v=2';
+    $('#comicDownloadBtn').download = 'jvzhongtao-prop-barbell.jpg';
+    $('#comicPrevBtn').classList.add('is-hidden');
+    $('#comicNextBtn').classList.add('is-hidden');
+    $('#comicCounter').textContent = quotes[safeIdx] || '';
+    if (!$('#comicModal').classList.contains('open')) openModal('comicModal');
+  }
+
+  function showMerchAt(idx) {
+    const total = DATA.merch.length;
+    comicModalMode = 'merch';
+    currentMerchIdx = ((idx % total) + total) % total;
+    const item = DATA.merch[currentMerchIdx];
+    const title = t(item.titleKey);
+    $('#comicModalTitle').textContent = `${title} · ${t('merchNonCommPill')}`;
+    $('#comicPreviewImg').src = item.src;
+    $('#comicPreviewImg').alt = title;
+    $('#comicDownloadBtn').href = item.src;
+    $('#comicDownloadBtn').download = item.downloadName;
+    $('#comicPrevBtn').classList.remove('is-hidden');
+    $('#comicNextBtn').classList.remove('is-hidden');
+    $('#comicCounter').textContent = `${String(currentMerchIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  }
+
   // Event bindings
   $$('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -475,7 +531,22 @@
   });
   $('#btnZoomCharSheet').addEventListener('click', openCharSheetLightbox);
 
-  // Comic lightbox + Prev/Next
+  // Comic, Prop & Merch lightbox + Prev/Next
+  function triggerPropEasterEgg() {
+    const quotes = DATA.i18n[lang].propQuotes || [];
+    propQuoteIdx = (propQuoteIdx + 1) % Math.max(1, quotes.length);
+    renderPropQuote(true);
+  }
+  if ($('#propStageBtn')) $('#propStageBtn').addEventListener('click', triggerPropEasterEgg);
+  if ($('#propPokeBtn')) $('#propPokeBtn').addEventListener('click', triggerPropEasterEgg);
+  if ($('#propZoomBtn')) $('#propZoomBtn').addEventListener('click', openPropLightbox);
+  $$('[data-open-merch]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      showMerchAt(Number(btn.dataset.openMerch));
+      openModal('comicModal');
+    });
+  });
+
   $('#comicsGrid').addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-comic-idx]');
     if (!trigger) return;
@@ -484,9 +555,11 @@
   });
   $('#comicPrevBtn').addEventListener('click', () => {
     if (comicModalMode === 'comic') showComicAt(currentComicIdx - 1);
+    else if (comicModalMode === 'merch') showMerchAt(currentMerchIdx - 1);
   });
   $('#comicNextBtn').addEventListener('click', () => {
     if (comicModalMode === 'comic') showComicAt(currentComicIdx + 1);
+    else if (comicModalMode === 'merch') showMerchAt(currentMerchIdx + 1);
   });
 
   // Video modal
@@ -526,9 +599,15 @@
     if (topModal.id === 'stickerModal') {
       if (e.key === 'ArrowLeft') showStickerAt(currentStickerIdx - 1);
       if (e.key === 'ArrowRight') showStickerAt(currentStickerIdx + 1);
-    } else if (topModal.id === 'comicModal' && comicModalMode === 'comic') {
-      if (e.key === 'ArrowLeft') showComicAt(currentComicIdx - 1);
-      if (e.key === 'ArrowRight') showComicAt(currentComicIdx + 1);
+    } else if (topModal.id === 'comicModal' && (comicModalMode === 'comic' || comicModalMode === 'merch')) {
+      if (e.key === 'ArrowLeft') {
+        if (comicModalMode === 'merch') showMerchAt(currentMerchIdx - 1);
+        else showComicAt(currentComicIdx - 1);
+      }
+      if (e.key === 'ArrowRight') {
+        if (comicModalMode === 'merch') showMerchAt(currentMerchIdx + 1);
+        else showComicAt(currentComicIdx + 1);
+      }
     }
   });
 

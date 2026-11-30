@@ -12,7 +12,7 @@ import {
   showToast,
   iconSvg,
   escapeHtml
-} from './store.js?v=5';
+} from './store.js?v=9';
 
 const mount = document.getElementById('world');
 let teamData = null;
@@ -26,7 +26,8 @@ let selectedRoleId = 'pineapple';
 let mailboxStage = 'write';
 let safeCareReason = 'privacy';
 let draftMessage = '';
-let receiptReplyText = '';
+let receiptReply = null;
+let mailboxOpener = null;
 let includeNoteInShare = false;
 let stampTimer = null;
 
@@ -254,16 +255,22 @@ function render() {
           </article>
 
           <article class="portal-card portal-card--mailbox">
-            <span class="wax-badge-corner" aria-hidden="true">${iconSvg('mail', true)}</span>
-            <div>
+            <div class="postcard-head">
               <span class="mailbox-kicker">${escapeHtml(t(w.mailbox.kicker))}</span>
+              <div class="postcard-postage" aria-hidden="true">
+                <span class="postcard-date">${formatTodayDate()}</span>
+                <span class="postcard-stamp"><img src="${dutyChar.cutout}" alt="" width="45" height="52"></span>
+              </div>
+            </div>
+            <div class="postcard-copy">
               <h3 class="portal-card__title">${escapeHtml(t(w.mailbox.title))}</h3>
               <p class="portal-card__desc">${escapeHtml(t(w.mailbox.desc))}</p>
             </div>
-            <button type="button" class="btn-amber" id="openMailboxBtn">
-              ${iconSvg('stamp')}
-              <span>${escapeHtml(t(w.mailbox.openBtn))}</span>
-            </button>
+            <div class="postcard-foot">
+              <button type="button" class="btn-wax" id="openMailboxBtn" aria-haspopup="dialog">
+                ${iconSvg('mail')}<span>${escapeHtml(t(w.mailbox.openBtn))}</span>${iconSvg('arrowRight')}
+              </button>
+            </div>
           </article>
         </div>
       </div>
@@ -313,6 +320,8 @@ function ensureMailboxModal() {
   mailboxBackdrop.setAttribute('role', 'dialog');
   mailboxBackdrop.setAttribute('aria-modal', 'true');
   mailboxBackdrop.setAttribute('aria-hidden', 'true');
+  mailboxBackdrop.setAttribute('aria-labelledby', 'mailboxTitle');
+  mailboxBackdrop.inert = true;
   document.body.appendChild(mailboxBackdrop);
 
   mailboxBackdrop.addEventListener('click', (e) => {
@@ -320,30 +329,44 @@ function ensureMailboxModal() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && isMailboxOpen) closeMailbox();
+    if (!isMailboxOpen) return;
+    if (e.key === 'Escape') closeMailbox();
+    if (e.key !== 'Tab') return;
+    const controls = mailboxBackdrop.querySelectorAll('button:enabled, textarea, input');
+    const edge = e.shiftKey ? controls[0] : controls[controls.length - 1];
+    if (document.activeElement === edge || !mailboxBackdrop.contains(document.activeElement)) {
+      e.preventDefault();
+      (e.shiftKey ? controls[controls.length - 1] : controls[0]).focus();
+    }
   });
 }
 
 function openMailbox(roleId) {
   if (!teamData) return;
   ensureMailboxModal();
+  mailboxOpener = document.activeElement;
+  mailboxBackdrop.inert = false;
   const validRole = teamData.characters.some((c) => c.id === roleId);
   selectedRoleId = validRole ? roleId : getDutyCharacter().id;
   mailboxStage = 'write';
   draftMessage = '';
-  receiptReplyText = '';
+  receiptReply = null;
   includeNoteInShare = false;
   isMailboxOpen = true;
   renderMailboxModal();
   mailboxBackdrop.classList.add('is-open');
   mailboxBackdrop.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
+  mailboxBackdrop.querySelector('#mailboxTitle').focus();
 }
 
 function closeMailbox() {
   if (!isMailboxOpen || !mailboxBackdrop) return;
   clearTimeout(stampTimer);
   isMailboxOpen = false;
+  const opener = mailboxOpener?.isConnected && mailboxOpener !== document.body ? mailboxOpener : mount.querySelector('#openMailboxBtn');
+  opener?.focus({ preventScroll: true });
+  mailboxBackdrop.inert = true;
   mailboxBackdrop.classList.remove('is-open');
   mailboxBackdrop.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
@@ -382,7 +405,7 @@ function handleMailboxSubmit() {
   const char = getCharacterById(selectedRoleId);
   const pool = char.replies || [];
   const chosen = pool[Math.floor(Math.random() * pool.length)] || char.catchphrase;
-  receiptReplyText = t(chosen);
+  receiptReply = chosen;
 
   if (prefersReducedMotion()) {
     mailboxStage = 'receipt';
@@ -467,7 +490,7 @@ function exportShareCard(char) {
 
   ctx.fillStyle = woodDeep;
   ctx.font = '700 38px sans-serif';
-  let nextY = drawWrapped(`“${receiptReplyText}”`, pad + 56, pad + 340, 900 - (pad + 56) * 2, 62);
+  let nextY = drawWrapped(`“${t(receiptReply)}”`, pad + 56, pad + 340, 900 - (pad + 56) * 2, 62);
 
   if (includeNoteInShare && draftMessage.trim()) {
     nextY += 40;
@@ -499,14 +522,15 @@ function renderMailboxModal() {
   const mb = teamData.world.mailbox;
   const char = getCharacterById(selectedRoleId);
 
+  const hadFocus = mailboxBackdrop.contains(document.activeElement);
   let bodyHtml = '';
 
   if (mailboxStage === 'write') {
     const roleStrip = teamData.characters
       .map(
         (c) => `
-        <button type="button" class="mailbox-role-btn${c.id === selectedRoleId ? ' is-active' : ''}" data-role="${c.id}" data-mb-role="${c.id}">
-          <img src="${c.cutout}" alt="${escapeHtml(t(c.name))}" width="24" height="28">
+        <button type="button" class="mailbox-role-btn${c.id === selectedRoleId ? ' is-active' : ''}" data-role="${c.id}" data-mb-role="${c.id}" aria-pressed="${c.id === selectedRoleId}">
+          <img src="${c.cutout}" alt="" width="24" height="28">
           <span>${escapeHtml(t(c.name))}</span>
         </button>
       `
@@ -515,7 +539,7 @@ function renderMailboxModal() {
 
     bodyHtml = `
       <div class="mailbox-field-label"><span>${escapeHtml(t(mb.chooseRole))}</span></div>
-      <div class="mailbox-role-strip">${roleStrip}</div>
+      <div class="mailbox-role-strip" role="group" aria-label="${escapeHtml(t(mb.chooseRole))}">${roleStrip}</div>
 
       <label class="mailbox-field-label" for="mailboxInput">
         <span>${escapeHtml(t(mb.inputLabel))}</span>
@@ -533,7 +557,7 @@ function renderMailboxModal() {
           ${iconSvg('shield')}
           <span>${escapeHtml(t(mb.privacyNote))}</span>
         </span>
-        <button type="button" class="btn-wax" id="submitMailboxBtn">
+        <button type="button" class="btn-wax" id="submitMailboxBtn" ${draftMessage.trim() ? '' : 'disabled'}>
           ${iconSvg('stamp')}
           <span>${escapeHtml(t(mb.submitBtn))}</span>
         </button>
@@ -542,7 +566,7 @@ function renderMailboxModal() {
   } else if (mailboxStage === 'stamping') {
     bodyHtml = `
       <div class="stamp-stage">
-        <div class="wax-seal-emblem">${escapeHtml(t(mb.receiptStampLabel))}</div>
+        <div class="sealing-envelope" aria-hidden="true"><div class="wax-seal-emblem">${iconSvg('leaf')}</div></div>
         <p class="receipt-card__reply">${escapeHtml(t(mb.stampingTitle))}</p>
       </div>
     `;
@@ -571,7 +595,7 @@ function renderMailboxModal() {
           <div class="receipt-card__seal" aria-hidden="true">${escapeHtml(t(mb.receiptStampLabel))}</div>
         </div>
 
-        <p class="receipt-card__reply">“${escapeHtml(receiptReplyText)}”</p>
+        <p class="receipt-card__reply">“${escapeHtml(t(receiptReply))}”</p>
 
         ${includeNoteInShare ? `<p class="receipt-card__note">${escapeHtml(draftMessage.trim())}</p>` : ''}
 
@@ -600,11 +624,11 @@ function renderMailboxModal() {
   mailboxBackdrop.innerHTML = `
     <div class="mailbox-modal">
       <div class="mailbox-modal__head">
-        <span class="mailbox-modal__title">
+        <span class="mailbox-modal__title" role="heading" aria-level="2" id="mailboxTitle" tabindex="-1">
           <span class="mailbox-modal__title-icon">${iconSvg('mail', true)}</span>
-          <span>${escapeHtml(t(mb.modalTitle))}</span>
+          <span>${escapeHtml(t(mailboxStage === 'receipt' ? mb.receiptTitle : mb.modalTitle))}</span>
         </span>
-        <button type="button" class="icon-close-btn icon-close-btn--light" id="closeMailboxBtn" aria-label="关闭投递箱">
+        <button type="button" class="icon-close-btn icon-close-btn--light" id="closeMailboxBtn" aria-label="${escapeHtml(t(mb.closeLabel))}">
           ${iconSvg('close')}
         </button>
       </div>
@@ -612,13 +636,18 @@ function renderMailboxModal() {
     </div>
   `;
 
+  if (hadFocus) mailboxBackdrop.querySelector('#mailboxTitle').focus({ preventScroll: true });
   mailboxBackdrop.querySelector('#closeMailboxBtn').addEventListener('click', closeMailbox);
 
   if (mailboxStage === 'write') {
     mailboxBackdrop.querySelectorAll('[data-mb-role]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        selectedRoleId = btn.getAttribute('data-mb-role');
-        renderMailboxModal();
+        selectedRoleId = btn.dataset.mbRole;
+        mailboxBackdrop.querySelectorAll('[data-mb-role]').forEach((option) => {
+          const selected = option === btn;
+          option.classList.toggle('is-active', selected);
+          option.setAttribute('aria-pressed', String(selected));
+        });
       });
     });
     const inputEl = mailboxBackdrop.querySelector('#mailboxInput');
@@ -626,6 +655,7 @@ function renderMailboxModal() {
     if (inputEl) {
       inputEl.addEventListener('input', () => {
         draftMessage = inputEl.value.slice(0, 100);
+        submitBtn.disabled = !draftMessage.trim();
         if (counterEl) counterEl.textContent = `${draftMessage.length} / 100`;
       });
     }
@@ -645,11 +675,12 @@ function renderMailboxModal() {
       toggle.addEventListener('change', () => {
         includeNoteInShare = toggle.checked;
         renderMailboxModal();
+        mailboxBackdrop.querySelector('#toggleIncludeNote').focus({ preventScroll: true });
       });
     }
     mailboxBackdrop.querySelector('#exportShareBtn').addEventListener('click', () => exportShareCard(char));
     mailboxBackdrop.querySelector('#copyReplyBtn').addEventListener('click', () => {
-      const clip = `${t(char.name)}：${receiptReplyText} —— ${t(teamData.group.name)}`;
+      const clip = `${t(char.name)}：${t(receiptReply)} —— ${t(teamData.group.name)}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(clip).then(() => showToast(t(mb.copiedToast)));
       } else {
@@ -658,6 +689,7 @@ function renderMailboxModal() {
     });
     mailboxBackdrop.querySelector('#sendAgainBtn').addEventListener('click', () => {
       draftMessage = '';
+      includeNoteInShare = false;
       mailboxStage = 'write';
       renderMailboxModal();
     });

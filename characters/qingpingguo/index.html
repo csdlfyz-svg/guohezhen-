@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title id="docTitle">青苹果 · 果核广场 | 果核镇</title>
+  <link rel="stylesheet" href="../../css/common.css?v=11" />
+  <link rel="stylesheet" href="./home.css?v=1" />
+  <link rel="stylesheet" href="../../css/town.css?v=2">
+</head>
+<body class="qpg-page town-room">
+  <div class="shell">
+    <header class="top town-room-top">
+      <div class="top-left">
+        <a class="qpg-back-chip" href="../../index.html" target="_top">
+          <span aria-hidden="true">‹</span>
+          <span data-i18n="backTown">果核镇</span>
+        </a>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🍏</div>
+          <div><span data-i18n="brandName">果核广场</span> <small>APPLE GIRL</small></div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="青苹果页面主导航">
+        <button type="button" class="active" data-page="home" data-i18n="navHome">⌂ 首页</button>
+        <button type="button" data-page="character" data-i18n="navChar">🍏 角色</button>
+        <button type="button" data-page="comics" data-i18n="navComics">☺ 漫画</button>
+        <button type="button" data-page="videos" data-i18n="navVideos">▣ 视频</button>
+        <button type="button" data-page="game" data-i18n="navGame">▣ 应用</button>
+      </nav>
+
+      <div class="top-right">
+        <a class="qpg-mail-chip" href="../../index.html?mailbox=apple#mailbox-portal" target="_top" data-i18n="mailBtn">留一件小事</a>
+        <div class="lang" role="group" aria-label="Language switch">
+          <button type="button" class="on" data-lang="zh">中</button>
+          <button type="button" data-lang="ko">한</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero town-room-stage">
+      <div class="hero-copy">
+        <div class="chips">
+          <span class="chip" data-i18n="chip1">🌙 青苹果主题 · 角色作品集</span>
+          <span class="chip" data-i18n="chip2">🍃 轻松浏览 · 趣味互动</span>
+        </div>
+        <h1 data-i18n="heroTitle">把青苹果小姐<br>放进你的一天</h1>
+        <p data-i18n="heroDesc">欢迎来到青苹果小姐的专属小屋！在这里可以认识角色、阅读漫画、观看视频，也可以进入小游戏，和青苹果小姐一起开启有趣的一天。</p>
+        <div class="actions">
+          <button type="button" class="btn" data-goto="character" data-i18n="heroBtnChar">✦ 认识青苹果小姐</button>
+          <button type="button" class="btn alt" data-goto="game" data-i18n="heroBtnGame">▣ 去玩小游戏</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/apple-girl-cutout.png" alt="青苹果小姐完整角色形象" data-i18n-alt="heroImgAlt" />
+      </div>
+    </section>
+
+    <div class="subnav" role="tablist" aria-label="栏目快捷切换">
+      <button type="button" class="active" data-page="home" data-i18n="subHome">⌂ 首页</button>
+      <button type="button" data-page="character" data-i18n="subChar">🍏 角色</button>
+      <button type="button" data-page="comics" data-i18n="subComics">😊 漫画</button>
+      <button type="button" data-page="videos" data-i18n="subVideos">🎬 视频</button>
+      <button type="button" data-page="game" data-i18n="subGame">▣ 应用</button>
+    </div>
+
+    <main>
+      <section class="panel active" id="home">
+        <div class="section-head">
+          <h2 data-i18n="homeSecTitle">今天想和青苹果小姐做什么？</h2>
+          <p>CHOOSE YOUR CONTENT</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="smalltag" data-i18n="homeCard1Tag">角色介绍</span>
+            <h3 data-i18n="homeCard1Title">青苹果小姐的角色档案</h3>
+            <img class="thumb" src="assets/character-sheet.png" alt="角色设定图" />
+            <p data-i18n="homeCard1Desc">认识她的外观、性格、身份和设计细节。</p>
+            <button type="button" class="btn" data-goto="character" data-i18n="homeCard1Btn">打开角色档案 →</button>
+          </article>
+          <article class="card">
+            <span class="smalltag" data-i18n="homeCard2Tag">互动游戏</span>
+            <h3 data-i18n="homeCard2Title">青苹果跑酷小游戏</h3>
+            <img class="thumb thumb--game" src="assets/game-start-screen.jpg" alt="青苹果跑酷游戏真实启动界面" />
+            <p data-i18n="homeCard2Desc">这里展示的是游戏真实启动界面。点击下方按钮进入游戏，不是用漫画图片代替游戏。</p>
+            <button type="button" class="btn" data-goto="game" data-i18n="homeCard2Btn">进入游戏 →</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="character">
+        <div class="section-head">
+          <h2 data-i18n="charSecTitle">青苹果小姐 · 角色介绍</h2>
+          <p>CHARACTER PROFILE</p>
+        </div>
+        <article class="card profile">
+          <img src="assets/character-sheet.png" alt="青苹果小姐角色设定" />
+          <div>
+            <span class="smalltag">APPLE GIRL</span>
+            <h3 data-i18n="charName">青苹果小姐</h3>
+            <p data-i18n="charBio">她是一位兼具邮差与设计师身份的青苹果女孩。圆润的苹果头套、顶部的叶片和小白花是她的标志，整体以清新的绿色为主色调。</p>
+            <div class="facts">
+              <div class="fact"><b data-i18n="fact1Label">身份</b><span data-i18n="fact1Val">邮差 / 设计师</span></div>
+              <div class="fact"><b data-i18n="fact2Label">性格</b><span data-i18n="fact2Val">活泼、温柔、细心</span></div>
+              <div class="fact"><b data-i18n="fact3Label">代表色</b><span data-i18n="fact3Val">苹果绿、奶油白、浅棕</span></div>
+              <div class="fact"><b data-i18n="fact4Label">随身物品</b><span data-i18n="fact4Val">信件、邮差包、画板、画笔</span></div>
+              <div class="fact"><b data-i18n="fact5Label">外观特点</b><span data-i18n="fact5Val">苹果头套、叶片、小白花</span></div>
+              <div class="fact"><b data-i18n="fact6Label">兴趣</b><span data-i18n="fact6Val">送信、绘画、发现生活灵感</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="comics">
+        <div class="section-head">
+          <h2 data-i18n="comicSecTitle">漫画与日常故事</h2>
+          <p>COMICS</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="smalltag" data-i18n="comic1Tag">故事 01</span>
+            <h3 data-i18n="comic1Title">青苹果小姐的送信日</h3>
+            <img class="thumb" src="assets/comic-letter.png" alt="送信日漫画" />
+            <p data-i18n="comic1Desc">带着特别的信件出发，确认地址、寻找收件人，最后顺利完成送信任务。</p>
+          </article>
+          <article class="card">
+            <span class="smalltag" data-i18n="comic2Tag">日常小贴士</span>
+            <h3 data-i18n="comic2Title">坐久了，起来活动一下</h3>
+            <img class="thumb" src="assets/wellness-guide.png" alt="活动提示漫画" />
+            <p data-i18n="comic2Desc">学习和工作时也要记得起身活动、伸展身体，并适当休息。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="videos">
+        <div class="section-head">
+          <h2 data-i18n="videoSecTitle">视频展示</h2>
+          <p>VIDEO GALLERY</p>
+        </div>
+        <div class="cards">
+          <article class="card video">
+            <h3 data-i18n="video1Title">视频作品 01</h3>
+            <video controls playsinline preload="metadata" poster="assets/character-sheet.png">
+              <source src="assets/video-01.mp4" type="video/mp4" />
+              <span data-i18n="videoUnsupported">浏览器不支持视频播放。</span>
+            </video>
+          </article>
+          <article class="card video">
+            <h3 data-i18n="video2Title">视频作品 02</h3>
+            <video controls playsinline preload="metadata" poster="assets/comic-letter.png">
+              <source src="assets/video-02.mp4" type="video/mp4" />
+              <span data-i18n="videoUnsupported">浏览器不支持视频播放。</span>
+            </video>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="game">
+        <div class="section-head">
+          <h2 data-i18n="gameSecTitle">青苹果跑酷小游戏</h2>
+          <p>PLAY TIME</p>
+        </div>
+        <article class="card gamecard">
+          <div class="gameintro">
+            <h3 data-i18n="gameIntroTitle">和青苹果小姐一起出发！</h3>
+            <p data-i18n="gameIntroDesc">先看一下游戏真实启动画面，点击“开始游戏”即可打开你制作的跑酷小游戏。</p>
+          </div>
+          <div class="game-start-layout">
+            <img class="game-start-shot" src="assets/game-start-screen.jpg" alt="青苹果大冒险游戏启动界面" />
+            <div class="game-start-copy">
+              <span class="smalltag">GAME START</span>
+              <h3 data-i18n="gameStartTitle">青苹果大冒险：创意奇境版</h3>
+              <p data-i18n="gameStartDesc">操控青苹果角色向前冒险，收集道具并完成关卡。游戏由你提供的 Gemini 页面运行，保留原始游戏操作与玩法。</p>
+              <a class="btn" href="https://share.gemini.google/Dwy8TrMd1lSz" target="_blank" rel="noopener" data-i18n="gameStartBtn">🍏 开始游戏 ↗</a>
+              <p class="note" data-i18n="gameNote">如果下方嵌入区域无法显示，请点击“开始游戏”在新页面游玩。这是第三方页面的嵌入权限限制，不是图片展示问题。</p>
+            </div>
+          </div>
+          <div class="game-embed-title" data-i18n="gameEmbedTitle">网页内尝试游玩</div>
+          <iframe class="gameframe" src="https://share.gemini.google/Dwy8TrMd1lSz" title="青苹果跑酷小游戏" allow="fullscreen; autoplay; gamepad" loading="lazy"></iframe>
+          <div class="gamefoot">
+            <a class="btn" href="https://share.gemini.google/Dwy8TrMd1lSz" target="_blank" rel="noopener" data-i18n="gameOpenNewBtn">在独立页面打开游戏 ↗</a>
+          </div>
+        </article>
+
+        <article class="card gamecard companion-card" id="companionGame">
+          <div class="gameintro">
+            <span class="smalltag" data-i18n="compTag">陪伴小游戏</span>
+            <h3 data-i18n="compTitle">青苹果小姐 · 树屋陪伴小游戏</h3>
+            <p data-i18n="compDesc">点开就能直接玩！喂食青苹果、一起画画、听她聊天或陪她做伸展休息，维持她的好心情与活力。</p>
+          </div>
+          <div class="companion-wrap">
+            <div class="companion-toolbar">
+              <div class="companion-stats">
+                <div class="companion-pill"><span data-i18n="compStatHappyLabel">心情</span>: <span id="compHappyVal">85</span>%</div>
+                <div class="companion-pill"><span data-i18n="compStatEnergyLabel">活力</span>: <span id="compEnergyVal">80</span>%</div>
+                <div class="companion-pill"><span data-i18n="compStatBondLabel">亲密度</span>: <span id="compBondVal">10</span></div>
+              </div>
+              <button type="button" class="btn alt" id="compResetBtn" data-i18n="compResetBtn">↻ 重新开始</button>
+            </div>
+            <div class="companion-stage">
+              <div class="companion-room">
+                <div class="companion-mood-tag" id="compMoodTag" data-i18n="compMoodHappy">🌿 开心又清爽</div>
+                <div class="companion-avatar-box" id="compAvatarBox">
+                  <img id="compAvatarImg" src="assets/apple-girl-cutout.png" alt="青苹果小姐陪伴角色" title="点一点青苹果小姐" />
+                  <div class="companion-bubble" id="compBubble" data-i18n="compBubbleInit">今天也一起慢慢来吧！点一下我，或者选右边的互动按钮都可以哦。</div>
+                </div>
+              </div>
+              <div class="companion-actions-panel">
+                <div class="companion-btn-grid">
+                  <button type="button" class="companion-act-btn" data-comp-act="feed">
+                    <span data-i18n="compActFeed">🍏 分享青苹果点心</span>
+                    <small data-i18n="compActFeedSub">活力 +15 · 心情 +8</small>
+                  </button>
+                  <button type="button" class="companion-act-btn" data-comp-act="chat">
+                    <span data-i18n="compActChat">💌 听送信与灵感故事</span>
+                    <small data-i18n="compActChatSub">心情 +12 · 亲密度 +3</small>
+                  </button>
+                  <button type="button" class="companion-act-btn" data-comp-act="draw">
+                    <span data-i18n="compActDraw">🎨 一起画速写本</span>
+                    <small data-i18n="compActDrawSub">心情 +10 · 活力 -8 · 亲密度 +4</small>
+                  </button>
+                  <button type="button" class="companion-act-btn" data-comp-act="rest">
+                    <span data-i18n="compActRest">🍃 起身伸展与小憩</span>
+                    <small data-i18n="compActRestSub">活力 +18 · 心情 +6</small>
+                  </button>
+                </div>
+                <div class="companion-log" id="compLog" data-i18n="compLogInit">树屋小游戏已就绪，随时开始陪伴青苹果小姐。</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- 果核镇 8 邻居串门地图 -->
+    <section class="qpg-neighbors-card town-room-neighbors" aria-label="果核镇邻里串门">
+      <div class="qpg-neighbors-head">
+        <div>
+          <span class="qpg-neighbors-kicker">
+            <span class="qpg-neighbors-dot" aria-hidden="true"></span>
+            <span data-i18n="neighborsKicker">VISIT NEIGHBORS · 果核镇串门地图</span>
+          </span>
+          <h2 class="qpg-neighbors-title" data-i18n="neighborsTitle">顺路去其他果核邻居的房间坐坐</h2>
+        </div>
+        <a class="btn" href="../../index.html?mailbox=apple#mailbox-portal" target="_top" data-i18n="neighborsMailBtn">给青苹果留一件小事</a>
+      </div>
+
+      <div class="qpg-neighbors-grid town-room-neighbor-grid">
+        <a class="qpg-neighbor-link" href="../bodapao/index.html" target="_top">
+          <img src="../../assets/char-pineapple.png" alt="菠大炮" loading="lazy" />
+          <span data-i18n="nb_pineapple">菠大炮</span>
+        </a>
+        <a class="qpg-neighbor-link" href="../caomeicai/index.html" target="_top">
+          <img src="../../assets/char-strawberry.png" alt="草莓菜" loading="lazy" />
+          <span data-i18n="nb_strawberry">草莓菜</span>
+        </a>
+        <a class="qpg-neighbor-link" href="../daidaiyou/index.html" target="_top">
+          <img src="../../assets/char-pomelo.png" alt="呆呆柚" loading="lazy" />
+          <span data-i18n="nb_pomelo">呆呆柚</span>
+        </a>
+        <a class="qpg-neighbor-link" href="../foxiaogan/index.html" target="_top">
+          <img src="../../assets/char-bergamot.png" alt="佛小柑" loading="lazy" />
+          <span data-i18n="nb_bergamot">佛小柑</span>
+        </a>
+        <a class="qpg-neighbor-link" href="../jvzhongtao/index.html" target="_top">
+          <img src="../../assets/char-peach.png" alt="举重桃" loading="lazy" />
+          <span data-i18n="nb_peach">举重桃</span>
+        </a>
+        <a class="qpg-neighbor-link" href="../puxiaotao/index.html" target="_top">
+          <img src="../../assets/char-grape.png" alt="葡小萄" loading="lazy" />
+          <span data-i18n="nb_grape">葡小萄</span>
+        </a>
+        <a class="qpg-neighbor-link is-current" href="./index.html" aria-current="page">
+          <img src="../../assets/char-apple.png" alt="青苹果" loading="lazy" />
+          <span data-i18n="nb_apple">青苹果</span>
+        </a>
+        <a class="qpg-neighbor-link" href="../shixiaojia/index.html" target="_top">
+          <img src="../../assets/char-sugarapple.png" alt="释小迦" loading="lazy" />
+          <span data-i18n="nb_sugarapple">释小迦</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="qpg-footer" data-i18n="footerText">🍏 果核镇 · 青苹果（果核广场）</footer>
+  </div>
+
+  <script src="./home.js?v=1"></script>
+</body>
+</html>

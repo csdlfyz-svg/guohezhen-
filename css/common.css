@@ -1,6 +1,28 @@
 /* 负责人：果核镇共同团队 · 全站设计令牌与基础样式（严格对齐 docs/PRD.md §5.2，严禁在 :root 外硬编码颜色值） */
 
 :root {
+  /* 果核镇首页与房间共享视觉令牌 */
+  --town-forest: #171D17;
+  --town-forest-raised: #2B3328;
+  --town-ink-panel: #232A21;
+  --town-nav-glass: rgba(23, 29, 23, 0.94);
+  --town-line: rgba(227, 205, 161, 0.18);
+  --town-paper: #F3EADB;
+  --town-paper-raised: #FBF5E9;
+  --town-paper-line: #DACAB1;
+  --town-gold: #E9B777;
+  --town-forest-ink: #384D35;
+  --town-wax-ink: #8F483B;
+  --town-focus: #A6632C;
+  --town-hero-gradient: radial-gradient(ellipse at 80% 18%, #384033 0%, #1F281E 45%, #171D17 80%);
+  --town-world-gradient: linear-gradient(155deg, #262E23 0%, #20281F 40%, #171D17 100%);
+  --town-room-gradient: linear-gradient(160deg, #473A2C 0%, #33291F 55%, #26221B 100%);
+  --town-paper-gradient: linear-gradient(145deg, #FBF5E9 0%, #F3EADB 62%, #EDE0CA 100%);
+  --town-shadow: 0 12px 30px rgba(14, 15, 10, 0.22);
+  --town-shadow-hero: 0 25px 62px rgba(11, 14, 9, 0.45);
+  --town-shadow-light: 0 14px 36px rgba(48, 37, 25, 0.12), 0 2px 6px rgba(48, 37, 25, 0.08);
+  --town-cta-shadow: 0 3px 9px rgba(16, 12, 7, 0.18);
+
   /* 1. 森系画布与卡片 */
   --bg-canvas: #FBF8F1;
   --bg-surface: #131410;
@@ -429,6 +451,262 @@
   --jzt-shadow-diary-pic: 0 8px 20px rgba(210, 155, 130, 0.14);
   --jzt-shadow-diff-bar: 0 4px 12px rgba(242, 136, 156, 0.10);
   --jzt-focus-ring: 0 0 0 3px rgba(255, 121, 112, 0.34);
+
+  /* 10. 草莓菜专属暖奶油房间令牌（characters/caomeicai 专用，统一收口至 :root） */
+  --cmc-accent: #E2403A;
+  --cmc-accent-hover: #CD342F;
+  --cmc-accent-shadow: #B9302C;
+  --cmc-accent-deep: #BD4038;
+  --cmc-accent-soft: #FFE7DC;
+  --cmc-accent-soft-alt: #FFE8DC;
+  --cmc-accent-border: #FFD2C2;
+  --cmc-accent-hover-border: #F0B7AC;
+  --cmc-accent-hot-border: #F3B3A6;
+  --cmc-focus: #FFB4A8;
+  --cmc-bg: #FFF6EA;
+  --cmc-bg-photo: #FFF5E7;
+  --cmc-surface: #FFFFFF;
+  --cmc-surface-warm: #FFFAF2;
+  --cmc-surface-topbar: #FFF9F0;
+  --cmc-surface-hover: #FFF3E5;
+  --cmc-surface-hover-soft: #FFF3E4;
+  --cmc-surface-drop: #FFF3E6;
+  --cmc-surface-today: #FFF3E8;
+  --cmc-surface-pill: #FFF2E5;
+  --cmc-surface-back: #FFF8EE;
+  --cmc-surface-prop: #F9F1E6;
+  --cmc-disc: #FFE6D0;
+  --cmc-media-dark: #2F241F;
+  --cmc-disabled: #DDC9B2;
+  --cmc-disabled-shadow: #CBB49B;
+  --cmc-dot-idle: #F0DFCB;
+  --cmc-border-topbar: #EFDDC7;
+  --cmc-border-footer: #EFDCC4;
+  --cmc-border-dash: #EEDBC4;
+  --cmc-border-card: #F2DFC8;
+  --cmc-border-hero: #F2DFC5;
+  --cmc-border-day: #F1E0CC;
+  --cmc-border-bubble: #F0DCC4;
+  --cmc-border-hero-bubble: #F1D8C0;
+  --cmc-border-chip: #F3E0CB;
+  --cmc-border-avatar: #F3E2CF;
+  --cmc-border-ctrl: #E6D2B9;
+  --cmc-border-tab: #ECD9C2;
+  --cmc-border-mini: #ECD6BB;
+  --cmc-border-close: #EDD9C1;
+  --cmc-border-empty: #E7D2B8;
+  --cmc-border-tag: #E4CDB4;
+  --cmc-border-hover: #DCC1A2;
+  --cmc-border-hover-tab: #DCBFA2;
+  --cmc-border-plus: #DCC0A2;
+  --cmc-border-arrow: #C9AE95;
+  --cmc-arrow-soft: #D9BDA2;
+  --cmc-plus-ink: #C2A184;
+  --cmc-ink-strong: #32211B;
+  --cmc-ink: #3E2A24;
+  --cmc-ink-body: #4F3A31;
+  --cmc-ink-name: #5D463C;
+  --cmc-ink-sub: #6B4F43;
+  --cmc-ink-mid: #7A5F52;
+  --cmc-ink-hero: #7A6157;
+  --cmc-ink-muted: #8A7268;
+  --cmc-ink-ctrl: #8A6F60;
+  --cmc-ink-soft: #A1887A;
+  --cmc-ink-subtle: #B09A8C;
+  --cmc-ink-warm: #B08060;
+  --cmc-ink-on-accent: #FFFFFF;
+  --cmc-glass: rgba(255, 255, 255, 0.94);
+  --cmc-glass-tag: rgba(255, 255, 255, 0.92);
+  --cmc-play-bg: rgba(255, 252, 246, 0.92);
+  --cmc-empty-bg: rgba(255, 250, 242, 0.70);
+  --cmc-game-scrim: rgba(255, 250, 242, 0.30);
+  --cmc-backdrop-dark: rgba(62, 42, 36, 0.62);
+  --cmc-backdrop-soft: rgba(62, 42, 36, 0.50);
+  --cmc-shadow-char: drop-shadow(0 16px 18px rgba(150, 86, 60, 0.16));
+  --cmc-shadow-shield: drop-shadow(0 12px 16px rgba(70, 90, 40, 0.20));
+  --cmc-shadow-btn: 0 5px 0 #B9302C;
+  --cmc-shadow-btn-press: 0 2px 0 #B9302C;
+  --cmc-shadow-app-btn: 0 4px 0 #B9302C;
+  --cmc-shadow-app-btn-press: 0 1px 0 #B9302C;
+  --cmc-shadow-disabled: 0 4px 0 #CBB49B;
+  --cmc-shadow-card: 0 10px 26px rgba(120, 80, 60, 0.14);
+  --cmc-shadow-hover: 0 10px 20px rgba(180, 110, 80, 0.12);
+  --cmc-shadow-phone: 0 10px 22px rgba(120, 80, 60, 0.16);
+  --cmc-shadow-face: 0 6px 14px rgba(120, 70, 50, 0.16);
+  --cmc-shadow-dialog: 0 24px 60px rgba(80, 50, 40, 0.30);
+  --cmc-shadow-lb: 0 24px 60px rgba(80, 50, 40, 0.28);
+  --cmc-shadow-swatch: 0 0 0 1px #EED6C0;
+  --cmc-canvas-sky: #FFF6EA;
+  --cmc-canvas-cloud: #FFE9D5;
+  --cmc-canvas-ground: #F6E2C6;
+  --cmc-canvas-seed: #FFD9A8;
+  --cmc-canvas-leaf: #5F9C46;
+  --cmc-canvas-cabbage: #9CC263;
+  --cmc-canvas-shadow: rgba(120, 90, 60, 0.14);
+
+  /* 11. 菠大炮专属暖阳菠萝房间令牌（characters/bodapao 专用，统一收口至 :root） */
+  --bdp-main: #F4B400;
+  --bdp-main-soft: #FFF3C4;
+  --bdp-sub: #4F7F37;
+  --bdp-sub-soft: #E9F4E1;
+  --bdp-sub-ink: #264518;
+  --bdp-accent: #5C3D2E;
+  --bdp-ink: #3B281E;
+  --bdp-ink-on-main: #2A1B12;
+  --bdp-muted: #6E5649;
+  --bdp-bg: #FFFBF0;
+  --bdp-card: #FFFFFF;
+  --bdp-surface-ghost: #FFFDF8;
+  --bdp-surface-comic: #FFFDF6;
+  --bdp-surface-tabs: #F7EED5;
+  --bdp-surface-slot: #FFF8E0;
+  --bdp-border: #EFE2BF;
+  --bdp-border-dashed: #DFC26D;
+  --bdp-grad-bg: radial-gradient(circle at 15% 8%, rgba(244, 180, 0, 0.16), transparent 40%), radial-gradient(circle at 88% 85%, rgba(79, 127, 55, 0.12), transparent 42%);
+  --bdp-grad-hero: linear-gradient(135deg, #FFFFFF 0%, #FFF7DC 100%);
+  --bdp-grad-spotlight: linear-gradient(120deg, #FFFDF5 0%, #FFF4CC 100%);
+  --bdp-grad-anim: linear-gradient(180deg, #FFFDF5 0%, #FFF4CC 100%);
+  --bdp-shadow: 0 10px 28px rgba(92, 61, 46, 0.08);
+  --bdp-shadow-tab: 0 3px 10px rgba(92, 61, 46, 0.10);
+  --bdp-shadow-profile: 0 4px 14px rgba(92, 61, 46, 0.05);
+  --bdp-shadow-avatar: drop-shadow(0 8px 14px rgba(92, 61, 46, 0.14));
+  --bdp-shadow-phone: 0 18px 40px rgba(59, 40, 30, 0.18);
+  --bdp-scrim: rgba(35, 22, 16, 0.78);
+  --bdp-focus-ring: 0 0 0 3px rgba(244, 180, 0, 0.42);
+  --bdp-reel-bg-1: #FFF7DC;
+  --bdp-reel-bg-2: #FFF3C4;
+  --bdp-reel-bg-3: #F4F8EC;
+  --bdp-reel-bg-4: #FDEEE6;
+  --bdp-reel-bg-5: #FFF4CC;
+  --bdp-reel-halo: rgba(244, 180, 0, 0.16);
+  --bdp-reel-sub-bg: rgba(59, 40, 30, 0.88);
+  --bdp-reel-sub-ink: #FFFBF0;
+  --bdp-reel-track: rgba(244, 180, 0, 0.25);
+
+  /* 12. 青苹果专属清新草地房间令牌（characters/qingpingguo 专用，统一收口至 :root） */
+  --qpg-green: #687B34;
+  --qpg-deep: #4D5F27;
+  --qpg-deep-alt: #4D5E28;
+  --qpg-deep-card: #4F602C;
+  --qpg-olive: #68733D;
+  --qpg-olive-tag: #71813D;
+  --qpg-olive-fact: #647431;
+  --qpg-olive-embed: #65763A;
+  --qpg-olive-pill: #5A692F;
+  --qpg-lime: #B4C66B;
+  --qpg-lime-border: #AAB96A;
+  --qpg-cream: #FFF6DF;
+  --qpg-white: #FFFFFF;
+  --qpg-surface-top: rgba(255, 250, 240, 0.91);
+  --qpg-surface-brand: #EDF0C9;
+  --qpg-surface-lang: #FFFDF6;
+  --qpg-surface-chip: #FFFDF5;
+  --qpg-surface-subnav: rgba(255, 249, 233, 0.85);
+  --qpg-surface-card: #FFFEFA;
+  --qpg-surface-thumb: #F7F3DF;
+  --qpg-surface-tag: #EFF2D9;
+  --qpg-surface-profile: #F4F2DC;
+  --qpg-surface-fact: #F7F5E4;
+  --qpg-surface-note: #F7F2DD;
+  --qpg-surface-panel: #FFFDF7;
+  --qpg-surface-hover: #F7F4DF;
+  --qpg-surface-log: #F7F3E1;
+  --qpg-surface-video: #28251F;
+  --qpg-surface-game: #2B1D23;
+  --qpg-gold: #EFB82E;
+  --qpg-gold-lang: #F2BD37;
+  --qpg-brown: #51402B;
+  --qpg-ink-title: #352A1C;
+  --qpg-ink-brand: #45351F;
+  --qpg-ink-bubble: #3F3220;
+  --qpg-ink-btn: #543D12;
+  --qpg-ink-lang-on: #513D16;
+  --qpg-ink-btn-alt: #625337;
+  --qpg-ink-nav: #776A4C;
+  --qpg-ink-copy: #796B4D;
+  --qpg-ink-subnav: #756743;
+  --qpg-ink-card: #817452;
+  --qpg-ink-fact: #7D714F;
+  --qpg-ink-note: #796E4C;
+  --qpg-ink-log: #6C5F41;
+  --qpg-ink-act-sub: #867754;
+  --qpg-ink-muted: #A28B52;
+  --qpg-ink-sub: #A18D5A;
+  --qpg-ink-footer: #A18F61;
+  --qpg-line: #E5D6AE;
+  --qpg-line-top: #E2D2A8;
+  --qpg-line-nav: #E8D9B6;
+  --qpg-line-lang: #E2D3AD;
+  --qpg-line-hero: #E6D5AB;
+  --qpg-line-chip: #E4D8B7;
+  --qpg-line-btn: #E3D6B3;
+  --qpg-line-subnav: #E5D8B5;
+  --qpg-line-card: #E5D9BA;
+  --qpg-line-frame: #E4D8B9;
+  --qpg-line-pill: #E2D4AE;
+  --qpg-line-room: #E3D5B2;
+  --qpg-line-soft: #DFD2AF;
+  --qpg-grad-bg: radial-gradient(ellipse at 15% 10%, #FFF9E8 0, #FFF0CF 45%, #F5EDCF 100%);
+  --qpg-grad-hero: linear-gradient(110deg, #FFFAF0 0%, #FFF2D1 58%, #F1EDC9 100%);
+  --qpg-grad-hill: linear-gradient(90deg, #D7E3A4, #E8E9B6, #CBDC9A);
+  --qpg-grad-btn: linear-gradient(#FFD45A, #F3B72A);
+  --qpg-grad-room: linear-gradient(180deg, #FFFDF5 0%, #F5F0D5 62%, #E3E9BD 62%, #D4DF9E 100%);
+  --qpg-shadow-top: 0 5px 18px rgba(124, 99, 48, 0.094);
+  --qpg-shadow-nav: 0 2px 7px rgba(124, 99, 48, 0.078);
+  --qpg-shadow-lang: 0 2px 5px rgba(214, 156, 33, 0.2);
+  --qpg-shadow-hero: 0 10px 28px rgba(128, 106, 50, 0.082);
+  --qpg-shadow-btn: 0 4px 0 #D69C21;
+  --qpg-shadow-visual: drop-shadow(0 12px 12px rgba(110, 91, 42, 0.133));
+  --qpg-shadow-subnav: 0 3px 12px rgba(109, 89, 37, 0.11);
+  --qpg-shadow-card: 0 6px 20px rgba(122, 100, 32, 0.07);
+  --qpg-shadow-shot: 0 8px 22px rgba(78, 59, 40, 0.11);
+  --qpg-shadow-avatar: drop-shadow(0 8px 10px rgba(92, 76, 34, 0.16));
+  --qpg-shadow-bubble: 0 4px 12px rgba(124, 99, 48, 0.078);
+  --qpg-shadow-act: 0 2px 6px rgba(124, 99, 48, 0.05);
+  --qpg-focus-ring: 0 0 0 3px rgba(104, 123, 52, 0.35);
+
+  /* 13. 葡小萄专属紫葡树屋房间令牌（characters/puxiaotao 专用，统一收口至 :root） */
+  --pxt-main: #6B469C;
+  --pxt-main-dark: #4F3178;
+  --pxt-main-soft: #EFE8F8;
+  --pxt-sub: #5B6E2E;
+  --pxt-sub-soft: #EEF3E0;
+  --pxt-sub-hover: #E2ECCC;
+  --pxt-accent: #D97724;
+  --pxt-bg: #FAF6EE;
+  --pxt-card: #FFFFFF;
+  --pxt-surface-warm: #FCF9F3;
+  --pxt-surface-sheet: #F8F6EB;
+  --pxt-surface-black: #000000;
+  --pxt-surface-toggle: rgba(255, 255, 255, 0.94);
+  --pxt-surface-sfx: rgba(255, 255, 255, 0.85);
+  --pxt-text: #272130;
+  --pxt-ink-on-main: #FFFFFF;
+  --pxt-muted: #5E556B;
+  --pxt-border: #E4DCCA;
+  --pxt-border-sub: #CFDAB3;
+  --pxt-border-purple: #D8C9EE;
+  --pxt-border-comic: #3B2D4E;
+  --pxt-danger: #B93848;
+  --pxt-grad-hero: linear-gradient(135deg, #FFFFFF 0%, #F5EEFB 100%);
+  --pxt-grad-preview: linear-gradient(180deg, #FFFFFF 0%, #F5EEFB 100%);
+  --pxt-grad-comic: linear-gradient(180deg, #FFFDF8 0%, #F2ECFA 76%, #DCE8BE 100%);
+  --pxt-video-stop-1: #EFE8F8;
+  --pxt-video-stop-2: #FAF6EE;
+  --pxt-video-stop-3: #DCE8BE;
+  --pxt-video-grape: rgba(107, 70, 156, 0.14);
+  --pxt-video-sub-bg: rgba(255, 255, 255, 0.94);
+  --pxt-shadow: 0 8px 24px rgba(79, 49, 120, 0.08);
+  --pxt-shadow-sm: 0 3px 10px rgba(79, 49, 120, 0.06);
+  --pxt-shadow-btn: 0 4px 12px rgba(107, 70, 156, 0.25);
+  --pxt-shadow-tab: 0 4px 12px rgba(107, 70, 156, 0.24);
+  --pxt-shadow-hero: drop-shadow(0 10px 16px rgba(79, 49, 120, 0.16));
+  --pxt-shadow-avatar: drop-shadow(0 8px 14px rgba(79, 49, 120, 0.16));
+  --pxt-shadow-comic: drop-shadow(0 6px 10px rgba(79, 49, 120, 0.16));
+  --pxt-shadow-follow: drop-shadow(0 6px 12px rgba(79, 49, 120, 0.22));
+  --pxt-shadow-bubble: 0 6px 18px rgba(79, 49, 120, 0.14);
+  --pxt-shadow-toggle: 0 4px 12px rgba(79, 49, 120, 0.12);
+  --pxt-focus-ring: 0 0 0 3px rgba(107, 70, 156, 0.32);
 }
 
 /* 角色单一主色局部作用域映射 */
@@ -1138,13 +1416,6 @@ main {
   transition: transform var(--dur-base) var(--ease-spring), border-color var(--dur-fast) var(--ease-gentle), background var(--dur-fast) var(--ease-gentle), box-shadow var(--dur-fast) var(--ease-gentle);
 }
 
-.hero__cast-chip:hover {
-  transform: translateY(-4px) scale(1.05);
-  border-color: var(--card-accent);
-  background: var(--bg-wood-elevated);
-  box-shadow: var(--shadow-card);
-}
-
 .hero__cast-avatar-box {
   width: 34px;
   height: 34px;
@@ -1164,10 +1435,6 @@ main {
   transform: translateY(-4px);
   filter: var(--shadow-figure-3d);
   transition: transform var(--dur-base) var(--ease-spring);
-}
-
-.hero__cast-chip:hover .hero__cast-avatar {
-  transform: translateY(-7px) scale(1.1);
 }
 
 .hero__cta-row {
@@ -2755,6 +3022,46 @@ main {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+.team-comic {
+  scroll-margin-top: 100px;
+}
+
+.team-comic__image {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  justify-self: center;
+  border-radius: var(--radius-md);
+}
+
+.team-comic__original,
+.team-comic__dialogue summary {
+  width: fit-content;
+  color: var(--accent-lantern-hover);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.team-comic__dialogue {
+  color: var(--text-on-wood-muted);
+}
+
+.team-comic__dialogue summary {
+  cursor: pointer;
+}
+
+.team-comic__dialogue ol {
+  margin: var(--space-3) 0 0;
+  padding-inline-start: 1.4em;
+}
+
+@media (min-width: 768px) {
+  .team-comic {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
 }
 
 .team-pillars {
