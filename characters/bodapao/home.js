@@ -38,8 +38,21 @@
     exprSheetTitle: { zh: '24 款立体表情全家福', ko: '24종 입체 표정 전체 시트' },
     videoTitle: { zh: '菠大炮短视频剧场', ko: '파대포 숏폼 영상관' },
     videoSub: {
-      zh: '可直接播放内置角色介绍短片，也支持导入你剪辑的 MP4 视频演示',
-      ko: '내장 캐릭터 소개 영상을 바로 재생하거나, 직접 만든 MP4 영상을 불러와 재생할 수 있어요'
+      zh: '收录菠大炮官方 3D 竖屏短视频与内置角色短片，也支持导入本地 MP4 视频演示',
+      ko: '파대포 공식 3D 숏폼 영상과 내장 캐릭터 소개 영상을 감상하고, 내 MP4 영상도 불러올 수 있어요'
+    },
+    shortReelsTag: { zh: '3D 竖屏短视频', ko: '3D 숏폼 영상' },
+    shortReelsTitle: { zh: '菠大炮官方日常短片合集', ko: '파대포 공식 데일리 숏폼 2선' },
+    shortReelsHint: { zh: '点击直接播放完整画面与原声', ko: '눌러서 소리·영상 함께 감상하세요' },
+    bdpVid1Title: { zh: '《分享 · 思考 · 欢呼好运》', ko: '《나눔 · 생각 · 행운 환호》' },
+    bdpVid1Desc: {
+      zh: '递上彩虹饮、托腮思考、欢呼撒花，菠大炮三大招牌表情一次看够！',
+      ko: '무지개 주스 나눔부터 고민, 클로버 축하까지 파대포 시그니처 3종!'
+    },
+    bdpVid2Title: { zh: '《阳光幸运星 · 角色介绍》', ko: '《햇살 행운요정 · 캐릭터 소개》' },
+    bdpVid2Desc: {
+      zh: '爱分享菠萝汁、遇事认真思考、为你的每一份好运欢呼！',
+      ko: '나누는 걸 좋아하고, 먼저 생각해 보고, 행운을 함께 축하해요!'
     },
     reelTag: { zh: '内置短片', ko: '내장 숏폼' },
     reelTitle: { zh: '《你好！我是阳光幸运星菠大炮》', ko: '《안녕! 나는 햇살 행운요정 파대포야》' },
@@ -47,9 +60,28 @@
     pauseReel: { zh: '❚❚ 暂停', ko: '❚❚ 일시정지' },
     animeTitle: { zh: '四格漫画 & 角色动画秀', ko: '4컷 만화 & 캐릭터 애니메이션' },
     animeSub: {
-      zh: '根据菠大炮专属四格故事与动作设定打造，支持导入自定义作品',
-      ko: '파대포 전용 4컷 스토리와 동작 설정으로 구성되었고, 내 작품 업로드도 가능해요'
+      zh: '收录菠大炮官方 3D 四格漫画原图与招牌动态舞台，点击漫画可全屏放大阅读',
+      ko: '파대포 공식 3D 4컷 만화와 시그니처 모션 스테이지를 즐겨 보세요 (클릭 시 확대)'
     },
+    officialComicTag: { zh: '官方 3D 四格', ko: '공식 3D 4컷' },
+    officialComicTitle: { zh: '菠大炮官方四格漫画集', ko: '파대포 공식 4컷 만화 모음' },
+    officialComicSub: {
+      zh: '点击任意漫画即可放大细看对话与细节，也支持保存高清原图',
+      ko: '만화를 누르면 크게 볼 수 있고 원본 이미지 저장도 가능해요'
+    },
+    comicSheet1Tag: { zh: '第 1 话 · 科普四格', ko: '1화 · 파인애플 도감' },
+    comicSheet1Title: { zh: '《菠萝大揭秘》', ko: '《파인애플 대공개》' },
+    comicSheet1Desc: {
+      zh: '富含维生素 C、挑选好菠萝的小技巧，还有冰甜水果沙拉吃法一次看懂！',
+      ko: '비타민 C 효능부터 잘 고르는 팁, 과일 샐러드 레시피까지 한눈에!'
+    },
+    comicSheet2Tag: { zh: '第 2 话 · 日常四格', ko: '2화 · 달콤한 일상' },
+    comicSheet2Title: { zh: '《生活就是要甜甜的～》', ko: '《인생은 달콤해야지~》' },
+    comicSheet2Desc: {
+      zh: '纠结今天吃什么的时候，来一杯冰甜菠萝汁立刻元气满满！',
+      ko: '오늘 뭐 먹지 고민될 땐 시원한 파인애플 주스 한 잔으로 충전!'
+    },
+    saveComicImg: { zh: '保存原图', ko: '원본 저장' },
     comicName: { zh: '四格漫画：《把好运分享给你》', ko: '4컷 만화: 《행운을 나눠줄게》' },
     comicMeta: { zh: '发现好运 · 分享菠萝汁 · 帮助朋友 · 开心庆祝', ko: '행운 발견 · 파인애플 주스 나눔 · 친구 돕기 · 함께 축하' },
     uploadComic: { zh: '导入四格图', ko: '4컷 만화 올리기' },
@@ -477,10 +509,36 @@
     reelRaf = requestAnimationFrame(tickReel);
   }
 
+  const officialVideos = Array.from(document.querySelectorAll('.bdp-reel-video'));
+
+  function pauseReelCanvas() {
+    if (!reelPlaying) return;
+    reelPlaying = false;
+    document.getElementById('btn-play-reel').textContent = t('playReel');
+    if (reelRaf) {
+      cancelAnimationFrame(reelRaf);
+      reelRaf = null;
+    }
+  }
+
+  function pauseAllBdpVideos(exceptEl = null) {
+    document.querySelectorAll('#panel-videos video').forEach((v) => {
+      if (v !== exceptEl && !v.paused) v.pause();
+    });
+  }
+
+  officialVideos.forEach((vid) => {
+    vid.addEventListener('play', () => {
+      pauseReelCanvas();
+      pauseAllBdpVideos(vid);
+    });
+  });
+
   document.getElementById('btn-play-reel').addEventListener('click', () => {
     reelPlaying = !reelPlaying;
     const btn = document.getElementById('btn-play-reel');
     if (reelPlaying) {
+      pauseAllBdpVideos();
       btn.textContent = t('pauseReel');
       reelStart = performance.now() - reelElapsed;
       reelRaf = requestAnimationFrame(tickReel);
@@ -518,11 +576,29 @@
     document.getElementById('t-exprSheetTitle').textContent = t('exprSheetTitle');
     document.getElementById('t-videoTitle').textContent = t('videoTitle');
     document.getElementById('t-videoSub').textContent = t('videoSub');
+    document.getElementById('t-shortReelsTag').textContent = t('shortReelsTag');
+    document.getElementById('t-shortReelsTitle').textContent = t('shortReelsTitle');
+    document.getElementById('t-shortReelsHint').textContent = t('shortReelsHint');
+    document.getElementById('t-bdpVid1Title').textContent = t('bdpVid1Title');
+    document.getElementById('t-bdpVid1Desc').textContent = t('bdpVid1Desc');
+    document.getElementById('t-bdpVid2Title').textContent = t('bdpVid2Title');
+    document.getElementById('t-bdpVid2Desc').textContent = t('bdpVid2Desc');
     document.getElementById('t-reelTag').textContent = t('reelTag');
     document.getElementById('t-reelTitle').textContent = t('reelTitle');
     document.getElementById('btn-play-reel').textContent = reelPlaying ? t('pauseReel') : t('playReel');
     document.getElementById('t-animeTitle').textContent = t('animeTitle');
     document.getElementById('t-animeSub').textContent = t('animeSub');
+    document.getElementById('t-officialComicTag').textContent = t('officialComicTag');
+    document.getElementById('t-officialComicTitle').textContent = t('officialComicTitle');
+    document.getElementById('t-officialComicSub').textContent = t('officialComicSub');
+    document.getElementById('t-comicSheet1Tag').textContent = t('comicSheet1Tag');
+    document.getElementById('t-comicSheet1Title').textContent = t('comicSheet1Title');
+    document.getElementById('t-comicSheet1Desc').textContent = t('comicSheet1Desc');
+    document.getElementById('t-comicSheet1Save').textContent = t('saveComicImg');
+    document.getElementById('t-comicSheet2Tag').textContent = t('comicSheet2Tag');
+    document.getElementById('t-comicSheet2Title').textContent = t('comicSheet2Title');
+    document.getElementById('t-comicSheet2Desc').textContent = t('comicSheet2Desc');
+    document.getElementById('t-comicSheet2Save').textContent = t('saveComicImg');
     document.getElementById('t-comicName').textContent = t('comicName');
     document.getElementById('t-comicMeta').textContent = t('comicMeta');
     document.getElementById('t-uploadComic').textContent = t('uploadComic');
@@ -581,6 +657,9 @@
       });
       if (target === 'videos') {
         drawReelFrame(reelElapsed);
+      } else {
+        pauseReelCanvas();
+        pauseAllBdpVideos();
       }
     });
   });

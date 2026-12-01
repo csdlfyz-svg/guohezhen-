@@ -478,6 +478,82 @@ body.bdp-page {
 }
 
 /* 短视频 */
+.bdp-reels-card {
+  margin-bottom: 16px;
+}
+
+.bdp-reels-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.bdp-reels-head h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.bdp-reel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bdp-reel-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  text-align: center;
+}
+
+.bdp-reel-meta {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.bdp-reel-meta .tag-pill {
+  margin-bottom: 0;
+}
+
+.bdp-reel-frame {
+  width: 100%;
+  max-width: 296px;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+  box-shadow: var(--bdp-shadow-phone);
+}
+
+.bdp-reel-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background: var(--ink);
+}
+
+.bdp-reel-name {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.bdp-reel-desc {
+  max-width: 300px;
+}
+
 .theater-card {
   margin-bottom: 16px;
 }
@@ -561,7 +637,54 @@ body.bdp-page {
   line-height: 1.5;
 }
 
-/* 动漫（四格 + 动画舞台） */
+/* 漫画（官方四格 + 互动四格 + 动画舞台） */
+.bdp-comic-gallery-card {
+  margin-bottom: 16px;
+}
+
+.bdp-comic-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bdp-comic-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+}
+
+.bdp-comic-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bdp-comic-sheet-head .tag-pill {
+  margin-bottom: 0;
+}
+
+.bdp-comic-sheet-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.bdp-comic-sheet-title {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
 .comic-wrapper {
   margin-bottom: 16px;
 }
@@ -978,7 +1101,9 @@ body.bdp-page {
   .profile-grid,
   .gallery-grid,
   .video-slots,
-  .apps-grid {
+  .apps-grid,
+  .bdp-reel-grid,
+  .bdp-comic-gallery {
     grid-template-columns: 1fr;
   }
   .comic-panels {

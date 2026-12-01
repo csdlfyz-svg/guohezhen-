@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/common.css?v=13" />
-  <link rel="stylesheet" href="./home.css?v=3" />
+  <link rel="stylesheet" href="./home.css?v=4" />
   <link rel="stylesheet" href="../../css/town.css?v=6">
 </head>
 <body class="bdp-page town-room">
@@ -101,7 +101,55 @@
     <section id="panel-videos" class="tab-panel hidden">
       <div class="section-head">
         <h2 id="t-videoTitle">菠大炮短视频剧场</h2>
-        <p id="t-videoSub">可直接播放内置角色介绍短片，也支持导入你剪辑的 MP4 视频演示</p>
+        <p id="t-videoSub">收录菠大炮官方 3D 竖屏短视频与内置角色短片，也支持导入本地 MP4 视频演示</p>
+      </div>
+
+      <!-- 官方 3D 竖屏短视频展示 -->
+      <div class="card bdp-reels-card">
+        <div class="bdp-reels-head">
+          <div>
+            <span class="tag-pill" id="t-shortReelsTag">3D 竖屏短视频</span>
+            <h3 id="t-shortReelsTitle">菠大炮官方日常短片合集</h3>
+          </div>
+          <p class="muted-text" id="t-shortReelsHint">点击直接播放完整画面与原声</p>
+        </div>
+        <div class="bdp-reel-grid">
+          <article class="bdp-reel-item">
+            <div class="bdp-reel-meta">
+              <span class="tag-pill">01 · 00:08</span>
+            </div>
+            <div class="bdp-reel-frame">
+              <video
+                id="bdpVideo1"
+                class="bdp-reel-video"
+                src="./assets/videos/short-01-signature-poses.mp4#t=0.1"
+                controls
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+            <h4 class="bdp-reel-name" id="t-bdpVid1Title">《分享 · 思考 · 欢呼好运》</h4>
+            <p class="muted-text bdp-reel-desc" id="t-bdpVid1Desc">递上彩虹饮、托腮思考、欢呼撒花，菠大炮三大招牌表情一次看够！</p>
+          </article>
+
+          <article class="bdp-reel-item">
+            <div class="bdp-reel-meta">
+              <span class="tag-pill green">02 · 00:08</span>
+            </div>
+            <div class="bdp-reel-frame">
+              <video
+                id="bdpVideo2"
+                class="bdp-reel-video"
+                src="./assets/videos/short-02-char-intro.mp4#t=0.1"
+                controls
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+            <h4 class="bdp-reel-name" id="t-bdpVid2Title">《阳光幸运星 · 角色介绍》</h4>
+            <p class="muted-text bdp-reel-desc" id="t-bdpVid2Desc">爱分享菠萝汁、遇事认真思考、为你的每一份好运欢呼！</p>
+          </article>
+        </div>
       </div>
 
       <!-- 内置可播放 Canvas 角色短片剧场 -->
@@ -128,14 +176,56 @@
       <div class="video-slots" id="video-slots"></div>
     </section>
 
-    <!-- 标签 4：漫画（四格漫画 + 动态小动画） -->
+    <!-- 标签 4：漫画（官方四格漫画 + 动态小动画） -->
     <section id="panel-anime" class="tab-panel hidden">
       <div class="section-head">
         <h2 id="t-animeTitle">四格漫画 & 角色动画秀</h2>
-        <p id="t-animeSub">根据菠大炮专属四格故事与动作设定打造，支持导入自定义作品</p>
+        <p id="t-animeSub">收录菠大炮官方 3D 四格漫画原图与招牌动态舞台，点击漫画可全屏放大阅读</p>
       </div>
 
-      <!-- 四格漫画 -->
+      <!-- 官方 3D 四格漫画画廊 -->
+      <div class="card bdp-comic-gallery-card">
+        <div class="comic-header">
+          <div>
+            <span class="tag-pill" id="t-officialComicTag">官方 3D 四格</span>
+            <h3 id="t-officialComicTitle">菠大炮官方四格漫画集</h3>
+            <p id="t-officialComicSub" class="muted-text">点击任意漫画即可放大细看对话与细节，也支持保存高清原图</p>
+          </div>
+        </div>
+        <div class="bdp-comic-gallery">
+          <article class="bdp-comic-sheet">
+            <div class="bdp-comic-sheet-head">
+              <span class="tag-pill" id="t-comicSheet1Tag">第 1 话 · 科普四格</span>
+              <a class="mini-btn" href="./assets/comics/comic-01-pineapple-guide.jpg" download="bodapao-comic-01.jpg" id="t-comicSheet1Save">保存原图</a>
+            </div>
+            <img
+              src="./assets/comics/comic-01-pineapple-guide.jpg"
+              alt="菠大炮四格漫画：菠萝大揭秘"
+              class="zoomable-img bdp-comic-sheet-img"
+              loading="lazy"
+            />
+            <h4 class="bdp-comic-sheet-title" id="t-comicSheet1Title">《菠萝大揭秘》</h4>
+            <p class="muted-text" id="t-comicSheet1Desc">富含维生素 C、挑选好菠萝的小技巧，还有冰甜水果沙拉吃法一次看懂！</p>
+          </article>
+
+          <article class="bdp-comic-sheet">
+            <div class="bdp-comic-sheet-head">
+              <span class="tag-pill green" id="t-comicSheet2Tag">第 2 话 · 日常四格</span>
+              <a class="mini-btn" href="./assets/comics/comic-02-sweet-life.jpg" download="bodapao-comic-02.jpg" id="t-comicSheet2Save">保存原图</a>
+            </div>
+            <img
+              src="./assets/comics/comic-02-sweet-life.jpg"
+              alt="菠大炮四格漫画：生活就是要甜甜的"
+              class="zoomable-img bdp-comic-sheet-img"
+              loading="lazy"
+            />
+            <h4 class="bdp-comic-sheet-title" id="t-comicSheet2Title">《生活就是要甜甜的～》</h4>
+            <p class="muted-text" id="t-comicSheet2Desc">纠结今天吃什么的时候，来一杯冰甜菠萝汁立刻元气满满！</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 互动文字四格漫画 -->
       <div class="card comic-wrapper">
         <div class="comic-header">
           <div>
@@ -295,6 +385,6 @@
     <img id="lightbox-img" src="" alt="放大预览" />
   </div>
 
-  <script src="./home.js?v=5"></script>
+  <script src="./home.js?v=6"></script>
 </body>
 </html>

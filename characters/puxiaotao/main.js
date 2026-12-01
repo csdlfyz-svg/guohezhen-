@@ -68,7 +68,22 @@
     downloadComic: { zh: '🖼️ 保存四格漫画长图 (1080×1350 PNG)', ko: '🖼️ 4컷 만화 이미지 저장 (1080×1350)' },
 
     // Tab 4: 短视频
-    videoHeading: { zh: '🎬 JOGEE 角色介绍动画短视频', ko: '🎬 조지 캐릭터 소개 숏폼 영상' },
+    shortGalleryTitle: { zh: '🎬 葡小萄 3D 竖屏短视频', ko: '🎬 포도송이 3D 숏폼 영상' },
+    shortGallerySub: {
+      zh: '两支葡小萄日常小剧场，点击播放即可观看完整画面与原声。',
+      ko: '포도송이(JOGEE)의 귀여운 일상 숏폼 2편을 소리·영상과 함께 바로 감상해 보세요.'
+    },
+    short01Title: { zh: '《啊…这不是我吗？》', ko: '《어… 나야?》' },
+    short01Desc: {
+      zh: '今天零食想吃葡萄，摘下一颗才突然反应过来：盘子里的好像是自己！',
+      ko: '오늘 간식으로 포도를 먹으려다 문득 깨달은 1초! 접시 위 포도가 나였어?!'
+    },
+    short02Title: { zh: '《给你我的葡萄》', ko: '《내 포도 줄게》' },
+    short02Desc: {
+      zh: '在暖暖阳光下收到一颗小葡萄，葡小萄立刻开心醒来抱进怀里～',
+      ko: '따뜻한 햇살 아래 건네받은 작은 포도를 소중히 품에 쏙 안아 들어요~'
+    },
+    videoHeading: { zh: '🎞️ JOGEE 角色介绍动画短片', ko: '🎞️ 조지 캐릭터 소개 애니메이션' },
     videoSub: {
       zh: '内置 16 秒 4 幕角色介绍动画（支持中/韩双语字幕与轻快音效），也可选择本地 MP4/WebM 视频直接预览。',
       ko: '한/중 자막과 효과음이 포함된 16초 4장면 소개 애니메이션을 재생하거나 로컬 영상을 바로 미리볼 수 있어요.'
@@ -268,8 +283,9 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     tabPanels.forEach((p) => p.classList.toggle('active', p.id === `panel-${name}`));
-    if (name !== 'video' && videoPlaying) {
-      pauseVideo();
+    if (name !== 'video') {
+      if (videoPlaying) pauseVideo();
+      pauseAllHtmlVideos();
     }
   }
 
@@ -646,7 +662,27 @@
     }
   }
 
+  const shortVideos = Array.from(document.querySelectorAll('.short-reel-video'));
+
+  function pauseAllHtmlVideos(exceptEl = null) {
+    shortVideos.forEach((v) => {
+      if (v !== exceptEl && !v.paused) v.pause();
+    });
+    const localVid = document.getElementById('localVideoPlayer');
+    if (localVid && localVid !== exceptEl && !localVid.paused) {
+      localVid.pause();
+    }
+  }
+
+  shortVideos.forEach((vid) => {
+    vid.addEventListener('play', () => {
+      if (videoPlaying) pauseVideo();
+      pauseAllHtmlVideos(vid);
+    });
+  });
+
   function startVideo() {
+    pauseAllHtmlVideos();
     videoPlaying = true;
     document.getElementById('videoPlayBtn').textContent = TEXT.videoPause[lang];
     lastTick = performance.now();
@@ -682,12 +718,18 @@
     const file = localVideoInput.files && localVideoInput.files[0];
     if (!file) return;
     pauseVideo();
+    pauseAllHtmlVideos(localVideoPlayer);
     if (localObjUrl) URL.revokeObjectURL(localObjUrl);
     localObjUrl = URL.createObjectURL(file);
     vCanvas.style.display = 'none';
     localVideoPlayer.style.display = 'block';
     localVideoPlayer.src = localObjUrl;
     backToAnimBtn.classList.remove('is-hidden');
+  });
+
+  localVideoPlayer.addEventListener('play', () => {
+    if (videoPlaying) pauseVideo();
+    pauseAllHtmlVideos(localVideoPlayer);
   });
 
   backToAnimBtn.addEventListener('click', () => {
