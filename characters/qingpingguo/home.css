@@ -513,26 +513,105 @@ body.qpg-page {
 }
 
 .game-embed-title {
-  padding: 0 20px 10px;
   color: var(--qpg-olive-embed);
   font-weight: 900;
+  font-size: 15px;
 }
 
-.gameframe {
-  display: block;
-  width: calc(100% - 40px);
-  margin: 0 20px 10px;
-  height: 680px;
-  border: 1px solid var(--qpg-line-frame);
-  border-radius: 16px;
-  background: var(--qpg-white);
-}
-
-.gamefoot {
-  padding: 14px 20px 20px;
+.runner-wrap {
+  padding: 6px 20px 22px;
   display: flex;
+  flex-direction: column;
   gap: 12px;
+}
+
+.runner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   flex-wrap: wrap;
+}
+
+.runner-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.runner-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid var(--qpg-line-frame);
+  background: var(--qpg-grad-room);
+  box-shadow: var(--qpg-shadow-card);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+#runnerCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 760 / 360;
+}
+
+.runner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--qpg-surface-top);
+  text-align: center;
+}
+
+.runner-overlay.hidden {
+  display: none;
+}
+
+.runner-overlay-card {
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.runner-overlay-img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: var(--qpg-shadow-avatar);
+}
+
+.runner-overlay-card h4 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--qpg-deep-card);
+}
+
+.runner-overlay-card p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--qpg-ink-card);
+  line-height: 1.6;
+}
+
+.runner-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.runner-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--qpg-ink-sub);
 }
 
 .note {
@@ -852,9 +931,21 @@ body.qpg-page {
   .subnav button {
     flex: 0 0 auto;
   }
-  .gameframe {
-    height: 65vh;
-    min-height: 500px;
+  .runner-wrap {
+    padding: 6px 12px 18px;
+  }
+  .runner-overlay-img {
+    width: 58px;
+    height: 58px;
+  }
+  .runner-overlay-card h4 {
+    font-size: 15px;
+  }
+  .runner-overlay-card p {
+    font-size: 12px;
+  }
+  .runner-controls .btn {
+    flex: 1 1 auto;
   }
   .game-start-layout {
     grid-template-columns: 1fr;

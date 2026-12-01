@@ -728,7 +728,7 @@
     btn.addEventListener('click', () => {
       const frame = document.getElementById('inlineAppFrame');
       frame.src = btn.getAttribute('data-src');
-      frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      frame.scrollIntoView({ behavior: 'auto', block: 'nearest' });
     });
   });
 

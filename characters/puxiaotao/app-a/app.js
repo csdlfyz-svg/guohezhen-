@@ -1,5 +1,4 @@
-/* 实操 1 · 记录型角色应用：JOGEE 葡萄园巡逻打卡
- * 遵守 PDF P27-P35 所有规范：
+/* 葡小萄专属记录应用：JOGEE 葡萄园巡逻打卡
  * - 单一 localStorage 键: jogee_app_a_v1
  * - 所有文案集中于 TEXT = { key: { ko, zh } }
  * - 所有角色反应集中于单一函数 react(situation)

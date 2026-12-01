@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>桃子健身 · 找不同</title>
-  <link rel="stylesheet" href="../../../css/common.css?v=5" />
+  <link rel="stylesheet" href="../../../css/common.css?v=13" />
   <style>
     body.jzt-diff-page {
       min-height: 100vh;
@@ -26,6 +26,37 @@
     .diff-container {
       max-width: 900px;
       margin: 0 auto;
+    }
+
+    .standalone-nav {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .standalone-nav[hidden] {
+      display: none;
+    }
+
+    .back-room-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--jzt-surface-solid);
+      border: 1px solid var(--jzt-diff-border);
+      color: var(--jzt-ink-primary);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--jzt-shadow-diff-bar);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .back-room-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--jzt-diff-accent);
     }
 
     .diff-title {
@@ -236,6 +267,12 @@
 </head>
 <body class="jzt-diff-page">
   <div class="diff-container">
+    <div class="standalone-nav" id="standaloneNav">
+      <a class="back-room-btn" href="../index.html" target="_top">
+        <span aria-hidden="true">‹</span>
+        <span data-i18n="backRoom">返回举重桃房间</span>
+      </a>
+    </div>
     <h1 class="diff-title">
       <svg class="diff-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.1"/><path d="M15.4 15.4L20.5 20.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
       <span data-i18n="title">桃子健身 · 找不同</span>
@@ -286,6 +323,7 @@
       const I18N = {
         zh: {
           pageTitle: '桃子健身 · 找不同',
+          backRoom: '返回举重桃房间',
           title: '桃子健身 · 找不同',
           foundLabel: '找到：',
           timeLabel: '时间：',
@@ -304,6 +342,7 @@
         },
         ko: {
           pageTitle: '복숭아 피트니스 · 틀린그림찾기',
+          backRoom: '역도복숭 방으로',
           title: '복숭아 피트니스 · 틀린그림찾기',
           foundLabel: '찾음: ',
           timeLabel: '시간: ',
@@ -529,6 +568,13 @@
           applyLang();
         }
       });
+
+      try {
+        if (window.self !== window.top) {
+          const nav = document.getElementById('standaloneNav');
+          if (nav) nav.hidden = true;
+        }
+      } catch (_) {}
 
       applyLang();
       startTimer();

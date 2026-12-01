@@ -1,5 +1,5 @@
 /*
- * 课件 P54：网页版跟着光标走的「呆呆柚」小宠（单文件接入）
+ * 网页版跟着光标走的「呆呆柚」小宠（单文件接入）
  * 状态机：
  *   WALK（跟随：平滑移向距光标 60px 处，向左走时水平翻转，轻盈摇摆）
  *   -> IDLE（到达停下）
@@ -7,17 +7,22 @@
  *   -> SLEEP（光标 20 秒不动，进入午睡发呆 + Zzz）
  *   CLICK -> SURPRISED（点击惊讶 + 呆呆柚中/韩双语台词气泡）
  *   DRAG  -> 拖动抓起任意移动，放开后继续慢悠悠跟随
- *   移动端：走到最后一次触摸位置
+ *   移动端：紧凑贴边停靠不遮挡主按钮，走到最后一次触摸位置
  *   条件：requestAnimationFrame、离开页面停止、支持 prefers-reduced-motion、角落隐藏开关持久化
  */
 (function () {
   'use strict';
 
   const STORAGE_HIDDEN_KEY = 'daidaiyou_pet_hidden_v1';
-  const SIZE = 78;
+  const DESKTOP_SIZE = 78;
+  const MOBILE_SIZE = 58;
   const STOP_DIST = 60;
   const SLEEP_MS = 20000;
   const LOOK_DELAY_MS = 3000;
+
+  function getPetSize() {
+    return window.innerWidth <= 640 ? MOBILE_SIZE : DESKTOP_SIZE;
+  }
 
   // 根据脚本路径自动解析资源目录
   const currentScript = document.currentScript;
@@ -48,8 +53,8 @@
       position: fixed;
       left: 0;
       top: 0;
-      width: ${SIZE}px;
-      height: ${SIZE}px;
+      width: ${DESKTOP_SIZE}px;
+      height: ${DESKTOP_SIZE}px;
       z-index: 90;
       pointer-events: auto;
       user-select: none;
@@ -68,7 +73,7 @@
       height: 9px;
       transform: translateX(-50%);
       border-radius: 50%;
-      background: rgba(62, 46, 34, 0.16);
+      background: var(--border-cream-soft);
       filter: blur(2px);
       pointer-events: none;
       z-index: -1;
@@ -77,18 +82,18 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      filter: drop-shadow(0 5px 8px rgba(62, 46, 34, 0.16));
+      filter: drop-shadow(0 5px 8px var(--border-cream-soft));
       transition: transform 0.14s ease;
       pointer-events: none;
     }
     .ddy-pet-bubble {
       position: absolute;
-      bottom: ${SIZE + 6}px;
+      bottom: ${DESKTOP_SIZE + 6}px;
       left: 50%;
       transform: translateX(-50%) translateY(6px);
-      background: #FFFFFF;
-      color: #3E2E22;
-      border: 2px solid #F6D54E;
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--main);
       border-radius: 14px;
       padding: 7px 11px;
       font-size: 12px;
@@ -96,7 +101,7 @@
       line-height: 1.4;
       width: max-content;
       max-width: 210px;
-      box-shadow: 0 8px 18px rgba(62, 46, 34, 0.14);
+      box-shadow: var(--shadow-md);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
@@ -111,7 +116,7 @@
       right: -2px;
       font-size: 14px;
       font-weight: 800;
-      color: #446E13;
+      color: var(--sub-deep);
       opacity: 0;
       pointer-events: none;
       animation: ddyZzzFloat 2s ease-in-out infinite;
@@ -130,18 +135,40 @@
       min-height: 38px;
       padding: 6px 13px;
       border-radius: 999px;
-      border: 1.5px solid #EFE2BD;
-      background: rgba(255, 253, 245, 0.94);
-      color: #3E2E22;
+      border: 1.5px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--text);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(62, 46, 34, 0.12);
+      box-shadow: var(--shadow-sm);
       backdrop-filter: blur(8px);
     }
     .ddy-pet-toggle:hover {
-      background: #FFF7D6;
-      border-color: #D9A918;
+      background: var(--main-soft);
+      border-color: var(--main-deep);
+    }
+    @media (max-width: 640px) {
+      .ddy-pet-root {
+        width: ${MOBILE_SIZE}px;
+        height: ${MOBILE_SIZE}px;
+      }
+      .ddy-pet-root::after {
+        width: 34px;
+        height: 7px;
+      }
+      .ddy-pet-bubble {
+        bottom: ${MOBILE_SIZE + 6}px;
+        max-width: 170px;
+        font-size: 11.5px;
+      }
+      .ddy-pet-toggle {
+        right: 10px;
+        bottom: 10px;
+        min-height: 34px;
+        padding: 5px 11px;
+        font-size: 11.5px;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       .ddy-pet-zzz { animation: none; }
@@ -202,9 +229,11 @@
     }
   });
 
-  // 状态机变量
-  let posX = Math.max(24, window.innerWidth - 130);
-  let posY = Math.max(90, window.innerHeight - 150);
+  // 状态机变量（移动端默认贴右下角按钮上方停靠，避免遮挡首屏按钮）
+  const initSize = getPetSize();
+  const isInitMobile = window.innerWidth <= 640;
+  let posX = Math.max(12, window.innerWidth - initSize - (isInitMobile ? 12 : 52));
+  let posY = Math.max(90, window.innerHeight - initSize - (isInitMobile ? 54 : 72));
   let targetX = posX;
   let targetY = posY;
   let facingLeft = false;
@@ -246,8 +275,10 @@
   }
 
   function applyTransform(bobY, tiltDeg) {
-    const cx = Math.max(8, Math.min(window.innerWidth - SIZE - 8, posX));
-    const cy = Math.max(64, Math.min(window.innerHeight - SIZE - 56, posY));
+    const size = getPetSize();
+    const bottomReserve = window.innerWidth <= 640 ? 48 : 56;
+    const cx = Math.max(8, Math.min(window.innerWidth - size - 8, posX));
+    const cy = Math.max(64, Math.min(window.innerHeight - size - bottomReserve, posY));
     posX = cx;
     posY = cy;
     root.style.transform = `translate3d(${Math.round(cx)}px, ${Math.round(cy)}px, 0)`;
@@ -269,16 +300,18 @@
   // 鼠标跟随 & 手机触摸跟随
   window.addEventListener('mousemove', (e) => {
     if (dragging) return;
-    targetX = e.clientX - SIZE / 2;
-    targetY = e.clientY - SIZE / 2;
+    const size = getPetSize();
+    targetX = e.clientX - size / 2;
+    targetY = e.clientY - size / 2;
     wakeUp();
   }, { passive: true });
 
   window.addEventListener('touchstart', (e) => {
     if (dragging || !e.touches || !e.touches[0]) return;
     if (e.target === root || root.contains(e.target) || e.target === toggleBtn) return;
-    targetX = e.touches[0].clientX - SIZE / 2;
-    targetY = e.touches[0].clientY - SIZE / 2;
+    const size = getPetSize();
+    targetX = e.touches[0].clientX - size / 2;
+    targetY = e.touches[0].clientY - size / 2;
     wakeUp();
   }, { passive: true });
 
@@ -348,8 +381,9 @@
 
     // 开启“减少动态效果”时不走动，只在角落原地换表情
     if (reducedMotionQuery.matches) {
-      posX = window.innerWidth - SIZE - 20;
-      posY = window.innerHeight - SIZE - 62;
+      const size = getPetSize();
+      posX = window.innerWidth - size - 14;
+      posY = window.innerHeight - size - 54;
       if (now < surprisedUntil) {
         setPetState('surprised');
       } else if (now - lastInputTime > SLEEP_MS) {

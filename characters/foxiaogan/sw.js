@@ -1,12 +1,12 @@
 const CACHE_PREFIX = 'foshou-room-v';
-const CACHE_NAME = `${CACHE_PREFIX}30`;
+const CACHE_NAME = `${CACHE_PREFIX}34`;
 const ASSETS = [
   './',
   './index.html',
   '../../css/common.css?v=13',
   '../../css/town.css?v=6',
-  './style.css?v=28',
-  './room.js?v=30',
+  './style.css?v=31',
+  './room.js?v=32',
   './manifest.json',
   './follow/walker.js?v=25',
   './assets/showcase/merch-glass-cup.jpg',
@@ -19,6 +19,8 @@ const ASSETS = [
   './assets/sprite/sleep.png',
   './assets/sprite/surprised.png',
   './assets/stickers/sheet.jpg',
+  './assets/stickers/daily-moments-sheet.png',
+  './assets/stickers/expressive-moods-sheet.png',
   './comics/comic01-zh.jpg',
   './comics/comic01-ko.jpg',
   './comics/comic02-zh.jpg',

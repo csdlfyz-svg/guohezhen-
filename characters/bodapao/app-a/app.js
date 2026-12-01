@@ -3,6 +3,7 @@
 
   // 只使用一个 localStorage 键（P41 规范）
   const STORAGE_KEY = 'bodapao_luck_diary_v1';
+  const TOWN_LANG_KEY = 'guohe_lang_v1';
 
   // 表情资源映射表（P32 规范）
   const EXPRESSIONS = {
@@ -20,6 +21,7 @@
 
   // 所有页面文字集中到 TEXT = { key: { ko, zh } }（P32 规范）
   const TEXT = {
+    backRoom: { zh: '返回菠大炮房间', ko: '보대포 방으로' },
     appTitle: { zh: '好运分享日记', ko: '행운 나눔 일기' },
     appSub: { zh: '菠大炮 · 阳光幸运星', ko: '파대포 · 햇살 행운요정' },
     langToggle: { zh: '한국어', ko: '中文' },
@@ -260,19 +262,37 @@
     };
   }
 
+  function resolveInitialLang(storedLang) {
+    try {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'ko' || q === 'zh') return q;
+    } catch (_) {}
+    try {
+      const s = sessionStorage.getItem(TOWN_LANG_KEY);
+      if (s === 'ko' || s === 'zh') return s;
+    } catch (_) {}
+    return storedLang === 'ko' ? 'ko' : 'zh';
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
+      if (!raw) {
+        const base = defaultState();
+        base.lang = resolveInitialLang(base.lang);
+        return base;
+      }
       const parsed = JSON.parse(raw);
       return {
-        lang: parsed.lang === 'ko' ? 'ko' : 'zh',
+        lang: resolveInitialLang(parsed.lang),
         introSeen: Boolean(parsed.introSeen),
         entries: parsed.entries && typeof parsed.entries === 'object' ? parsed.entries : {},
         gifts: parsed.gifts && typeof parsed.gifts === 'object' ? parsed.gifts : {}
       };
     } catch {
-      return defaultState();
+      const base = defaultState();
+      base.lang = resolveInitialLang(base.lang);
+      return base;
     }
   }
 
@@ -379,6 +399,8 @@
   // --- 渲染模块 ---
   function renderTexts() {
     document.documentElement.lang = state.lang === 'ko' ? 'ko' : 'zh-CN';
+    const backEl = document.getElementById('t-backRoom');
+    if (backEl) backEl.textContent = t('backRoom');
     document.getElementById('t-appTitle').textContent = t('appTitle');
     document.getElementById('t-appSub').textContent = t('appSub');
     document.getElementById('btn-lang').textContent = t('langToggle');
@@ -843,13 +865,24 @@
   }
 
   // --- 事件绑定 ---
-  document.getElementById('btn-lang').addEventListener('click', () => {
-    state.lang = state.lang === 'zh' ? 'ko' : 'zh';
+  function applyLang(nextLang) {
+    state.lang = nextLang === 'ko' ? 'ko' : 'zh';
+    try { sessionStorage.setItem(TOWN_LANG_KEY, state.lang); } catch (_) {}
     saveState();
     renderAll();
     evaluateInitialSituation();
     if (!document.getElementById('intro-modal').classList.contains('hidden')) {
       renderIntroCard();
+    }
+  }
+
+  document.getElementById('btn-lang').addEventListener('click', () => {
+    applyLang(state.lang === 'zh' ? 'ko' : 'zh');
+  });
+
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'bodapao-lang' && (e.data.lang === 'zh' || e.data.lang === 'ko')) {
+      if (e.data.lang !== state.lang) applyLang(e.data.lang);
     }
   });
 
@@ -897,8 +930,16 @@
 
   // 注册 Service Worker（在 http/https 下生效，file:// 下安全忽略）
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=4').then((reg) => reg.update()).catch(() => {});
   }
+
+  // 嵌入父页预览时隐藏独立返回条
+  try {
+    if (window.self !== window.top) {
+      document.getElementById('standalone-nav')?.classList.add('hidden');
+    }
+  } catch (_) {}
+  try { sessionStorage.setItem(TOWN_LANG_KEY, state.lang); } catch (_) {}
 
   // 初始化
   renderAll();

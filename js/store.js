@@ -102,26 +102,71 @@ export function prefersReducedMotion() {
   return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/* 温和的绘本翻页式滚动浮现（开启减少动态时立即可见） */
+/* 温和的绘本翻页式滚动浮现（开启减少动态时立即可见，含快速滚动兜底） */
 export function observeReveals(root = document) {
-  const nodes = root.querySelectorAll('.reveal-up');
+  const nodes = Array.from(root.querySelectorAll('.reveal-up:not(.is-revealed)'));
   if (!nodes.length) return;
   if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
     nodes.forEach((el) => el.classList.add('is-revealed'));
     return;
   }
-  const io = new IntersectionObserver(
+
+  const pending = new Set(nodes);
+  const revealNode = (el, io) => {
+    el.classList.add('is-revealed');
+    pending.delete(el);
+    if (io) io.unobserve(el);
+  };
+
+  let io = null;
+  let scrollRaf = 0;
+
+  const sweepVisible = () => {
+    scrollRaf = 0;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    pending.forEach((el) => {
+      if (!el.isConnected) {
+        pending.delete(el);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 120) {
+        revealNode(el, io);
+      }
+    });
+    if (pending.size === 0) {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (io) io.disconnect();
+    }
+  };
+
+  const onScroll = () => {
+    if (!scrollRaf) {
+      scrollRaf = requestAnimationFrame(sweepVisible);
+    }
+  };
+
+  io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          io.unobserve(entry.target);
+        if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 900) + 60) {
+          revealNode(entry.target, io);
         }
       });
+      if (pending.size === 0) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        io.disconnect();
+      }
     },
-    { rootMargin: '0px 0px 40px 0px', threshold: 0.01 }
+    { rootMargin: '120px 0px 140px 0px', threshold: 0.01 }
   );
+
   nodes.forEach((el) => io.observe(el));
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  sweepVisible();
 }
 
 export function getCssToken(tokenName) {

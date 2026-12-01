@@ -10,10 +10,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
+    <div id="standalone-nav" class="standalone-nav">
+      <a id="btn-back-room" class="back-room-chip" href="../index.html" target="_top">
+        <span aria-hidden="true">‹</span>
+        <span id="t-backRoom">返回菠大炮房间</span>
+      </a>
+    </div>
+
     <!-- 顶部栏 -->
     <header class="topbar">
       <div class="brand">
@@ -136,6 +143,6 @@
   <!-- 隐藏 Canvas 用于导出 1080×1350 结果卡 -->
   <canvas id="share-canvas" width="1080" height="1350" class="hidden"></canvas>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

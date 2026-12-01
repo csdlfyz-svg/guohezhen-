@@ -66,11 +66,24 @@
       gameIntroTitle: '和青苹果小姐一起出发！',
       gameIntroDesc: '先看一下游戏真实启动画面，点击“开始游戏”即可打开你制作的跑酷小游戏。',
       gameStartTitle: '青苹果大冒险：创意奇境版',
-      gameStartDesc: '操控青苹果角色向前冒险，收集道具并完成关卡。游戏由你提供的 Gemini 页面运行，保留原始游戏操作与玩法。',
-      gameStartBtn: '🍏 开始游戏 ↗',
-      gameNote: '如果下方嵌入区域无法显示，请点击“开始游戏”在新页面游玩。这是第三方页面的嵌入权限限制，不是图片展示问题。',
-      gameEmbedTitle: '网页内尝试游玩',
-      gameOpenNewBtn: '在独立页面打开游戏 ↗',
+      gameStartDesc: '操控青苹果角色向前冒险，收集信件与青苹果、跳过路障完成挑战。下方已内置可直接畅玩的网页版，也可点击按钮前往原版 Gemini 页面体验。',
+      gamePlayHereBtn: '▶ 直接在下方开玩',
+      gameStartBtn: '🍏 打开原版 Gemini 页面 ↗',
+      gameNote: '原版第三方页面受嵌入策略限制无法直接内嵌，我们已为你保留外链入口，并在下方内置了手机与电脑都能直接玩的跑酷体验版。',
+      gameEmbedTitle: '🍏 网页内直接试玩 · 果核小路跑酷',
+      gameOpenNewBtn: '在独立页面打开原版 ↗',
+      runnerScoreLabel: '得分',
+      runnerLivesLabel: '生命',
+      runnerBestLabel: '最高分',
+      runnerReadyTitle: '准备好出发送信了吗？',
+      runnerReadyDesc: '轻点画面或按空格 / ↑ 键跳跃，收集信件与青苹果，跳过小石墩！',
+      runnerStartBtn: '▶ 开始跑酷',
+      runnerJumpBtn: '↑ 跳跃（支持二段跳）',
+      runnerPauseBtn: '⏸ 暂停',
+      runnerResumeBtn: '▶ 继续',
+      runnerOverTitle: '这趟送信冒险结束啦！',
+      runnerRetryBtn: '↻ 再跑一局',
+      runnerHint: '电脑：空格 / ↑ / W 跳跃，P 暂停；手机：点击游戏画面或下方跳跃按钮，支持二段跳。',
       compTag: '陪伴小游戏',
       compTitle: '青苹果小姐 · 树屋陪伴小游戏',
       compDesc: '点开就能直接玩！喂食青苹果、一起画画、听她聊天或陪她做伸展休息，维持她的好心情与活力。',
@@ -167,11 +180,24 @@
       gameIntroTitle: '초록 사과 아가씨와 함께 출발해요!',
       gameIntroDesc: '먼저 실제 게임 시작 화면을 확인한 뒤, "게임 시작" 버튼을 누르면 제작한 러닝 미니게임이 열립니다.',
       gameStartTitle: '초록 사과 대모험: 창의 원더랜드 에디션',
-      gameStartDesc: '초록 사과 캐릭터를 조작해 앞으로 모험하며 아이템을 모으고 스테이지를 클리어하세요. 기존 게임 조작과 플레이 방식이 그대로 유지됩니다.',
-      gameStartBtn: '🍏 게임 시작 ↗',
-      gameNote: '아래 임베드 화면이 표시되지 않을 경우 "게임 시작"을 눌러 새 창에서 플레이해 주세요. 이는 외부 페이지의 임베드 권한 제한 때문이며 이미지 오류가 아닙니다.',
-      gameEmbedTitle: '페이지 내에서 바로 플레이',
-      gameOpenNewBtn: '새 창에서 게임 열기 ↗',
+      gameStartDesc: '초록 사과 캐릭터를 조작해 편지와 풋사과를 모으고 장애물을 뛰어넘어 보세요. 아래에서 바로 플레이하거나 새 창에서 원본 페이지를 열 수 있어요.',
+      gamePlayHereBtn: '▶ 아래에서 바로 플레이',
+      gameStartBtn: '🍏 원본 Gemini 페이지 열기 ↗',
+      gameNote: '외부 페이지의 임베드 정책으로 인해 새 창 링크를 유지하면서, 아래에 모바일·PC 모두 바로 즐길 수 있는 웹 러닝 버전을 내장했어요.',
+      gameEmbedTitle: '🍏 페이지 내 바로 플레이 · 과핵 숲길 러너',
+      gameOpenNewBtn: '새 창에서 원본 열기 ↗',
+      runnerScoreLabel: '점수',
+      runnerLivesLabel: '생명',
+      runnerBestLabel: '최고 기록',
+      runnerReadyTitle: '편지 배달 모험을 떠날까요?',
+      runnerReadyDesc: '화면을 탭하거나 스페이스 / ↑ 키로 점프해 편지와 풋사과를 모으고 돌을 피하세요!',
+      runnerStartBtn: '▶ 달리기 시작',
+      runnerJumpBtn: '↑ 점프 (2단 점프)',
+      runnerPauseBtn: '⏸ 일시정지',
+      runnerResumeBtn: '▶ 계속하기',
+      runnerOverTitle: '이번 배달 모험이 끝났어요!',
+      runnerRetryBtn: '↻ 다시 도전',
+      runnerHint: 'PC: 스페이스 / ↑ / W 점프, P 일시정지 · 모바일: 화면 탭 또는 아래 점프 버튼 (2단 점프 지원).',
       compTag: '동행 미니게임',
       compTitle: '초록 사과 아가씨 · 트리하우스 동행 미니게임',
       compDesc: '열자마자 바로 플레이! 사과 간식을 나누고, 함께 그림을 그리고, 이야기를 나누며 기분과 활력을 돌봐주세요.',
@@ -417,5 +443,365 @@
         renderComp(lines[getLangKey()].reset);
       });
     }
+  })();
+
+  /* 内置可玩 HTML5 Canvas 跑酷小游戏：果核小路跑酷（零外部依赖，全令牌色值） */
+  (function initRunnerGame() {
+    const canvas = document.getElementById('runnerCanvas');
+    const stage = document.getElementById('runnerStage');
+    const overlay = document.getElementById('runnerOverlay');
+    const overlayTitle = document.getElementById('runnerOverlayTitle');
+    const overlayDesc = document.getElementById('runnerOverlayDesc');
+    const startBtn = document.getElementById('runnerStartBtn');
+    const jumpBtn = document.getElementById('runnerJumpBtn');
+    const pauseBtn = document.getElementById('runnerPauseBtn');
+    const scrollBtn = document.getElementById('scrollToRunnerBtn');
+    const scoreEl = document.getElementById('runnerScoreVal');
+    const livesEl = document.getElementById('runnerLivesVal');
+    const bestEl = document.getElementById('runnerBestVal');
+    if (!canvas || !canvas.getContext) return;
+
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const GROUND_Y = 296;
+    const BEST_KEY = 'apple_runner_best_v1';
+
+    const heroSprite = new Image();
+    heroSprite.src = 'assets/apple-girl-cutout.png';
+
+    let bestScore = 0;
+    try { bestScore = Number(localStorage.getItem(BEST_KEY) || 0) || 0; } catch (_) {}
+    if (bestEl) bestEl.textContent = bestScore;
+
+    let running = false;
+    let paused = false;
+    let rafId = null;
+    let lastTs = 0;
+    let score = 0;
+    let lives = 3;
+    let speed = 260;
+    let distance = 0;
+    let spawnObsTimer = 1.2;
+    let spawnItemTimer = 0.7;
+    let invulnTimer = 0;
+
+    const player = { x: 96, y: GROUND_Y, w: 66, h: 74, vy: 0, jumps: 0 };
+    const obstacles = [];
+    const items = [];
+    const pops = [];
+
+    function tok(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function curLang() {
+      const btn = document.querySelector('.lang button.on');
+      return btn && btn.dataset.lang === 'ko' ? 'ko' : 'zh';
+    }
+
+    function syncHud() {
+      if (scoreEl) scoreEl.textContent = Math.floor(score);
+      if (livesEl) livesEl.textContent = '♥'.repeat(Math.max(0, lives)) || '—';
+      if (bestEl) bestEl.textContent = bestScore;
+    }
+
+    function resetRun() {
+      score = 0;
+      lives = 3;
+      speed = 265;
+      distance = 0;
+      spawnObsTimer = 1.1;
+      spawnItemTimer = 0.6;
+      invulnTimer = 0;
+      player.y = GROUND_Y;
+      player.vy = 0;
+      player.jumps = 0;
+      obstacles.length = 0;
+      items.length = 0;
+      pops.length = 0;
+      syncHud();
+    }
+
+    function doJump() {
+      if (!running) {
+        startRun();
+        return;
+      }
+      if (paused) return;
+      if (player.jumps < 2) {
+        player.vy = player.jumps === 0 ? -560 : -490;
+        player.jumps += 1;
+      }
+    }
+
+    function startRun() {
+      resetRun();
+      running = true;
+      paused = false;
+      if (overlay) overlay.classList.add('hidden');
+      const d = i18nData[curLang()] || i18nData.zh;
+      if (pauseBtn) pauseBtn.textContent = d.runnerPauseBtn;
+      lastTs = performance.now();
+      if (!rafId) rafId = requestAnimationFrame(loop);
+    }
+
+    function setPaused(nextPaused) {
+      if (!running) return;
+      paused = nextPaused;
+      const d = i18nData[curLang()] || i18nData.zh;
+      if (pauseBtn) pauseBtn.textContent = paused ? d.runnerResumeBtn : d.runnerPauseBtn;
+      if (!paused) {
+        lastTs = performance.now();
+        if (!rafId) rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    function endRun() {
+      running = false;
+      paused = false;
+      const finalScore = Math.floor(score);
+      if (finalScore > bestScore) {
+        bestScore = finalScore;
+        try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch (_) {}
+      }
+      syncHud();
+      const l = curLang();
+      const d = i18nData[l] || i18nData.zh;
+      if (overlayTitle) overlayTitle.textContent = d.runnerOverTitle;
+      if (overlayDesc) {
+        overlayDesc.textContent = l === 'ko'
+          ? `이번 점수 ${finalScore}점 · 최고 기록 ${bestScore}점! 다시 도전해 볼까요?`
+          : `本局得分 ${finalScore} 分 · 最高纪录 ${bestScore} 分！再来一局吧～`;
+      }
+      if (startBtn) startBtn.textContent = d.runnerRetryBtn;
+      if (overlay) overlay.classList.remove('hidden');
+    }
+
+    function drawFrame() {
+      const cSkyTop = tok('--qpg-surface-chip');
+      const cSkyBot = tok('--qpg-cream');
+      const cHill = tok('--qpg-surface-tag');
+      const cGround = tok('--qpg-lime');
+      const cTrack = tok('--qpg-surface-fact');
+      const cInk = tok('--qpg-brown');
+      const cDeep = tok('--qpg-deep');
+      const cGold = tok('--qpg-gold');
+      const cWhite = tok('--qpg-white');
+
+      const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      sky.addColorStop(0, cSkyTop);
+      sky.addColorStop(1, cSkyBot);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      /* Rolling parallax hills */
+      ctx.fillStyle = cHill;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      const off = (distance * 0.25) % 240;
+      for (let x = -240; x <= W + 240; x += 120) {
+        ctx.quadraticCurveTo(x - off + 60, GROUND_Y - 78, x - off + 120, GROUND_Y - 22);
+      }
+      ctx.lineTo(W, GROUND_Y);
+      ctx.closePath();
+      ctx.fill();
+
+      /* Ground strip */
+      ctx.fillStyle = cGround;
+      ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+      ctx.fillStyle = cTrack;
+      ctx.fillRect(0, GROUND_Y + 12, W, H - GROUND_Y - 12);
+
+      /* Dashed road pebbles */
+      ctx.fillStyle = cDeep;
+      const dashOff = distance % 72;
+      for (let x = -dashOff; x < W + 72; x += 72) {
+        ctx.fillRect(x, GROUND_Y + 32, 26, 4);
+      }
+
+      /* Collectibles (Letters & Green Apples) */
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      items.forEach((it) => {
+        ctx.fillStyle = it.kind === 'apple' ? cHill : cWhite;
+        ctx.strokeStyle = it.kind === 'apple' ? cDeep : cGold;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(it.x, it.y, 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '20px sans-serif';
+        ctx.fillText(it.kind === 'apple' ? '🍏' : '💌', it.x, it.y + 1);
+      });
+
+      /* Obstacles (Cute smooth meadow stones / logs) */
+      obstacles.forEach((ob) => {
+        ctx.fillStyle = cInk;
+        ctx.beginPath();
+        ctx.roundRect(ob.x, GROUND_Y - ob.h, ob.w, ob.h, 10);
+        ctx.fill();
+        ctx.fillStyle = cGold;
+        ctx.fillRect(ob.x + 6, GROUND_Y - ob.h + 7, ob.w - 12, 4);
+      });
+
+      /* Player shadow */
+      const heightAbove = Math.max(0, GROUND_Y - player.y);
+      const shadowScale = Math.max(0.45, 1 - heightAbove / 240);
+      ctx.fillStyle = cDeep;
+      ctx.globalAlpha = 0.18 * shadowScale;
+      ctx.beginPath();
+      ctx.ellipse(player.x + player.w * 0.5, GROUND_Y + 5, 24 * shadowScale, 6 * shadowScale, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      /* Player figurine */
+      if (invulnTimer <= 0 || Math.floor(invulnTimer * 12) % 2 === 0) {
+        const bob = player.jumps === 0 && running ? Math.sin(distance * 0.08) * 3 : 0;
+        if (heroSprite.complete && heroSprite.naturalWidth > 0) {
+          ctx.drawImage(heroSprite, player.x, player.y - player.h + bob, player.w, player.h);
+        } else {
+          ctx.fillStyle = cDeep;
+          ctx.beginPath();
+          ctx.arc(player.x + 32, player.y - 34 + bob, 26, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      /* Score pops */
+      ctx.font = 'bold 16px sans-serif';
+      pops.forEach((p) => {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.good ? cDeep : cInk;
+        ctx.fillText(p.text, p.x, p.y);
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function update(dt) {
+      speed = Math.min(460, speed + dt * 4.5);
+      distance += speed * dt;
+      score += dt * 4;
+      if (invulnTimer > 0) invulnTimer -= dt;
+
+      player.vy += 1480 * dt;
+      player.y += player.vy * dt;
+      if (player.y >= GROUND_Y) {
+        player.y = GROUND_Y;
+        player.vy = 0;
+        player.jumps = 0;
+      }
+
+      spawnObsTimer -= dt;
+      if (spawnObsTimer <= 0) {
+        const h = 32 + Math.floor(Math.random() * 18);
+        obstacles.push({ x: W + 30, w: 34, h });
+        spawnObsTimer = Math.max(1.05, 1.85 - (speed - 265) / 380) + Math.random() * 0.65;
+      }
+
+      spawnItemTimer -= dt;
+      if (spawnItemTimer <= 0) {
+        const kind = Math.random() > 0.45 ? 'apple' : 'letter';
+        const y = GROUND_Y - 54 - Math.random() * 96;
+        items.push({ x: W + 24, y, kind });
+        spawnItemTimer = 0.9 + Math.random() * 0.7;
+      }
+
+      const px = player.x + 14;
+      const py = player.y - player.h + 10;
+      const pw = player.w - 28;
+      const ph = player.h - 14;
+
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const ob = obstacles[i];
+        ob.x -= speed * dt;
+        if (ob.x + ob.w < -20) {
+          obstacles.splice(i, 1);
+          continue;
+        }
+        if (invulnTimer <= 0 && px < ob.x + ob.w - 4 && px + pw > ob.x + 4 && py + ph > GROUND_Y - ob.h + 6) {
+          lives -= 1;
+          invulnTimer = 1.1;
+          pops.push({ x: player.x + 32, y: player.y - player.h - 6, text: '-1 ♥', life: 1, good: false });
+          if (lives <= 0) {
+            endRun();
+            return;
+          }
+        }
+      }
+
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.x -= speed * dt;
+        if (it.x < -30) {
+          items.splice(i, 1);
+          continue;
+        }
+        const dx = (px + pw * 0.5) - it.x;
+        const dy = (py + ph * 0.5) - it.y;
+        if (dx * dx + dy * dy < 36 * 36) {
+          const pts = it.kind === 'apple' ? 15 : 10;
+          score += pts;
+          pops.push({ x: it.x, y: it.y - 8, text: `+${pts}`, life: 1, good: true });
+          items.splice(i, 1);
+        }
+      }
+
+      for (let i = pops.length - 1; i >= 0; i--) {
+        pops[i].y -= 42 * dt;
+        pops[i].life -= dt * 1.4;
+        if (pops[i].life <= 0) pops.splice(i, 1);
+      }
+
+      syncHud();
+    }
+
+    function loop(ts) {
+      rafId = null;
+      if (!running || paused) {
+        drawFrame();
+        return;
+      }
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      update(dt);
+      drawFrame();
+      if (running && !paused) rafId = requestAnimationFrame(loop);
+    }
+
+    if (startBtn) startBtn.addEventListener('click', startRun);
+    if (jumpBtn) jumpBtn.addEventListener('click', doJump);
+    if (pauseBtn) pauseBtn.addEventListener('click', () => setPaused(!paused));
+    if (scrollBtn) {
+      scrollBtn.addEventListener('click', () => {
+        const wrap = document.getElementById('runnerGameWrap');
+        if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!running) startRun();
+      });
+    }
+    if (stage) {
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a')) return;
+        doJump();
+      });
+    }
+    window.addEventListener('keydown', (e) => {
+      const gamePanel = document.getElementById('game');
+      if (!gamePanel || !gamePanel.classList.contains('active')) return;
+      if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+        if (running) {
+          e.preventDefault();
+          doJump();
+        }
+      } else if (e.code === 'KeyP' && running) {
+        setPaused(!paused);
+      }
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && running && !paused) setPaused(true);
+    });
+
+    heroSprite.addEventListener('load', drawFrame);
+    drawFrame();
   })();
 })();

@@ -105,6 +105,7 @@
     const diaryWrap = document.getElementById('diaryWrap');
     const gameFrame = document.getElementById('gameFrame');
     const diaryFrame = document.getElementById('diaryFrame');
+    const launchGame = document.getElementById('launchGameBtn');
 
     if (mode === 'menu') {
       pauseGameFrame();
@@ -122,8 +123,8 @@
     if (mode === 'game') {
       if (gameWrap) gameWrap.hidden = false;
       if (diaryWrap) diaryWrap.hidden = true;
-      if (gameFrame && !gameFrame.getAttribute('src')) {
-        gameFrame.setAttribute('src', './app.html?v=1');
+      if (gameFrame && launchGame && !gameFrame.hasAttribute('src')) {
+        gameFrame.src = launchGame.href;
       } else {
         syncIframeLang(gameFrame);
       }
@@ -357,9 +358,27 @@
     const launchGame = document.getElementById('launchGameBtn');
     const launchDiary = document.getElementById('launchDiaryBtn');
     const appBack = document.getElementById('appBackBtn');
-    if (launchGame) launchGame.addEventListener('click', () => openApp('game'));
+    if (launchGame) launchGame.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (location.hash !== '#panel-app') history.replaceState(history.state, '', '#panel-app');
+      if (matchMedia('(max-width: 860px), (pointer: coarse)').matches) return;
+      event.preventDefault();
+      openApp('game');
+      appBack?.focus({ preventScroll: true });
+      appBack?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
     if (launchDiary) launchDiary.addEventListener('click', () => openApp('diary'));
-    if (appBack) appBack.addEventListener('click', () => openApp('menu'));
+    if (appBack) appBack.addEventListener('click', () => {
+      const opener = activeApp === 'game' ? launchGame : launchDiary;
+      openApp('menu');
+      opener?.focus();
+    });
+    if (location.hash === '#panel-app') {
+      showTab('app', false);
+      if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        document.getElementById('panel-app')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    }
 
     const gameFrame = document.getElementById('gameFrame');
     const diaryFrame = document.getElementById('diaryFrame');
@@ -369,7 +388,9 @@
     // 接收子应用返回或数据变更通知
     window.addEventListener('message', (e) => {
       if (e.data === 'return-home') {
+        const opener = activeApp === 'game' ? launchGame : launchDiary;
         openApp('menu');
+        opener?.focus();
       } else if (e.data === 'sxj-stats-updated') {
         refreshAppStats();
       }

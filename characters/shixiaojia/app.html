@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>释小迦的果果大冒险</title>
-  <link rel="stylesheet" href="../../css/common.css?v=4" />
+  <link rel="stylesheet" href="../../css/common.css?v=13" />
   <style>
     body.sxj-game {
       margin: 0;
@@ -38,6 +38,9 @@
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
+    }
+    .g-back[hidden] {
+      display: none;
     }
     .g-kicker {
       font-size: 0.74rem;
@@ -89,12 +92,17 @@
       color: var(--sxj-green);
     }
     .g-stage {
-      position: relative;
+      display: grid;
+      align-items: center;
       border: 2px solid var(--sxj-line-strong);
       border-radius: 22px;
       overflow: hidden;
       background: var(--sxj-canvas-sky);
       box-shadow: var(--sxj-shadow-md);
+    }
+    .g-stage > * {
+      grid-area: 1 / 1;
+      min-width: 0;
     }
     canvas {
       display: block;
@@ -103,8 +111,8 @@
       touch-action: none;
     }
     .g-overlay {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      align-self: stretch;
       display: grid;
       place-items: center;
       text-align: center;
@@ -139,7 +147,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 42px;
+      min-height: 44px;
       padding: 10px 18px;
       border-radius: var(--radius-pill);
       background: var(--sxj-grad-btn-green);
@@ -164,6 +172,40 @@
       margin-top: 14px;
       justify-content: center;
     }
+    #leftBtn, #rightBtn {
+      touch-action: none;
+      user-select: none;
+    }
+    @media (max-width: 520px) {
+      body.sxj-game main {
+        padding: 12px 12px 20px;
+      }
+      .g-overlay {
+        padding: 12px;
+      }
+      .g-overlay img {
+        height: 64px;
+        margin-bottom: 6px;
+      }
+      .g-overlay h2 {
+        font-size: 1.1rem;
+      }
+      .g-overlay p {
+        margin-bottom: 10px;
+      }
+      .g-controls {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      #muteBtn {
+        grid-column: 1 / -1;
+        justify-self: center;
+      }
+      .g-controls .g-btn {
+        padding-inline: 6px;
+      }
+    }
     .g-note {
       text-align: center;
       color: var(--sxj-muted);
@@ -175,10 +217,10 @@
 <body class="sxj-game">
   <main>
     <header class="g-head">
-      <button type="button" class="g-back" id="backBtn">
+      <a href="./index.html#panel-app" target="_top" class="g-back" id="backBtn">
         <span aria-hidden="true">←</span>
         <span data-i18n="gameBackBtn">返回小屋</span>
-      </button>
+      </a>
       <span class="g-kicker">SHI XIAO JIA · MINI GAME</span>
     </header>
 
@@ -198,7 +240,7 @@
     </div>
 
     <div class="g-stage">
-      <canvas id="field" width="720" height="420" aria-label="果果收集游戏"></canvas>
+      <canvas id="field" width="720" height="420" tabindex="-1" data-i18n-aria="gameCanvasLabel" aria-label="果果收集游戏"></canvas>
       <div class="g-overlay" id="overlay">
         <div class="g-overlay-card">
           <img id="mascot" src="./assets/char-cutout.png" alt="释小迦" width="108" height="124" />
@@ -218,7 +260,7 @@
     <p class="g-note" data-i18n="gameControlNote">电脑：← → 或 A / D，空格暂停；手机：拖动画面或按住方向按钮。</p>
   </main>
 
-  <script src="./i18n.js?v=1"></script>
+  <script src="./i18n.js?v=4"></script>
   <script>
     (function () {
       'use strict';
@@ -249,6 +291,7 @@
       let items = [];
       let lastTs = 0;
       let keys = {};
+      let fieldPointer = null;
       let muted = false;
       let audioCtx = null;
       let best = 0;
@@ -277,7 +320,7 @@
         if (muted) return;
         try {
           audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.frequency.value = freq;
@@ -361,6 +404,7 @@
         }
         keys = {};
         $('overlay').hidden = true;
+        canvas.focus({ preventScroll: true });
         $('pauseBtn').textContent = t('gameBtnPause');
         playTone(520);
         syncHud(true);
@@ -465,11 +509,10 @@
         }
       }
 
-      $('backBtn').addEventListener('click', () => {
-        if (window.parent && window.parent !== window) {
+      $('backBtn').addEventListener('click', (event) => {
+        if (window.parent !== window && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+          event.preventDefault();
           window.parent.postMessage('return-home', '*');
-        } else {
-          window.location.href = './index.html';
         }
       });
 
@@ -481,7 +524,7 @@
       });
 
       function handleKey(e, isDown) {
-        if (e.key === ' ' && isDown && (mode === 'playing' || mode === 'paused')) {
+        if (e.key === ' ' && isDown && !e.target.closest?.('button, a') && (mode === 'playing' || mode === 'paused')) {
           e.preventDefault();
           if (mode === 'playing') pause();
           else begin();
@@ -500,12 +543,13 @@
       [['leftBtn', 'left'], ['rightBtn', 'right']].forEach(([btnId, dir]) => {
         const btn = $(btnId);
         btn.addEventListener('pointerdown', (e) => {
-          btn.setPointerCapture(e.pointerId);
+          btn.setPointerCapture?.(e.pointerId);
           keys[dir] = true;
         });
         const stop = () => { keys[dir] = false; };
         btn.addEventListener('pointerup', stop);
         btn.addEventListener('pointercancel', stop);
+        btn.addEventListener('lostpointercapture', stop);
       });
 
       function moveToPointer(e) {
@@ -514,11 +558,19 @@
         x = Math.max(46, Math.min(674, ((e.clientX - rect.left) * 720) / rect.width));
       }
       canvas.addEventListener('pointerdown', (e) => {
-        canvas.setPointerCapture(e.pointerId);
+        if (mode !== 'playing' || fieldPointer !== null || e.button !== 0) return;
+        fieldPointer = e.pointerId;
+        canvas.setPointerCapture?.(e.pointerId);
         moveToPointer(e);
       });
       canvas.addEventListener('pointermove', (e) => {
-        if (e.buttons) moveToPointer(e);
+        if (fieldPointer === e.pointerId) moveToPointer(e);
+      });
+      const releasePointer = (e) => {
+        if (fieldPointer === e.pointerId) fieldPointer = null;
+      };
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((name) => {
+        canvas.addEventListener(name, releasePointer);
       });
 
       document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
@@ -537,6 +589,12 @@
 
       mascot.addEventListener('load', drawScene);
       document.addEventListener('DOMContentLoaded', () => {
+        try {
+          if (window.self !== window.top) {
+            const back = $('backBtn');
+            if (back) back.hidden = true;
+          }
+        } catch (_) {}
         document.title = t('gamePageTitle');
         syncHud(true);
         syncOverlayTexts();

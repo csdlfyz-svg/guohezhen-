@@ -18,7 +18,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body.bdp-page {
+html {
+  margin: 0;
+  padding: 0;
+}
+
+body.bdp-page {
   margin: 0;
   padding: 0;
   background-color: var(--bg);
@@ -26,7 +31,7 @@ html, body.bdp-page {
   color: var(--ink);
   font-family: "Noto Sans SC", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .bdp-page :focus-visible {
@@ -782,6 +787,48 @@ html, body.bdp-page {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.phone-preview-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.phone-preview-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bdp-surface-tabs);
+  padding: 4px;
+  border-radius: 12px;
+}
+
+.preview-switch-btn {
+  min-height: 34px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.preview-switch-btn.is-active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--bdp-shadow-tab);
+}
+
+.preview-app-btn.is-active {
+  background: var(--sub);
+  color: var(--card);
 }
 
 .phone-bezel {
@@ -955,5 +1002,10 @@ html, body.bdp-page {
   }
   .hero-info h1 {
     font-size: 21px;
+  }
+  .phone-bezel {
+    height: min(640px, 78dvh);
+    border-width: 4px;
+    border-radius: 24px;
   }
 }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/common.css?v=13" />
-  <link rel="stylesheet" href="./home.css?v=1" />
+  <link rel="stylesheet" href="./home.css?v=3" />
   <link rel="stylesheet" href="../../css/town.css?v=6">
 </head>
 <body class="bdp-page town-room">
@@ -196,8 +196,8 @@
             </div>
           </div>
           <div class="app-card-actions">
-            <button class="primary-btn preview-app-btn" data-src="./app-a/index.html" data-name="好运分享日记" type="button" id="t-previewA">在此页试玩</button>
-            <a class="ghost-btn" href="./app-a/index.html" target="_blank" rel="noopener" id="t-openA">全屏打开 ↗</a>
+            <button class="primary-btn preview-app-btn" data-app="appA" data-src="./app-a/index.html" type="button" id="t-previewA">在此页试玩</button>
+            <a class="ghost-btn" href="./app-a/index.html?v=4" target="_blank" rel="noopener" id="t-openA">全屏打开 ↗</a>
           </div>
         </article>
 
@@ -211,8 +211,8 @@
             </div>
           </div>
           <div class="app-card-actions">
-            <button class="primary-btn preview-app-btn" data-src="./app-b/index.html" data-name="阳光幸运一签" type="button" id="t-previewB">在此页试玩</button>
-            <a class="ghost-btn" href="./app-b/index.html" target="_blank" rel="noopener" id="t-openB">全屏打开 ↗</a>
+            <button class="primary-btn preview-app-btn" data-app="appB" data-src="./app-b/index.html" type="button" id="t-previewB">在此页试玩</button>
+            <a class="ghost-btn" href="./app-b/index.html?v=4" target="_blank" rel="noopener" id="t-openB">全屏打开 ↗</a>
           </div>
         </article>
       </div>
@@ -220,7 +220,13 @@
       <!-- 内嵌手机模拟框：不离开主页直接试玩 -->
       <div id="phone-preview-wrap" class="card phone-preview-card hidden">
         <div class="phone-preview-bar">
-          <strong id="phone-preview-title">应用预览</strong>
+          <div class="phone-preview-meta">
+            <strong id="phone-preview-title">应用预览</strong>
+            <div class="phone-preview-switch" role="group" aria-label="切换预览应用">
+              <button id="btn-switch-appA" class="preview-switch-btn" data-app="appA" type="button">好运分享日记</button>
+              <button id="btn-switch-appB" class="preview-switch-btn" data-app="appB" type="button">阳光幸运一签</button>
+            </div>
+          </div>
           <button id="btn-close-preview" class="ghost-btn" type="button">收起预览</button>
         </div>
         <div class="phone-bezel">
@@ -289,6 +295,6 @@
     <img id="lightbox-img" src="" alt="放大预览" />
   </div>
 
-  <script src="./home.js?v=3"></script>
+  <script src="./home.js?v=5"></script>
 </body>
 </html>

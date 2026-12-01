@@ -129,6 +129,10 @@
     stickerSheetBadge: { zh: '完整总览图', ko: '전체 모음집' },
     stickerSheetTitle: { zh: '佛小柑全套 24 格表情合集', ko: '불소감 24종 이모티콘 전체 시트' },
     downloadSheet: { zh: '保存完整合集大图', ko: '전체 시트 저장' },
+    additionalStickerSheetsTitle: { zh: '更多佛小柑表情包', ko: '불소감 이모티콘 더 보기' },
+    dailyStickerSheet: { zh: '日常小动作 · 24 格', ko: '일상의 작은 몸짓 · 24종' },
+    moodsStickerSheet: { zh: '百变小表情 · 24 格', ko: '다채로운 표정 · 24종' },
+    downloadSheetPng: { zh: '保存 PNG 原图', ko: 'PNG 원본 저장' },
     downloadSingleSticker: { zh: '保存透明表情', ko: '투명 PNG 저장' },
     ariaStickerFilter: { zh: '表情分类筛选', ko: '이모티콘 분류 필터' },
     ariaPrevSticker: { zh: '上一个表情', ko: '이전 이모티콘' },
@@ -621,7 +625,7 @@
   const propQuoteCount = document.getElementById('propQuoteCount');
   const stickerGrid = document.getElementById('stickerGrid');
   const stickerFilterBtns = document.querySelectorAll('[data-sticker-filter]');
-  const openSheetBtn = document.getElementById('openSheetBtn');
+  const sheetButtons = document.querySelectorAll('[data-open-sheet]');
   const comicImg1 = document.getElementById('comicImg1');
   const comicImg2 = document.getElementById('comicImg2');
   const comicImg3 = document.getElementById('comicImg3');
@@ -999,7 +1003,7 @@
       } else if (lightboxState.mode === 'sticker') {
         openStickerLightbox(lightboxState.stickerIndex);
       } else if (lightboxState.mode === 'sheet') {
-        openSheetLightbox();
+        openSheetLightbox(lightboxState.sheetButton);
       } else if (lightboxState.mode === 'prop') {
         openPropLightbox();
       } else if (lightboxState.mode === 'merch') {
@@ -1330,6 +1334,13 @@
   }
   initHeroLoopBackdrop();
 
+  function showStickerSheetsFromHash() {
+    if (location.hash !== '#sticker-sheets') return;
+    if (activeTab !== 'stickers') document.querySelector('[data-tab="stickers"]')?.click();
+    requestAnimationFrame(() => document.getElementById('sticker-sheets')?.scrollIntoView({ behavior: 'instant' }));
+  }
+  window.addEventListener('hashchange', showStickerSheetsFromHash);
+
   // Sticker Category Filters
   stickerFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1383,16 +1394,26 @@
     showLightboxModal();
   }
 
-  function openSheetLightbox() {
-    lightboxState = { mode: 'sheet', comicNum: null, stickerIndex: 0, merchIndex: 0 };
+  function openSheetLightbox(button) {
+    const source = button.querySelector('img');
+    const download = button.closest('article').querySelector('a[download]');
+    const title = TEXT[button.dataset.i18nAria][lang];
+    lightboxState = { mode: 'sheet', sheetButton: button };
     if (lightboxMediaWrap) lightboxMediaWrap.classList.remove('is-sticker');
     if (lightboxImg) {
-      lightboxImg.src = './assets/stickers/sheet.jpg';
-      lightboxImg.alt = TEXT.stickerSheetTitle[lang];
+      lightboxImg.src = source.src;
+      lightboxImg.alt = title;
     }
-    if (lightboxCaption) lightboxCaption.textContent = TEXT.stickerSheetTitle[lang];
+    if (lightboxCaption) lightboxCaption.textContent = title;
     if (lightboxQuote) lightboxQuote.classList.add('hidden');
-    if (lightboxStickerControls) lightboxStickerControls.classList.add('hidden');
+    if (lbDownloadBtn) {
+      lbDownloadBtn.href = download.href;
+      lbDownloadBtn.download = download.download;
+    }
+    if (lbDownloadLabel) lbDownloadLabel.textContent = download.querySelector('span').textContent;
+    if (lbPrevBtn) lbPrevBtn.classList.add('hidden');
+    if (lbNextBtn) lbNextBtn.classList.add('hidden');
+    if (lightboxStickerControls) lightboxStickerControls.classList.remove('hidden');
     showLightboxModal();
   }
 
@@ -1480,10 +1501,12 @@
 
   function closeLightbox() {
     if (!comicLightbox) return;
+    const sheetButton = lightboxState.sheetButton;
     comicLightbox.classList.add('hidden');
     document.documentElement.classList.remove('lightbox-open');
     document.body.classList.remove('lightbox-open');
     lightboxState = { mode: null, comicNum: null, stickerIndex: 0, merchIndex: 0 };
+    sheetButton?.focus({ preventScroll: true });
   }
 
   function triggerPropEasterEgg() {
@@ -1500,7 +1523,12 @@
   document.querySelectorAll('[data-open-comic]').forEach((btn) => {
     btn.addEventListener('click', () => openComicLightbox(btn.getAttribute('data-open-comic')));
   });
-  if (openSheetBtn) openSheetBtn.addEventListener('click', openSheetLightbox);
+  sheetButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      openSheetLightbox(button);
+      lightboxClose?.focus({ preventScroll: true });
+    });
+  });
   if (lbPrevBtn) {
     lbPrevBtn.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1537,6 +1565,15 @@
   window.addEventListener('keydown', (e) => {
     if (comicLightbox && !comicLightbox.classList.contains('hidden')) {
       if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Tab' && lightboxState.mode === 'sheet') {
+        const first = lightboxClose;
+        const last = lbDownloadBtn;
+        const edge = e.shiftKey ? first : last;
+        if (first && last && (document.activeElement === edge || !comicLightbox.contains(document.activeElement))) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+      }
       if (lightboxState.mode === 'sticker' && e.key === 'ArrowLeft') {
         openStickerLightbox(lightboxState.stickerIndex - 1);
       }
@@ -1669,4 +1706,11 @@
   if (teaTimerResetBtn) teaTimerResetBtn.addEventListener('click', () => resetTeaTimer(timerTotalSec));
 
   applyI18n();
+  showStickerSheetsFromHash();
+  if (location.hash === '#sticker-sheets') {
+    const followInitialAnchor = () => {
+      if (activeTab === 'stickers' && location.hash === '#sticker-sheets') showStickerSheetsFromHash();
+    };
+    window.addEventListener('pageshow', followInitialAnchor, { once: true });
+  }
 })();

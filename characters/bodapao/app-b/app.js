@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'bodapao_luck_oracle_v1';
+  const TOWN_LANG_KEY = 'guohe_lang_v1';
 
   const EXPRESSIONS = {
     happy: '../assets/sprite/happy.png',
@@ -15,6 +16,7 @@
   };
 
   const TEXT = {
+    backRoom: { zh: '返回菠大炮房间', ko: '보대포 방으로' },
     appTitle: { zh: '阳光幸运一签', ko: '햇살 행운 한 장' },
     appSub: { zh: '菠大炮 · 阳光幸运星', ko: '파대포 · 햇살 행운요정' },
     langToggle: { zh: '한국어', ko: '中文' },
@@ -122,20 +124,32 @@
     return Math.abs(h);
   }
 
+  function resolveInitialLang(storedLang) {
+    try {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'ko' || q === 'zh') return q;
+    } catch (_) {}
+    try {
+      const s = sessionStorage.getItem(TOWN_LANG_KEY);
+      if (s === 'ko' || s === 'zh') return s;
+    } catch (_) {}
+    return storedLang === 'ko' ? 'ko' : 'zh';
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        return { lang: 'zh', openedDates: {}, customMenu: null };
+        return { lang: resolveInitialLang('zh'), openedDates: {}, customMenu: null };
       }
       const p = JSON.parse(raw);
       return {
-        lang: p.lang === 'ko' ? 'ko' : 'zh',
+        lang: resolveInitialLang(p.lang),
         openedDates: p.openedDates && typeof p.openedDates === 'object' ? p.openedDates : {},
         customMenu: Array.isArray(p.customMenu) && p.customMenu.length === 8 ? p.customMenu : null
       };
     } catch {
-      return { lang: 'zh', openedDates: {}, customMenu: null };
+      return { lang: resolveInitialLang('zh'), openedDates: {}, customMenu: null };
     }
   }
 
@@ -534,6 +548,8 @@
 
   function renderTexts() {
     document.documentElement.lang = state.lang === 'ko' ? 'ko' : 'zh-CN';
+    const backEl = document.getElementById('t-backRoom');
+    if (backEl) backEl.textContent = t('backRoom');
     document.getElementById('t-appTitle').textContent = t('appTitle');
     document.getElementById('t-appSub').textContent = t('appSub');
     document.getElementById('btn-lang').textContent = t('langToggle');
@@ -574,14 +590,25 @@
   }
 
   // 事件绑定
-  document.getElementById('btn-lang').addEventListener('click', () => {
-    state.lang = state.lang === 'zh' ? 'ko' : 'zh';
+  function applyLang(nextLang) {
+    state.lang = nextLang === 'ko' ? 'ko' : 'zh';
+    try { sessionStorage.setItem(TOWN_LANG_KEY, state.lang); } catch (_) {}
     saveState();
     renderTexts();
     renderFortuneView();
     drawWheel();
     if (!document.getElementById('menu-editor').classList.contains('hidden')) {
       renderMenuInputs();
+    }
+  }
+
+  document.getElementById('btn-lang').addEventListener('click', () => {
+    applyLang(state.lang === 'zh' ? 'ko' : 'zh');
+  });
+
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'bodapao-lang' && (e.data.lang === 'zh' || e.data.lang === 'ko')) {
+      if (e.data.lang !== state.lang) applyLang(e.data.lang);
     }
   });
 
@@ -617,8 +644,15 @@
   });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=4').then((reg) => reg.update()).catch(() => {});
   }
+
+  try {
+    if (window.self !== window.top) {
+      document.getElementById('standalone-nav')?.classList.add('hidden');
+    }
+  } catch (_) {}
+  try { sessionStorage.setItem(TOWN_LANG_KEY, state.lang); } catch (_) {}
 
   renderTexts();
   renderFortuneView();

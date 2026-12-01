@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../css/common.css?v=13" />
-  <link rel="stylesheet" href="./style.css?v=28" />
+  <link rel="stylesheet" href="./style.css?v=31" />
   <link rel="stylesheet" href="../../css/town.css?v=6">
 </head>
 <body class="town-room">
@@ -407,8 +407,8 @@
         </div>
         <h2 class="short-title" data-i18n="stickerSheetTitle">佛小柑全套 24 格表情合集</h2>
         <div class="sheet-frame-wrap">
-          <button type="button" class="comic-frame-btn" id="openSheetBtn" data-i18n-aria="comicZoomHint" aria-label="查看大图">
-            <img class="comic-img" src="./assets/stickers/sheet.jpg" alt="佛小柑 24 格表情包合集" loading="lazy" />
+          <button type="button" class="comic-frame-btn" data-open-sheet data-i18n-aria="stickerSheetTitle" aria-label="佛小柑全套 24 格表情合集">
+            <img class="comic-img" src="./assets/stickers/sheet.jpg" width="1024" height="576" alt="佛小柑 24 格表情包合集" loading="lazy" />
             <span class="comic-zoom-hint">
               <svg class="fg-ico fg-ico--sm" width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.8"/><path d="M13.2 13.2L16.8 16.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
               <span data-i18n="comicZoomHint">点击查看大图</span>
@@ -422,6 +422,38 @@
           </a>
         </div>
       </article>
+
+      <section class="sticker-card" id="sticker-sheets" aria-labelledby="additionalStickerSheetsTitle">
+        <h2 class="short-title" id="additionalStickerSheetsTitle" data-i18n="additionalStickerSheetsTitle">更多佛小柑表情包</h2>
+        <div class="sticker-sheet-gallery">
+          <article class="sticker-sheet-item">
+            <h3 class="sticker-sheet-item__title" data-i18n="dailyStickerSheet">日常小动作 · 24 格</h3>
+            <button type="button" class="comic-frame-btn" data-open-sheet data-i18n-aria="dailyStickerSheet" aria-label="日常小动作 · 24 格">
+              <img class="comic-img" src="./assets/stickers/daily-moments-sheet.png" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="comic-zoom-hint" data-i18n="comicZoomHint">点击查看大图</span>
+            </button>
+            <div class="short-actions">
+              <a class="short-action-link" href="./assets/stickers/daily-moments-sheet.png" download="foxiaogan-daily-moments-sheet.png">
+                <svg class="fg-ico" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v9.5M6.5 9.8L10 13.3l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="downloadSheetPng">保存 PNG 原图</span>
+              </a>
+            </div>
+          </article>
+          <article class="sticker-sheet-item">
+            <h3 class="sticker-sheet-item__title" data-i18n="moodsStickerSheet">百变小表情 · 24 格</h3>
+            <button type="button" class="comic-frame-btn" data-open-sheet data-i18n-aria="moodsStickerSheet" aria-label="百变小表情 · 24 格">
+              <img class="comic-img" src="./assets/stickers/expressive-moods-sheet.png" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+              <span class="comic-zoom-hint" data-i18n="comicZoomHint">点击查看大图</span>
+            </button>
+            <div class="short-actions">
+              <a class="short-action-link" href="./assets/stickers/expressive-moods-sheet.png" download="foxiaogan-expressive-moods-sheet.png">
+                <svg class="fg-ico" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v9.5M6.5 9.8L10 13.3l3.5-3.5M4 16h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="downloadSheetPng">保存 PNG 原图</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
     </section>
 
     <!-- Tab 3: Apps Tab (App A, App B + 60°C Tea Steep Timer + 3 Tea Recipes) -->
@@ -1260,7 +1292,7 @@
     </div>
   </div>
 
-  <script src="./room.js?v=30"></script>
+  <script src="./room.js?v=32"></script>
   <script src="./follow/walker.js?v=25"></script>
 </body>
 </html>

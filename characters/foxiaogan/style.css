@@ -547,6 +547,52 @@ main {
 }
 
 @media (max-width: 640px) {
+  .hero-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "pills figure"
+      "title figure"
+      "speech speech";
+    align-items: center;
+    gap: 10px 8px;
+  }
+
+  .hero-left {
+    display: contents;
+  }
+
+  .hero-pills-row {
+    grid-area: pills;
+    position: relative;
+    z-index: 2;
+    align-self: end;
+    min-width: 0;
+  }
+
+  .hero-title {
+    grid-area: title;
+    position: relative;
+    z-index: 2;
+    align-self: start;
+  }
+
+  .hero-char-btn {
+    grid-area: figure;
+    justify-self: end;
+  }
+
+  .hero-speech {
+    grid-area: speech;
+    z-index: 2;
+    max-width: none;
+    min-width: 0;
+    margin-top: 4px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-speech::after,
   .hero-actions {
     display: none;
   }
@@ -1188,6 +1234,39 @@ main {
 @media (min-width: 860px) {
   .sticker-card {
     padding: 26px 28px;
+  }
+}
+
+#sticker-sheets {
+  scroll-margin-block-start: 24px;
+}
+
+.sticker-sheet-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.sticker-sheet-item {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sticker-sheet-item__title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.sticker-sheet-item .short-actions {
+  margin-block: 0;
+}
+
+@media (min-width: 760px) {
+  .sticker-sheet-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

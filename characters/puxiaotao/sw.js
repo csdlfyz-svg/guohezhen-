@@ -1,13 +1,12 @@
 const CACHE_PREFIX = 'jogee-room-v';
-const CACHE_NAME = `${CACHE_PREFIX}3`;
+const CACHE_NAME = `${CACHE_PREFIX}5`;
 const ASSETS = [
   './',
   './index.html',
   '../../css/common.css?v=13',
   '../../css/town.css?v=6',
-  '../../css/common.css?v=9',
   './home.css?v=1',
-  './main.js?v=2',
+  './main.js?v=3',
   './follow.js?v=1',
   './manifest.json',
   './shared/theme.css?v=1',
@@ -57,8 +56,6 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(event.request);
-      if (cached) return cached;
       try {
         const res = await fetch(event.request);
         if (res.status === 200 && res.type === 'basic') {

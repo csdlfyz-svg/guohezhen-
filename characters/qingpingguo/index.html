@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title id="docTitle">青苹果 · 果核广场 | 果核镇</title>
   <link rel="stylesheet" href="../../css/common.css?v=13" />
-  <link rel="stylesheet" href="./home.css?v=1" />
+  <link rel="stylesheet" href="./home.css?v=2" />
   <link rel="stylesheet" href="../../css/town.css?v=6">
 </head>
 <body class="qpg-page town-room">
@@ -171,15 +171,40 @@
             <div class="game-start-copy">
               <span class="smalltag">GAME START</span>
               <h3 data-i18n="gameStartTitle">青苹果大冒险：创意奇境版</h3>
-              <p data-i18n="gameStartDesc">操控青苹果角色向前冒险，收集道具并完成关卡。游戏由你提供的 Gemini 页面运行，保留原始游戏操作与玩法。</p>
-              <a class="btn" href="https://share.gemini.google/Dwy8TrMd1lSz" target="_blank" rel="noopener" data-i18n="gameStartBtn">🍏 开始游戏 ↗</a>
-              <p class="note" data-i18n="gameNote">如果下方嵌入区域无法显示，请点击“开始游戏”在新页面游玩。这是第三方页面的嵌入权限限制，不是图片展示问题。</p>
+              <p data-i18n="gameStartDesc">操控青苹果角色向前冒险，收集信件与青苹果、跳过路障完成挑战。下方已内置可直接畅玩的网页版，也可点击按钮前往原版 Gemini 页面体验。</p>
+              <div class="actions">
+                <button type="button" class="btn" id="scrollToRunnerBtn" data-i18n="gamePlayHereBtn">▶ 直接在下方开玩</button>
+                <a class="btn alt" href="https://share.gemini.google/Dwy8TrMd1lSz" target="_blank" rel="noopener" data-i18n="gameStartBtn">🍏 打开原版 Gemini 页面 ↗</a>
+              </div>
+              <p class="note" data-i18n="gameNote">原版第三方页面受嵌入策略限制无法直接内嵌，我们已为你保留外链入口，并在下方内置了手机与电脑都能直接玩的跑酷体验版。</p>
             </div>
           </div>
-          <div class="game-embed-title" data-i18n="gameEmbedTitle">网页内尝试游玩</div>
-          <iframe class="gameframe" src="https://share.gemini.google/Dwy8TrMd1lSz" title="青苹果跑酷小游戏" allow="fullscreen; autoplay; gamepad" loading="lazy"></iframe>
-          <div class="gamefoot">
-            <a class="btn" href="https://share.gemini.google/Dwy8TrMd1lSz" target="_blank" rel="noopener" data-i18n="gameOpenNewBtn">在独立页面打开游戏 ↗</a>
+          <div class="runner-wrap" id="runnerGameWrap">
+            <div class="runner-head">
+              <span class="game-embed-title" data-i18n="gameEmbedTitle">🍏 网页内直接试玩 · 果核小路跑酷</span>
+              <div class="runner-stats">
+                <div class="companion-pill"><span data-i18n="runnerScoreLabel">得分</span>: <span id="runnerScoreVal">0</span></div>
+                <div class="companion-pill"><span data-i18n="runnerLivesLabel">生命</span>: <span id="runnerLivesVal">♥♥♥</span></div>
+                <div class="companion-pill"><span data-i18n="runnerBestLabel">最高分</span>: <span id="runnerBestVal">0</span></div>
+              </div>
+            </div>
+            <div class="runner-stage" id="runnerStage">
+              <canvas id="runnerCanvas" width="760" height="360" aria-label="青苹果大冒险跑酷小游戏"></canvas>
+              <div class="runner-overlay" id="runnerOverlay">
+                <div class="runner-overlay-card">
+                  <img src="assets/apple-girl-cutout.png" alt="青苹果小姐" class="runner-overlay-img" />
+                  <h4 id="runnerOverlayTitle" data-i18n="runnerReadyTitle">准备好出发送信了吗？</h4>
+                  <p id="runnerOverlayDesc" data-i18n="runnerReadyDesc">轻点画面或按空格 / ↑ 键跳跃，收集信件与青苹果，跳过小石墩！</p>
+                  <button type="button" class="btn" id="runnerStartBtn" data-i18n="runnerStartBtn">▶ 开始跑酷</button>
+                </div>
+              </div>
+            </div>
+            <div class="runner-controls">
+              <button type="button" class="btn" id="runnerJumpBtn" data-i18n="runnerJumpBtn">↑ 跳跃（支持二段跳）</button>
+              <button type="button" class="btn alt" id="runnerPauseBtn" data-i18n="runnerPauseBtn">⏸ 暂停</button>
+              <a class="btn alt" href="https://share.gemini.google/Dwy8TrMd1lSz" target="_blank" rel="noopener" data-i18n="gameOpenNewBtn">在独立页面打开原版 ↗</a>
+            </div>
+            <p class="runner-hint" data-i18n="runnerHint">电脑：空格 / ↑ / W 跳跃，P 暂停；手机：点击游戏画面或下方跳跃按钮，支持二段跳。</p>
           </div>
         </article>
 

@@ -74,6 +74,9 @@
       ko: '파대포 말투의 오늘의 운세 30선(당일 결과 고정) + 3초 감속 8칸 커스텀 룰렛.'
     },
     previewBtn: { zh: '在此页试玩', ko: '여기서 바로 해보기' },
+    previewingBtn: { zh: '正在预览', ko: '미리보기 중' },
+    previewFallbackTitle: { zh: '应用预览', ko: '앱 미리보기' },
+    closePreview: { zh: '收起预览', ko: '미리보기 닫기' },
     openBtn: { zh: '全屏打开 ↗', ko: '새 창에서 열기 ↗' },
     downloadPng: { zh: '下载 PNG 贴纸', ko: 'PNG 스티커 저장' },
     neighborsKicker: { zh: 'VISIT NEIGHBORS · 果核镇串门地图', ko: 'VISIT NEIGHBORS · 이웃 방 구경하기' },
@@ -235,6 +238,11 @@
   try { sessionStorage.setItem(TOWN_LANG_KEY, lang); } catch (_) {}
   let activeSticker = STICKERS[0];
   let activeAnim = ANIM_MODES[0];
+  let activePreviewApp = null;
+  const PREVIEW_APPS = {
+    appA: { src: './app-a/index.html', titleKey: 'appATitle' },
+    appB: { src: './app-b/index.html', titleKey: 'appBTitle' }
+  };
 
   function cssToken(name) {
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -529,10 +537,16 @@
     document.getElementById('t-appBTag').textContent = t('appBTag');
     document.getElementById('t-appBTitle').textContent = t('appBTitle');
     document.getElementById('t-appBDesc').textContent = t('appBDesc');
-    document.getElementById('t-previewA').textContent = t('previewBtn');
-    document.getElementById('t-previewB').textContent = t('previewBtn');
+    document.getElementById('t-previewA').textContent = activePreviewApp === 'appA' ? t('previewingBtn') : t('previewBtn');
+    document.getElementById('t-previewB').textContent = activePreviewApp === 'appB' ? t('previewingBtn') : t('previewBtn');
     document.getElementById('t-openA').textContent = t('openBtn');
     document.getElementById('t-openB').textContent = t('openBtn');
+    document.getElementById('btn-switch-appA').textContent = t('appATitle');
+    document.getElementById('btn-switch-appB').textContent = t('appBTitle');
+    document.getElementById('btn-close-preview').textContent = t('closePreview');
+    document.getElementById('phone-preview-title').textContent = activePreviewApp
+      ? t(PREVIEW_APPS[activePreviewApp].titleKey)
+      : t('previewFallbackTitle');
     document.getElementById('t-neighborsKicker').textContent = t('neighborsKicker');
     document.getElementById('t-neighborsTitle').textContent = t('neighborsTitle');
     document.getElementById('t-neighborsMailBtn').textContent = t('neighborsMailBtn');
@@ -577,6 +591,12 @@
     try { sessionStorage.setItem(TOWN_LANG_KEY, lang); } catch (_) {}
     try { localStorage.setItem('bodapao_home_lang', lang); } catch (_) {}
     renderAll();
+    if (activePreviewApp) {
+      const frame = document.getElementById('app-preview-frame');
+      try {
+        frame.contentWindow?.postMessage({ type: 'bodapao-lang', lang }, window.location.origin);
+      } catch (_) {}
+    }
   });
 
   // 四格漫画上传替换
@@ -608,19 +628,51 @@
   });
 
   // 应用页内嵌试玩
-  document.querySelectorAll('.preview-app-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const wrap = document.getElementById('phone-preview-wrap');
-      document.getElementById('phone-preview-title').textContent = btn.dataset.name;
-      document.getElementById('app-preview-frame').src = btn.dataset.src;
-      wrap.classList.remove('hidden');
-      wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function syncPreviewButtons() {
+    document.querySelectorAll('.preview-app-btn').forEach((btn) => {
+      const isCurrent = btn.dataset.app === activePreviewApp;
+      btn.classList.toggle('is-active', isCurrent);
+      btn.textContent = isCurrent ? t('previewingBtn') : t('previewBtn');
     });
+    document.querySelectorAll('.preview-switch-btn').forEach((btn) => {
+      const isCurrent = btn.dataset.app === activePreviewApp;
+      btn.classList.toggle('is-active', isCurrent);
+      btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    });
+  }
+
+  function openAppPreview(appKey, shouldScroll = true) {
+    const cfg = PREVIEW_APPS[appKey];
+    if (!cfg) return;
+    const wrap = document.getElementById('phone-preview-wrap');
+    const wasHidden = wrap.classList.contains('hidden');
+    activePreviewApp = appKey;
+    const frame = document.getElementById('app-preview-frame');
+    document.getElementById('phone-preview-title').textContent = t(cfg.titleKey);
+    const nextUrl = `${cfg.src}?lang=${lang}&v=4`;
+    if (frame.getAttribute('src') !== nextUrl) {
+      frame.setAttribute('src', nextUrl);
+    }
+    wrap.classList.remove('hidden');
+    syncPreviewButtons();
+    if (shouldScroll && wasHidden) {
+      wrap.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+    }
+  }
+
+  document.querySelectorAll('.preview-app-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openAppPreview(btn.dataset.app, true));
+  });
+
+  document.querySelectorAll('.preview-switch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openAppPreview(btn.dataset.app, false));
   });
 
   document.getElementById('btn-close-preview').addEventListener('click', () => {
+    activePreviewApp = null;
     document.getElementById('phone-preview-wrap').classList.add('hidden');
-    document.getElementById('app-preview-frame').src = 'about:blank';
+    document.getElementById('app-preview-frame').setAttribute('src', 'about:blank');
+    syncPreviewButtons();
   });
 
   // 图片灯箱放大
