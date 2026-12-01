@@ -82,6 +82,7 @@
       compMoodTired: '🌙 有点想休息',
       compMoodCozy: '✨ 温暖又满足',
       compBubbleInit: '今天也一起慢慢来吧！点一下我，或者选右边的互动按钮都可以哦。',
+      compPokeLabel: '轻点青苹果小姐',
       compActFeed: '🍏 分享青苹果点心',
       compActFeedSub: '活力 +15 · 心情 +8',
       compActChat: '💌 听送信与灵感故事',
@@ -182,6 +183,7 @@
       compMoodTired: '🌙 조금 쉬고 싶어요',
       compMoodCozy: '✨ 따뜻하고 만족스러움',
       compBubbleInit: '오늘도 천천히 함께해요! 저를 콕 누르거나 오른쪽 버튼을 눌러 주세요.',
+      compPokeLabel: '청사과를 콕 누르기',
       compActFeed: '🍏 풋사과 간식 나누기',
       compActFeedSub: '활력 +15 · 기분 +8',
       compActChat: '💌 배달과 영감 이야기 듣기',
@@ -224,8 +226,15 @@
       }
     });
     document.querySelectorAll('.lang button').forEach((btn) => {
-      btn.classList.toggle('on', btn.dataset.lang === normalized);
+      const active = btn.dataset.lang === normalized;
+      btn.classList.toggle('on', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
+    const avatar = document.getElementById('compAvatarImg');
+    if (avatar) {
+      avatar.setAttribute('aria-label', dict.compPokeLabel);
+      avatar.title = dict.compPokeLabel;
+    }
     try {
       sessionStorage.setItem(TOWN_LANG_KEY, normalized);
       localStorage.setItem('apple_girl_lang', normalized);
@@ -264,6 +273,15 @@
     if (saved === 'ko' || saved === 'zh') initialLang = saved;
   } catch (_) {}
   setLang(initialLang);
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    let saved;
+    try { saved = sessionStorage.getItem(TOWN_LANG_KEY); } catch (_) {}
+    if ((saved === 'zh' || saved === 'ko') && document.documentElement.lang !== i18nData[saved].htmlLang) {
+      setLang(saved);
+    }
+  });
 
   /* 树屋陪伴小游戏 */
   (function initCompanionGame() {
@@ -373,6 +391,13 @@
 
     const avatarImg = document.getElementById('compAvatarImg');
     if (avatarImg) {
+      avatarImg.setAttribute('role', 'button');
+      avatarImg.tabIndex = 0;
+      avatarImg.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (!event.repeat) avatarImg.click();
+      });
       avatarImg.addEventListener('click', () => {
         const lang = getLangKey();
         const pool = lines[lang].poke;

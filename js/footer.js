@@ -6,6 +6,7 @@ import {
   onLangChange,
   t,
   dispatchAction,
+  prefersReducedMotion,
   showToast,
   iconSvg,
   escapeHtml
@@ -18,6 +19,7 @@ function render() {
   if (!mount || !teamData) return;
   const lang = getLang();
   const ft = teamData.footer;
+  const footerNavLabel = { ko: '하단 메뉴', zh: '页脚导航' };
 
   const quickLinksHtml = teamData.nav.items
     .map((item) => `<a href="${item.href}" data-footer-nav="${item.id}">${escapeHtml(t(item.label))}</a>`)
@@ -34,7 +36,7 @@ function render() {
 
         <p class="footer-tagline">${escapeHtml(t(teamData.group.tagline))}</p>
 
-        <nav class="footer-nav" aria-label="页脚导航">
+        <nav class="footer-nav" aria-label="${escapeHtml(t(footerNavLabel))}">
           ${quickLinksHtml}
         </nav>
 
@@ -63,8 +65,9 @@ function render() {
 
   mount.querySelectorAll('[data-footer-nav="mailbox"]').forEach((link) => {
     link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
-      dispatchAction('open-mailbox');
+      dispatchAction('open-mailbox', { opener: e.currentTarget });
     });
   });
 
@@ -73,6 +76,7 @@ function render() {
     floatBtn.addEventListener('click', () => {
       const next = getLang() === 'zh' ? 'ko' : 'zh';
       setLang(next);
+      mount.querySelector('#floatingLangBtn')?.focus({ preventScroll: true });
       showToast(teamData.nav.langSwitchToast[next]);
     });
   }
@@ -80,7 +84,7 @@ function render() {
   const topBtn = mount.querySelector('#backToTopBtn');
   if (topBtn) {
     topBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'instant' : 'smooth' });
     });
   }
 }

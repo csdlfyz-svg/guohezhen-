@@ -18,7 +18,7 @@ document.documentElement.lang = currentLang === 'ko' ? 'ko' : 'zh-CN';
 
 export function loadTeamData() {
   if (!dataPromise) {
-    dataPromise = fetch('./data/team.json?v=10')
+    dataPromise = fetch('./data/team.json?v=11')
       .then((res) => {
         if (!res.ok) {
           throw new Error(`无法加载 data/team.json (HTTP ${res.status})`);
@@ -30,6 +30,15 @@ export function loadTeamData() {
           data.characters.forEach((c) => {
             if (c && c.id && c.roomUrl) {
               CUSTOM_ROOM_URLS[c.id] = c.roomUrl;
+            }
+          });
+        }
+        const initialHash = window.location.hash;
+        if (document.body.classList.contains('town-home') && initialHash) {
+          requestAnimationFrame(() => {
+            const navigation = performance.getEntriesByType('navigation')[0];
+            if (window.location.hash === initialHash && navigation?.type !== 'back_forward') {
+              document.getElementById(initialHash.slice(1))?.scrollIntoView({ behavior: 'instant' });
             }
           });
         }
@@ -55,6 +64,10 @@ export function setLang(nextLang) {
   }
   window.dispatchEvent(new CustomEvent('guohe:langchange', { detail: { lang: currentLang } }));
 }
+
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) setLang(readSavedLang());
+});
 
 export function onLangChange(handler) {
   window.addEventListener('guohe:langchange', (e) => handler(e.detail.lang));

@@ -11,6 +11,14 @@ import {
 
 const mount = document.getElementById('team');
 const STORAGE_KEY = 'guohe_echo_stickers_v1';
+const echoText = {
+  kicker: { ko: '과핵 메아리판', zh: '果核留声板' },
+  lead: { ko: '마음이 닿는 엽서에 스티커를 붙여 보세요. 스티커는 이 브라우저에만 남아요.', zh: '读到有共鸣的小事，就贴上一枚贴纸。你的贴纸只留在这个浏览器里。' },
+  filters: { ko: '답장을 보낸 이웃으로 보기', zh: '按回信居民筛选' },
+  all: { ko: '모든 엽서', zh: '全部明信片' },
+  stickerGroup: { ko: '공감 스티커', zh: '共鸣贴纸' },
+  anonymous: { ko: '익명의 편지', zh: '匿名来信' }
+};
 const teamComic = {
   image: {
     ko: './assets/tea-hill-team-comic-ko.jpg',
@@ -39,78 +47,139 @@ const teamComic = {
 let teamData = null;
 let hasRevealedOnce = false;
 
+let echoFilter = 'all';
+let stickerState = {};
+let canStoreStickers = true;
+
 function readStickersState() {
+  if (!canStoreStickers) return stickerState;
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    return state && typeof state === 'object' && !Array.isArray(state) ? state : {};
   } catch {
-    return {};
+    return stickerState;
   }
 }
 
-function saveStickersState(state) {
+function saveSticker(key, pressed) {
+  stickerState = readStickersState();
+  if (pressed) stickerState[key] = true;
+  else delete stickerState[key];
+  if (!canStoreStickers) return;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stickerState));
   } catch {
-    /* 隐私模式忽略写入 */
+    canStoreStickers = false;
   }
+}
+
+function stickerIcon(id) {
+  if (id === 'tea') {
+    return '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v3a6.5 6.5 0 0 1-13 0V9Zm13 1h2a2 2 0 1 1 0 4h-2M3 20h17M9 6c-1-1 1-2 0-3m4 3c-1-1 1-2 0-3"/></svg>';
+  }
+  return iconSvg(id === 'pat' ? 'hand' : 'leaf');
+}
+
+function renderEchoFilters(echoes) {
+  const residents = teamData.characters.filter((char) => echoes.some((echo) => echo.characterId === char.id));
+  return `
+    <div class="echo-board__filters" role="group" aria-label="${escapeHtml(t(echoText.filters))}">
+      <button class="echo-filter" type="button" data-echo-filter="all" aria-controls="echoesCards" aria-pressed="${echoFilter === 'all'}">
+        ${iconSvg('mail')}<span>${escapeHtml(t(echoText.all))}</span>
+      </button>
+      ${residents.map((char) => `
+        <button class="echo-filter" type="button" data-echo-filter="${char.id}" aria-controls="echoesCards" aria-pressed="${echoFilter === char.id}">
+          <img src="${char.cutout}" alt="" loading="lazy" width="22" height="26">
+          <span>${escapeHtml(t(char.name))}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderEcho(echo) {
+  const char = teamData.characters.find((c) => c.id === echo.characterId) || teamData.characters[0];
+  const stickers = teamData.teamSection.stickers.map((sticker) => {
+    const key = `${echo.id}:${sticker.id}`;
+    return { key, label: t(sticker.label), icon: stickerIcon(sticker.id), pressed: Boolean(stickerState[key]) };
+  });
+
+  return `
+    <article class="echo-card" data-role="${char.id}"${echoFilter === 'all' || echoFilter === char.id ? '' : ' hidden'} aria-label="${escapeHtml(t(char.roomName))}">
+      <header class="echo-card__top">
+        <span class="echo-card__postmark">${iconSvg('mail')}<span>${escapeHtml(t(char.roomName))}</span></span>
+        <div class="echo-card__imprints" aria-hidden="true">
+          ${stickers.map(({ key, icon, pressed }) => `<span class="echo-imprint" data-echo-imprint="${escapeHtml(key)}"${pressed ? '' : ' hidden'}>${icon}</span>`).join('')}
+        </div>
+      </header>
+      <div class="echo-card__letter">
+        <blockquote class="echo-card__story">${escapeHtml(t(echo.story))}</blockquote>
+        <p class="echo-card__anonymous">${escapeHtml(t(echoText.anonymous))}</p>
+      </div>
+      <div class="echo-card__reply">
+        <span class="echo-card__avatar-wrap" aria-hidden="true">
+          <img class="echo-card__avatar" src="${char.cutout}" alt="" loading="lazy" width="38" height="44">
+        </span>
+        <div>
+          <a class="echo-card__reply-name echo-card__reply-name-link" href="${getRoomUrl(char.id)}">
+            <span>${escapeHtml(t(char.name))}</span>${iconSvg('arrowRight')}
+          </a>
+          <p class="echo-card__reply-text">${escapeHtml(t(echo.reply))}</p>
+        </div>
+      </div>
+      <div class="echo-card__tray">
+        <div class="echo-card__tray-label" id="${escapeHtml(echo.id)}-stickers">${escapeHtml(t(echoText.stickerGroup))}</div>
+        <div class="echo-card__stickers" role="group" aria-labelledby="${escapeHtml(echo.id)}-stickers">
+          ${stickers.map(({ key, label, icon, pressed }) => `
+            <button type="button" class="sticker-btn" data-sticker-key="${escapeHtml(key)}" aria-pressed="${pressed}">
+              ${icon}<span>${escapeHtml(label)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function updateEchoStickers(newlyPressed) {
+  mount.querySelectorAll('[data-sticker-key]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(Boolean(stickerState[button.dataset.stickerKey])));
+  });
+  mount.querySelectorAll('[data-echo-imprint]').forEach((imprint) => {
+    const key = imprint.dataset.echoImprint;
+    const hidden = !stickerState[key];
+    if (imprint.hidden !== hidden) {
+      imprint.classList.toggle('echo-imprint--landing', key === newlyPressed);
+      imprint.hidden = hidden;
+    }
+  });
+}
+
+function handleEchoClick(event) {
+  const filter = event.target.closest('[data-echo-filter]');
+  if (filter) {
+    echoFilter = filter.dataset.echoFilter;
+    mount.querySelectorAll('[data-echo-filter]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button === filter));
+    });
+    mount.querySelectorAll('#echoesCards .echo-card').forEach((card) => {
+      card.hidden = echoFilter !== 'all' && card.dataset.role !== echoFilter;
+    });
+    return;
+  }
+
+  const button = event.target.closest('[data-sticker-key]');
+  if (!button) return;
+  const key = button.dataset.stickerKey;
+  const pressed = button.getAttribute('aria-pressed') !== 'true';
+  saveSticker(key, pressed);
+  updateEchoStickers(pressed ? key : null);
 }
 
 function render() {
   if (!mount || !teamData) return;
   const sec = teamData.teamSection;
-  const stampedMap = readStickersState();
-
   const revealCls = hasRevealedOnce ? '' : ' reveal-up';
-
-  const echoesHtml = sec.echoes
-    .map((echo, idx) => {
-      const char = teamData.characters.find((c) => c.id === echo.characterId) || teamData.characters[0];
-      const stickersHtml = sec.stickers
-        .map((st) => {
-          const key = `${echo.id}:${st.id}`;
-          const isStamped = Boolean(stampedMap[key]);
-          return `
-            <button
-              type="button"
-              class="sticker-btn${isStamped ? ' is-stamped' : ''}"
-              data-sticker-key="${key}"
-              aria-pressed="${isStamped}"
-            >
-              ${escapeHtml(t(st.label))}
-            </button>
-          `;
-        })
-        .join('');
-
-      return `
-        <article class="echo-card${revealCls}"${hasRevealedOnce ? '' : ` style="--reveal-delay: ${idx * 75}ms"`} data-role="${char.id}">
-          <span class="echo-card__postmark">
-            ${iconSvg('leaf')}
-            <span>GUOHE POST · ${escapeHtml(t(char.roomName))}</span>
-          </span>
-          <p class="echo-card__story">“${escapeHtml(t(echo.story))}”</p>
-
-          <div class="echo-card__reply">
-            <a class="echo-card__avatar-wrap echo-card__reply-link" href="${getRoomUrl(char.id)}" aria-label="${escapeHtml(`${t(char.name)} · ${t(char.roomName)}`)}">
-              <img class="echo-card__avatar" src="${char.cutout}" alt="${escapeHtml(t(char.name))}" loading="lazy" width="38" height="44">
-            </a>
-            <div>
-              <a class="echo-card__reply-name echo-card__reply-name-link" href="${getRoomUrl(char.id)}">
-                <span>${escapeHtml(t(char.name))} · ${escapeHtml(t(char.roomName))}</span>
-                ${iconSvg('arrowRight')}
-              </a>
-              <p class="echo-card__reply-text">${escapeHtml(t(echo.reply))}</p>
-            </div>
-          </div>
-
-          <div class="echo-card__stickers" role="group" aria-label="无计数共鸣贴纸">
-            ${stickersHtml}
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-
   const comicImage = t(teamComic.image);
   const comicDialogueOpen = mount.querySelector('.team-comic__dialogue')?.open;
 
@@ -160,36 +229,25 @@ function render() {
             width="1122" height="1402" loading="lazy" decoding="async">
         </article>
 
-        <!-- 果核留声板（精选无压共鸣明信片，无评论、无排行、无计数） -->
-        <div class="echoes-header">
-          <span class="section-kicker">
-            <span class="section-kicker__dot section-kicker__dot--moss" aria-hidden="true"></span>
-            <span>${escapeHtml(t(sec.echoesKicker))}</span>
-          </span>
-          <h3 class="charter-title">${escapeHtml(t(sec.echoesTitle))}</h3>
-          <p class="section-lead">${escapeHtml(t(sec.echoesLead))}</p>
-        </div>
-
-        <div class="echoes-grid">
-          ${echoesHtml}
-        </div>
+        <section class="echo-board" id="echoes" aria-labelledby="echoesTitle">
+          <header class="echoes-header">
+            <div>
+              <span class="section-kicker">
+                ${iconSvg('leaf')}
+                <span>${escapeHtml(t(echoText.kicker))}</span>
+              </span>
+              <h2 class="charter-title" id="echoesTitle">${escapeHtml(t(sec.echoesTitle))}</h2>
+              <p class="section-lead">${escapeHtml(t(echoText.lead))}</p>
+            </div>
+          </header>
+          ${renderEchoFilters(sec.echoes)}
+          <div class="echoes-grid" id="echoesCards">
+            ${sec.echoes.map(renderEcho).join('')}
+          </div>
+        </section>
       </div>
     </div>
   `;
-
-  mount.querySelectorAll('[data-sticker-key]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-sticker-key');
-      const next = readStickersState();
-      if (next[key]) {
-        delete next[key];
-      } else {
-        next[key] = true;
-      }
-      saveStickersState(next);
-      render();
-    });
-  });
 
   if (!hasRevealedOnce) {
     observeReveals(mount);
@@ -200,11 +258,15 @@ function render() {
 loadTeamData()
   .then((data) => {
     teamData = data;
+    stickerState = readStickersState();
     render();
+    mount.addEventListener('click', handleEchoClick);
     onLangChange(render);
-    if (window.location.hash === '#team-comic') {
-      document.getElementById('team-comic')?.scrollIntoView();
-    }
+    window.addEventListener('storage', (event) => {
+      if (!canStoreStickers || event.storageArea !== window.localStorage || (event.key !== STORAGE_KEY && event.key !== null)) return;
+      stickerState = readStickersState();
+      updateEchoStickers();
+    });
   })
   .catch((err) => {
     console.error('[team.js]', err);

@@ -219,6 +219,8 @@
         installBtn.style.display = 'none';
       });
 
+      // The room worker also covers the launcher’s two sibling iframe pages.
+      JogeeCommon.registerSW('../sw.js');
       JogeeCommon.registerSW('./sw.js');
       renderLang();
     })();

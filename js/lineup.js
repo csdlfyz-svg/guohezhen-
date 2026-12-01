@@ -16,6 +16,36 @@ let activeCategory = 'all';
 let activeTraitRoleId = null;
 let navigatingTimer = null;
 let hasRevealedOnce = false;
+const labels = {
+  categories: { ko: '성향으로 찾기', zh: '按气质筛选' },
+  traits: { ko: '성격 키워드로 찾기', zh: '按性格关键词筛选' },
+  figure: { ko: '3D 모습', zh: '3D 立体形象' }
+};
+
+function restoreFilterSelection() {
+  const saved = window.history.state?.guoheLineup;
+  if (!saved) return;
+  if (teamData.lineupSection.categories.some(({ key }) => key === saved.category)) {
+    activeCategory = saved.category;
+  }
+  if (teamData.characters.some(({ id }) => id === saved.trait)) {
+    activeTraitRoleId = saved.trait;
+    activeCategory = 'all';
+  }
+}
+
+function saveFilterSelection() {
+  const previous = window.history.state;
+  if (previous?.guoheLineup?.category === activeCategory && previous.guoheLineup.trait === activeTraitRoleId) return;
+  try {
+    window.history.replaceState({
+      ...previous,
+      guoheLineup: { category: activeCategory, trait: activeTraitRoleId }
+    }, '');
+  } catch {
+    /* 部分浏览器限制连续更新历史状态，筛选仍可正常使用 */
+  }
+}
 
 function isCardMatched(char) {
   if (activeTraitRoleId) {
@@ -51,12 +81,11 @@ function render() {
       const revealClass = hasRevealedOnce ? '' : ' reveal-up';
       const revealStyle = hasRevealedOnce ? '' : ` style="--reveal-delay: ${idx * 45}ms"`;
       return `
-        <article
+        <a
           class="door-card${stateClass}${revealClass}"${revealStyle}
           data-role="${char.id}"
           data-fx="${char.interactionType}"
-          role="link"
-          tabindex="0"
+          href="${getRoomUrl(char.id)}"
           aria-label="${escapeHtml(`${t(char.name)} · ${t(char.roomName)} · ${t(sec.enterRoomBtn)}`)}"
         >
           <div class="door-card__shell">
@@ -77,7 +106,7 @@ function render() {
                 <img
                   class="door-card__figure"
                   src="${char.cutout}"
-                  alt="${escapeHtml(`${t(char.name)}（${t(char.fruit)}）3D 立体形象`)}"
+                  alt="${escapeHtml(`${t(char.name)}（${t(char.fruit)}）${t(labels.figure)}`)}"
                   loading="lazy"
                 >
                 <div class="door-card__pedestal" aria-hidden="true">
@@ -102,7 +131,7 @@ function render() {
               ${iconSvg('arrowRight')}
             </span>
           </div>
-        </article>
+        </a>
       `;
     })
     .join('');
@@ -123,10 +152,10 @@ function render() {
           </div>
 
           <div class="filter-controls">
-            <div class="filter-pills" role="group" aria-label="按气质筛选">
+            <div class="filter-pills" role="group" aria-label="${escapeHtml(t(labels.categories))}">
               ${categoryHtml}
             </div>
-            <div class="trait-pills" role="group" aria-label="我像谁·按性格一词筛选">
+            <div class="trait-pills" role="group" aria-label="${escapeHtml(t(labels.traits))}">
               ${traitHtml}
             </div>
           </div>
@@ -146,15 +175,7 @@ function render() {
   }
 }
 
-function triggerInteractionAndNavigate(card, roleId) {
-  const targetUrl = getRoomUrl(roleId);
-
-  /* PRD §5.4：减少动态效果时跳过专属动画，直接进入角色个人页 */
-  if (prefersReducedMotion()) {
-    window.location.href = targetUrl;
-    return;
-  }
-
+function triggerInteractionAndNavigate(card) {
   clearTimeout(navigatingTimer);
   mount.querySelectorAll('.door-card.is-interacting').forEach((c) => {
     if (c !== card) c.classList.remove('is-interacting');
@@ -165,16 +186,18 @@ function triggerInteractionAndNavigate(card, roleId) {
   card.classList.add('is-interacting');
 
   navigatingTimer = setTimeout(() => {
-    window.location.href = targetUrl;
-  }, 760);
+    window.location.href = card.href;
+  }, 580);
 }
 
 function bindLineupEvents() {
   mount.querySelectorAll('[data-filter-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeTraitRoleId = null;
-      activeCategory = btn.getAttribute('data-filter-cat');
+      activeCategory = btn.dataset.filterCat;
+      saveFilterSelection();
       render();
+      mount.querySelector(`[data-filter-cat="${activeCategory}"]`)?.focus({ preventScroll: true });
     });
   });
 
@@ -187,14 +210,15 @@ function bindLineupEvents() {
         activeTraitRoleId = id;
         activeCategory = 'all';
       }
+      saveFilterSelection();
       render();
+      mount.querySelector(`[data-filter-trait="${id}"]`)?.focus({ preventScroll: true });
     });
   });
 
   const reduced = prefersReducedMotion();
 
   mount.querySelectorAll('.door-card').forEach((card) => {
-    const roleId = card.getAttribute('data-role');
     const shell = card.querySelector('.door-card__shell');
 
     if (!reduced && shell) {
@@ -219,12 +243,12 @@ function bindLineupEvents() {
       });
     }
 
-    card.addEventListener('click', () => triggerInteractionAndNavigate(card, roleId));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        triggerInteractionAndNavigate(card, roleId);
-      }
+    card.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      saveFilterSelection();
+      if (prefersReducedMotion()) return;
+      event.preventDefault();
+      triggerInteractionAndNavigate(card);
     });
   });
 }
@@ -232,6 +256,7 @@ function bindLineupEvents() {
 loadTeamData()
   .then((data) => {
     teamData = data;
+    restoreFilterSelection();
     render();
     onLangChange(render);
   })

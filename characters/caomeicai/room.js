@@ -1011,6 +1011,15 @@
   var langParam = params.get('lang');
   applyLang(langParam === 'ko' || langParam === 'zh' ? langParam : (stored === 'ko' ? 'ko' : 'zh'));
 
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    var saved;
+    try { saved = sessionStorage.getItem(TOWN_LANG_KEY); } catch (err) {}
+    if ((saved === 'zh' || saved === 'ko') && saved !== current) {
+      applyLang(saved);
+    }
+  });
+
   var start = params.get('tab') || window.location.hash.replace('#', '');
   if (start) {
     selectTab(start, false);

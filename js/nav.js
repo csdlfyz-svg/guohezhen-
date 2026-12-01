@@ -18,6 +18,7 @@ let drawerOpen = false;
 
 function render() {
   if (!mount || !teamData) return;
+  const focusedLang = document.activeElement?.dataset.setLang;
   const lang = getLang();
   const ui = {
     navigation: { ko: '주 메뉴', zh: '主导航' },
@@ -28,15 +29,17 @@ function render() {
   const navLinksHtml = teamData.nav.items
     .map((item) => {
       const activeClass = item.id === activeId ? ' is-active' : '';
-      const ariaCurrent = item.id === activeId ? ' aria-current="page"' : '';
+      const ariaCurrent = item.id === activeId ? ' aria-current="location"' : '';
       return `<a class="nav-links__item${activeClass}" href="${item.href}" data-nav-id="${item.id}"${ariaCurrent}>${escapeHtml(t(item.label))}</a>`;
     })
     .join('');
 
   const drawerLinksHtml = teamData.nav.items
     .map(
-      (item) =>
-        `<a class="nav-drawer__link" href="${item.href}" data-drawer-id="${item.id}"><span>${escapeHtml(t(item.label))}</span>${iconSvg('arrowRight')}</a>`
+      (item) => {
+        const active = item.id === activeId;
+        return `<a class="nav-drawer__link${active ? ' is-active' : ''}" href="${item.href}" data-drawer-id="${item.id}"${active ? ' aria-current="location"' : ''}><span>${escapeHtml(t(item.label))}</span>${iconSvg('arrowRight')}</a>`;
+      }
     )
     .join('');
 
@@ -80,6 +83,13 @@ function render() {
   `;
 
   bindEvents();
+  if (focusedLang) mount.querySelector(`[data-set-lang="${focusedLang}"]`)?.focus({ preventScroll: true });
+}
+
+function closeDrawer() {
+  drawerOpen = false;
+  render();
+  mount.querySelector('#navMenuToggle')?.focus({ preventScroll: true });
 }
 
 function bindEvents() {
@@ -101,8 +111,7 @@ function bindEvents() {
   const drawerEnterBtn = mount.querySelector('#drawerEnterHollowBtn');
   if (drawerEnterBtn) {
     drawerEnterBtn.addEventListener('click', () => {
-      drawerOpen = false;
-      render();
+      closeDrawer();
       dispatchAction('enter-hollow');
     });
   }
@@ -118,50 +127,49 @@ function bindEvents() {
 
   mount.querySelectorAll('[data-nav-id], [data-drawer-id]').forEach((link) => {
     link.addEventListener('click', (e) => {
-      const id = link.getAttribute('data-nav-id') || link.getAttribute('data-drawer-id');
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const id = link.dataset.navId || link.dataset.drawerId;
       if (id === 'mailbox') {
         e.preventDefault();
-        drawerOpen = false;
-        render();
+        if (drawerOpen) closeDrawer();
+        else link.focus({ preventScroll: true });
         dispatchAction('open-mailbox');
         return;
       }
-      if (drawerOpen) {
-        drawerOpen = false;
-        render();
-      }
+      if (drawerOpen) closeDrawer();
     });
   });
 }
 
 function setupScrollSpy() {
-  const sectionIds = ['hero', 'lineup', 'world', 'team'];
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && sectionIds.includes(entry.target.id)) {
-          if (activeId !== entry.target.id) {
-            activeId = entry.target.id;
-            mount.querySelectorAll('.nav-links__item').forEach((item) => {
-              const match = item.getAttribute('data-nav-id') === activeId;
-              item.classList.toggle('is-active', match);
-              if (match) {
-                item.setAttribute('aria-current', 'page');
-              } else {
-                item.removeAttribute('aria-current');
-              }
-            });
-          }
-        }
-      });
-    },
-    { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 }
-  );
+  const sections = ['team', 'world', 'lineup', 'hero'].map((id) => document.getElementById(id));
+  let scrollFrame = null;
 
-  sectionIds.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) observer.observe(el);
-  });
+  function update() {
+    scrollFrame = null;
+    const marker = window.innerHeight * 0.35;
+    const mailbox = document.getElementById('mailbox-portal')?.getBoundingClientRect();
+    const section = sections.find((el) => el && el.getBoundingClientRect().top <= marker);
+    const nextId = mailbox && mailbox.top <= marker && mailbox.bottom > marker ? 'mailbox' : section?.id || 'hero';
+    if (nextId === activeId) return;
+
+    activeId = nextId;
+    mount.querySelectorAll('[data-nav-id], [data-drawer-id]').forEach((item) => {
+      const match = (item.dataset.navId || item.dataset.drawerId) === activeId;
+      item.classList.toggle('is-active', match);
+      if (match) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    });
+  }
+
+  function scheduleUpdate() {
+    if (scrollFrame === null) scrollFrame = requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('load', scheduleUpdate, { once: true });
+  scheduleUpdate();
 }
 
 loadTeamData()
@@ -172,9 +180,7 @@ loadTeamData()
     onLangChange(render);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && drawerOpen) {
-        drawerOpen = false;
-        render();
-        mount.querySelector('#navMenuToggle')?.focus();
+        closeDrawer();
       }
     });
   })

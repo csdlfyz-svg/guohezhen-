@@ -15,6 +15,8 @@ import {
 } from './store.js?v=9';
 
 const mount = document.getElementById('world');
+const mapLocationsLabel = { ko: '지도에서 마을 거점 선택', zh: '选择果核镇地图据点' };
+const copyFailed = { ko: '복사할 수 없어요. 답장 텍스트를 직접 선택해 주세요.', zh: '复制失败，请选中回信文字后手动复制。' };
 let teamData = null;
 let activeMapRoleId = 'pineapple';
 let hasRevealedOnce = false;
@@ -129,7 +131,7 @@ function render() {
           <div class="world-map-frame">
             <div class="world-map-stage">
               <img
-                class="world-map-stage__img"
+                class="world-map-stage__img" width="1024" height="576"
                 src="${w.mapImage}"
                 alt="${escapeHtml(t(w.mapImageAlt))}"
                 loading="lazy"
@@ -139,7 +141,7 @@ function render() {
             </div>
           </div>
 
-          <div class="world-map-chips" role="group" aria-label="选择果核镇地图据点">
+          <div class="world-map-chips" role="group" aria-label="${escapeHtml(t(mapLocationsLabel))}">
             ${mapChipsHtml}
           </div>
 
@@ -290,8 +292,10 @@ function bindWorldEvents(dutyChar) {
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-map-pin') || btn.getAttribute('data-map-chip');
       if (id && id !== activeMapRoleId) {
+        const attribute = btn.hasAttribute('data-map-pin') ? 'data-map-pin' : 'data-map-chip';
         activeMapRoleId = id;
         render();
+        mount.querySelector(`[${attribute}="${id}"]`)?.focus({ preventScroll: true });
       }
     });
   });
@@ -308,7 +312,7 @@ function bindWorldEvents(dutyChar) {
 
   const openMailboxBtn = mount.querySelector('#openMailboxBtn');
   if (openMailboxBtn) {
-    openMailboxBtn.addEventListener('click', () => openMailbox(dutyChar.id));
+    openMailboxBtn.addEventListener('click', (event) => openMailbox(dutyChar.id, event.currentTarget));
   }
 }
 
@@ -341,10 +345,10 @@ function ensureMailboxModal() {
   });
 }
 
-function openMailbox(roleId) {
-  if (!teamData) return;
+function openMailbox(roleId, opener = document.activeElement) {
+  if (!teamData || isMailboxOpen) return;
   ensureMailboxModal();
-  mailboxOpener = document.activeElement;
+  mailboxOpener = opener;
   mailboxBackdrop.inert = false;
   const validRole = teamData.characters.some((c) => c.id === roleId);
   selectedRoleId = validRole ? roleId : getDutyCharacter().id;
@@ -679,12 +683,13 @@ function renderMailboxModal() {
       });
     }
     mailboxBackdrop.querySelector('#exportShareBtn').addEventListener('click', () => exportShareCard(char));
-    mailboxBackdrop.querySelector('#copyReplyBtn').addEventListener('click', () => {
+    mailboxBackdrop.querySelector('#copyReplyBtn').addEventListener('click', async () => {
       const clip = `${t(char.name)}：${t(receiptReply)} —— ${t(teamData.group.name)}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(clip).then(() => showToast(t(mb.copiedToast)));
-      } else {
+      try {
+        await navigator.clipboard.writeText(clip);
         showToast(t(mb.copiedToast));
+      } catch {
+        showToast(t(copyFailed));
       }
     });
     mailboxBackdrop.querySelector('#sendAgainBtn').addEventListener('click', () => {
@@ -701,7 +706,7 @@ loadTeamData()
     teamData = data;
     render();
     onLangChange(render);
-    onAction('open-mailbox', ({ id }) => openMailbox(id));
+    onAction('open-mailbox', ({ id, opener }) => openMailbox(id, opener));
 
     /* 承接来自角色个人房间页的 ?mailbox=<id> 参数 */
     const params = new URLSearchParams(window.location.search);

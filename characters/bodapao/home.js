@@ -232,6 +232,7 @@
     const saved = qLang || sessionStorage.getItem(TOWN_LANG_KEY) || localStorage.getItem('bodapao_home_lang');
     if (saved === 'ko' || saved === 'zh') lang = saved;
   } catch (_) {}
+  try { sessionStorage.setItem(TOWN_LANG_KEY, lang); } catch (_) {}
   let activeSticker = STICKERS[0];
   let activeAnim = ANIM_MODES[0];
 
@@ -640,6 +641,16 @@
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       document.getElementById('lightbox').classList.add('hidden');
+    }
+  });
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    let saved;
+    try { saved = sessionStorage.getItem(TOWN_LANG_KEY); } catch (_) {}
+    if ((saved === 'zh' || saved === 'ko') && saved !== lang) {
+      lang = saved;
+      renderAll();
     }
   });
 

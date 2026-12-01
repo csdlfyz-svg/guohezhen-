@@ -239,8 +239,9 @@
     }
   ];
 
-  let lang = JogeeCommon.getLang();
+  let lang = JogeeCommon.setLang(JogeeCommon.getLang());
   let selectedSticker = STICKERS[0];
+  let hasCustomStickerCaption = false;
   let selectedEp = 0;
 
   function cssToken(name) {
@@ -312,6 +313,7 @@
       `;
       btn.addEventListener('click', () => {
         selectedSticker = st;
+        hasCustomStickerCaption = false;
         document.getElementById('stickerCustomInput').value = st[lang];
         updateStickerPreview();
         renderStickers();
@@ -326,7 +328,10 @@
     document.getElementById('stickerPreviewBubble').textContent = custom || selectedSticker[lang];
   }
 
-  document.getElementById('stickerCustomInput').addEventListener('input', updateStickerPreview);
+  document.getElementById('stickerCustomInput').addEventListener('input', () => {
+    hasCustomStickerCaption = true;
+    updateStickerPreview();
+  });
 
   document.getElementById('downloadStickerBtn').addEventListener('click', async () => {
     const canvas = document.createElement('canvas');
@@ -739,7 +744,9 @@
       }
     });
     document.getElementById('videoPlayBtn').textContent = videoPlaying ? TEXT.videoPause[lang] : TEXT.videoPlay[lang];
-    document.getElementById('stickerCustomInput').value = selectedSticker[lang];
+    if (!hasCustomStickerCaption) {
+      document.getElementById('stickerCustomInput').value = selectedSticker[lang];
+    }
     renderStickers();
     updateStickerPreview();
     renderComic();
@@ -748,10 +755,21 @@
     drawVideoFrame();
   }
 
-  document.getElementById('langToggle').addEventListener('click', () => {
-    lang = JogeeCommon.setLang(lang === 'zh' ? 'ko' : 'zh');
+  function applyLanguage(next) {
+    lang = next;
     renderLang();
     window.dispatchEvent(new Event('jogee-lang-changed'));
+  }
+
+  document.getElementById('langToggle').addEventListener('click', () => {
+    applyLanguage(JogeeCommon.setLang(lang === 'zh' ? 'ko' : 'zh'));
+  });
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    let saved;
+    try { saved = sessionStorage.getItem('guohe_lang_v1'); } catch (_) {}
+    if ((saved === 'zh' || saved === 'ko') && saved !== lang) applyLanguage(saved);
   });
 
   // PWA install prompt

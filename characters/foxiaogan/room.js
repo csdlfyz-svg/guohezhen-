@@ -20,6 +20,11 @@
 
   let lang = readInitialLang();
   try {
+    sessionStorage.setItem(TOWN_LANG_KEY, lang);
+  } catch {
+    // ignore
+  }
+  try {
     localStorage.setItem(LANG_KEY, lang);
   } catch {
     // ignore
@@ -385,6 +390,7 @@
       ko: '카페인 없는 잠들기 전 한 잔. 두 손으로 감싸고 포근히 쉬어요.',
     },
     copiedToast: { zh: '已复制佛小柑台词到剪贴板', ko: '불소감 대사를 클립보드에 복사했어요' },
+    copyFailedToast: { zh: '复制失败，请选中台词手动复制', ko: '복사하지 못했어요. 대사를 선택해서 직접 복사해 주세요.' },
     teaserBadge: { zh: '下集筹备预告', ko: '다음 화 예고' },
     shortTeaserTitle: { zh: '风车茶坡 · 正在画的新短片', ko: '풍차 차 언덕 · 준비 중인 쇼츠' },
     ep3Title: { zh: '《风车转慢了一拍》', ko: '〈풍차가 한 박자 느려진 날〉' },
@@ -695,11 +701,16 @@
     toastTimer = setTimeout(() => fgToast.classList.remove('is-visible'), 2400);
   }
 
-  function copyTextWithFeedback(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showRoomToast(TEXT.copiedToast[lang])).catch(() => showRoomToast(TEXT.copiedToast[lang]));
-    } else {
+  async function copyTextWithFeedback(text) {
+    if (!navigator.clipboard?.writeText) {
+      showRoomToast(TEXT.copyFailedToast[lang]);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
       showRoomToast(TEXT.copiedToast[lang]);
+    } catch {
+      showRoomToast(TEXT.copyFailedToast[lang]);
     }
   }
 
@@ -1580,7 +1591,17 @@
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
-  window.addEventListener('pageshow', refreshLiveStats);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      const saved = readInitialLang();
+      if (saved !== lang) {
+        lang = saved;
+        applyI18n();
+        return;
+      }
+    }
+    refreshLiveStats();
+  });
   window.addEventListener('focus', refreshLiveStats);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {

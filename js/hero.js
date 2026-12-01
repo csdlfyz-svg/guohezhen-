@@ -22,6 +22,14 @@ function ensureOverlay() {
     overlayEl.id = 'treeHollowTransition';
     overlayEl.className = 'portal-transition';
     overlayEl.setAttribute('aria-hidden', 'true');
+    overlayEl.setAttribute('role', 'dialog');
+    overlayEl.setAttribute('aria-modal', 'true');
+    overlayEl.setAttribute('aria-labelledby', 'portalTransitionTitle');
+    overlayEl.inert = true;
+    overlayEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Tab') event.preventDefault();
+      if (event.key === 'Escape') finishPortalTransition();
+    });
     document.body.appendChild(overlayEl);
   }
   const tr = teamData.hero.transition;
@@ -33,7 +41,7 @@ function ensureOverlay() {
     <div class="portal-transition__inner">
       <div class="portal-transition__icon">${iconSvg('door', true)}</div>
       <span class="section-kicker">${escapeHtml(t(tr.kicker))}</span>
-      <h2 class="portal-transition__title">${escapeHtml(t(tr.title))}</h2>
+      <h2 class="portal-transition__title" id="portalTransitionTitle">${escapeHtml(t(tr.title))}</h2>
       <p class="portal-transition__desc">${escapeHtml(t(tr.desc))}</p>
       <div class="portal-transition__bar"><div class="portal-transition__fill"></div></div>
     </div>
@@ -49,13 +57,19 @@ function finishPortalTransition() {
   clearTimeout(transitionTimer);
   const stage = mount.querySelector('#heroPortalStage');
   if (stage) stage.classList.remove('is-pushing');
-  if (overlayEl) {
-    overlayEl.classList.remove('is-active');
-    overlayEl.setAttribute('aria-hidden', 'true');
-  }
   const lineupEl = document.getElementById('lineup');
   if (lineupEl) {
+    const heading = lineupEl.querySelector('h2');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
     lineupEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }
+  if (overlayEl) {
+    overlayEl.inert = true;
+    overlayEl.classList.remove('is-active');
+    overlayEl.setAttribute('aria-hidden', 'true');
   }
   if (teamData) {
     showToast(t(teamData.hero.transition.doneToast));
@@ -78,8 +92,11 @@ function triggerPortalTransition() {
   if (stage) stage.classList.add('is-pushing');
 
   requestAnimationFrame(() => {
+    if (!isTransitioning) return;
     overlayEl.classList.add('is-active');
     overlayEl.setAttribute('aria-hidden', 'false');
+    overlayEl.inert = false;
+    overlayEl.querySelector('#skipPortalBtn').focus({ preventScroll: true });
   });
 
   transitionTimer = setTimeout(finishPortalTransition, 900);

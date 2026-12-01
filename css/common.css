@@ -13,7 +13,8 @@
   --town-gold: #E9B777;
   --town-forest-ink: #384D35;
   --town-wax-ink: #8F483B;
-  --town-focus: #A6632C;
+  --town-focus: var(--town-focus-paper);
+  --town-focus-paper: #A6632C;
   --town-hero-gradient: radial-gradient(ellipse at 80% 18%, #384033 0%, #1F281E 45%, #171D17 80%);
   --town-world-gradient: linear-gradient(155deg, #262E23 0%, #20281F 40%, #171D17 100%);
   --town-room-gradient: linear-gradient(160deg, #473A2C 0%, #33291F 55%, #26221B 100%);

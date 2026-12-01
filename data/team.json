@@ -17,13 +17,13 @@
       { "id": "lineup", "href": "#lineup", "label": { "ko": "캐릭터 라인업", "zh": "角色阵容" } },
       { "id": "mailbox", "href": "#mailbox-portal", "label": { "ko": "과핵 우체통", "zh": "果核投递箱" } },
       { "id": "world", "href": "#world", "label": { "ko": "마을 세계관", "zh": "小镇世界" } },
-      { "id": "team", "href": "#team", "label": { "ko": "팀 소개·메아리판", "zh": "果核留声板" } }
+      { "id": "team", "href": "#echoes", "label": { "ko": "마을 메아리판", "zh": "果核留声板" } }
     ],
     "enterCta": { "ko": "나무 구멍 들어가기", "zh": "走进树洞" },
     "menuAria": { "ko": "메뉴 열기", "zh": "打开导航菜单" },
     "langSwitchToast": {
       "zh": "已切换至中文界面",
-      "ko": "한국어 미리보기로 전환되었습니다"
+      "ko": "한국어로 전환했어요"
     }
   },
   "hero": {

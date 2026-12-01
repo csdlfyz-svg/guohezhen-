@@ -1,11 +1,16 @@
-const CACHE_NAME = 'daidaiyou-corner-v16';
+const CACHE_PREFIX = 'daidaiyou-corner-v';
+const CACHE_NAME = `${CACHE_PREFIX}17`;
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=16',
+  '../../css/common.css?v=13',
+  '../../css/town.css?v=6',
+  './css/style.css?v=18',
+  './css/style.css',
+  './js/i18n.js?v=18',
   './js/i18n.js?v=16',
-  './js/home.js?v=16',
+  './js/home.js?v=19',
   './js/card-export.js',
   './follow/follow.js?v=16',
   './app-a/index.html',
@@ -38,11 +43,12 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then((keys) => Promise.all(keys
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 // 网络优先（更新即时生效），跳过跨域及视频分片 Range 请求，离线时仅对页面导航回退首页
@@ -62,10 +68,15 @@ self.addEventListener('fetch', (event) => {
         return res;
       })
       .catch(() =>
-        caches.match(event.request, { ignoreSearch: true }).then((cached) => {
+        caches.open(CACHE_NAME).then(async (cache) => {
+          const navigation = event.request.mode === 'navigate';
+          const cached = await cache.match(event.request, { ignoreSearch: !navigation });
           if (cached) return cached;
-          if (event.request.mode === 'navigate') return caches.match('./index.html');
-          return new Response('', { status: 504 });
+          const roomPath = new URL('./', self.location.href).pathname;
+          if (navigation && [roomPath, roomPath + 'index.html'].includes(url.pathname)) {
+            return (await cache.match('./index.html')) || Response.error();
+          }
+          return Response.error();
         })
       )
   );
